@@ -73,11 +73,11 @@ channel*) nie są ze sobą zsynchronizowane; START przesuwa też jednorazowo (< 
 
 | Zasób | Użycie |
 |---|---|
-| Logic elements | 5 604 / 8 064 (69 %) |
+| Logic elements | 5 632 / 8 064 (70 %) |
 | Pamięć | 142 848 / 387 072 bit, **M9K 42 / 42 (100 %)** – pamięci 16 kanałów, 12 KB RAM Nios, kolejki testera |
-| Timing @ 50 MHz | setup slack +7,747 ns, hold +0,286 ns (Slow 1200 mV, 85 °C) |
+| Timing @ 50 MHz | setup slack +6,029 ns, hold +0,294 ns (Slow 1200 mV, 85 °C) |
 
-Wyniki dla pinów własnej płytki (10M08SAE144C8G, kolejność CH0–15 = piny 60…38, z testerem protokołów, 2026-11-25) według raportów
+Wyniki dla pinów własnej płytki (10M08SAE144C8G, kolejność CH0–15 = piny 70…50, z testerem protokołów, 2026-12-09) według raportów
 Fitter i Timing Analyzer (`quartus/output_files/seqgen16.fit.summary`, `seqgen16.sta.summary` – powstają przy
 kompilacji, nie ma ich w repozytorium).
 Wszystkie 18 wyjść (CH0-15, BASE_CLK, SYNC) ma
@@ -145,15 +145,17 @@ schemacie (`fpga.kicad_sch`); przy zmianie pinów aktualizuj schemat i `quartus/
 | reset_n (przycisk RESET, aktywny 0) | 121 (DEV_CLRn jako zwykłe wejście) | RESET_N |
 | uart_txd (→ RX mostka USB) | 111 | TXD |
 | uart_rxd (← TX mostka USB) | 110 | RXD |
-| ch_out[0..7] | 60, 59, 58, 57, 56, 55, 54, 50 | CH0…CH7 |
-| ch_out[8..15] | 47, 46, 45, 44, 43, 41, 39, 38 | CH8…CH15 |
+| ch_out[0..7] | 70, 69, 66, 65, 64, 62, 61, 60 | CH0…CH7 |
+| ch_out[8..15] | 59, 58, 57, 56, 55, 54, 52, 50 | CH8…CH15 |
+| vccb_off / vsel_2v5_n / vsel_3v3_n / vsel_5v_n | 38 / 39 / 41 / 43 | VCCB_OFF / VSEL_* |
 | sync_out (SYNC) | 28 (CLK1n) | SYNC |
 | clk_base (BASE_CLK) | 29 (CLK1p) | BASE_CLK |
 | led_n[0] | 132 | LED1_N – LED1: heartbeat (~1,5 Hz) |
 | led_n[1] | 134 | LED2_N – LED2: pracuje dowolny kanał |
 | led_n[2..4] | 135, 140, 141 | na płytce niepodłączone – w FPGA na stałe wyłączone (stan 1) |
 
-Kanały są w banku 3, UART w banku 4, SYNC/BASE_CLK w banku 2 (wszystkie VCCIO = 3,3 V).
+Kanały są w bankach 3 (CH7–CH15) i 4 (CH0–CH6), sterowanie VCCB w banku 3, UART w banku 7, SYNC/BASE_CLK w banku 2
+(wszystkie VCCIO = 3,3 V).
 
 **Reset:** wciśnięcie przycisku RESET (stan niski na `reset_n`) resetuje cały system – Nios (firmware startuje
 od początku), UART i generator (kanały zatrzymane, wyjścia 0, konfiguracja domyślna, BASE_CLK/SYNC = 0).
@@ -190,14 +192,14 @@ Na tym etapie SeqGen16 pracuje jako **SPI master** (tryby 0–3, do 12,5 MHz), *
 
 | Sygnał FPGA | Pin | Sieć | Sygnał FPGA | Pin | Sieć |
 |---|---|---|---|---|---|
-| pt_sck | 80 | PT_SCK | pt_rx | 98 | PT_RX |
-| pt_mosi | 81 | PT_MOSI | pt_sda_in / pt_scl_in | 88 / 89 | PT_SDA_IN / PT_SCL_IN |
-| pt_cs | 84 | PT_CS | pt_sda_drv / pt_scl_drv | 90 / 91 | PT_SDA_DRV / PT_SCL_DRV |
-| pt_miso | 85 | PT_MISO | pvcc_off | 92 | PVCC_OFF |
-| pt_dir_spi / pt_dir_miso | 86 / 87 | PT_DIR_SPI / PT_DIR_MISO | psel_2v5_n / psel_3v3_n / psel_5v_n | 93 / 96 / 97 | PSEL_* |
-| pt_tx / pt_dir_tx | 77 / 79 | PT_TX / PT_DIR_TX | | | |
+| pt_sck | 97 | PT_SCK | pt_rx | 81 | PT_RX |
+| pt_mosi | 88 | PT_MOSI | pt_sda_in / pt_scl_in | 96 / 93 | PT_SDA_IN / PT_SCL_IN |
+| pt_cs | 86 | PT_CS | pt_sda_drv / pt_scl_drv | 90 / 89 | PT_SDA_DRV / PT_SCL_DRV |
+| pt_miso | 92 | PT_MISO | pvcc_off | 21 | PVCC_OFF |
+| pt_dir_spi / pt_dir_miso | 87 / 91 | PT_DIR_SPI / PT_DIR_MISO | psel_2v5_n / psel_3v3_n / psel_5v_n | 22 / 24 / 25 | PSEL_* |
+| pt_tx / pt_dir_tx | 85 / 84 | PT_TX / PT_DIR_TX | | | |
 
-Banki 5 i 6 (VCCIO = 3,3 V). Na płytce ewaluacyjnej te piny prowadzą do innych układów – przed wgraniem obrazu
+Linie J6 w bankach 5 i 6, sterowanie PVCC w banku 1B (VCCIO = 3,3 V). Na płytce ewaluacyjnej te piny prowadzą do innych układów – przed wgraniem obrazu
 z testerem na płytkę ewaluacyjną należy sprawdzić, co jest do nich podłączone.
 
 Obsługa: okno **Serial tester (J6)…** w GUI (wysyłanie w HEX lub jako tekst, log odebranych danych, skan I2C,

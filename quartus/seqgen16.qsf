@@ -43,53 +43,53 @@ set_location_assignment PIN_141 -to led_n[4]
 set_location_assignment PIN_111 -to uart_txd
 set_location_assignment PIN_110 -to uart_rxd
 
-# Kanaly 0..15 (bank 3), kolejnosc pinow malejaca = CH0 u gory J3 na plytce seqgen16
-set_location_assignment PIN_60  -to ch_out[0]
-set_location_assignment PIN_59  -to ch_out[1]
-set_location_assignment PIN_58  -to ch_out[2]
-set_location_assignment PIN_57  -to ch_out[3]
-set_location_assignment PIN_56  -to ch_out[4]
-set_location_assignment PIN_55  -to ch_out[5]
-set_location_assignment PIN_54  -to ch_out[6]
-set_location_assignment PIN_50  -to ch_out[7]
-set_location_assignment PIN_47  -to ch_out[8]
-set_location_assignment PIN_46  -to ch_out[9]
-set_location_assignment PIN_45  -to ch_out[10]
-set_location_assignment PIN_44  -to ch_out[11]
-set_location_assignment PIN_43  -to ch_out[12]
-set_location_assignment PIN_41  -to ch_out[13]
-set_location_assignment PIN_39  -to ch_out[14]
-set_location_assignment PIN_38  -to ch_out[15]
+# Kanaly 0..15, kolejnosc pinow malejaca = CH0 u gory J3 na plytce seqgen16 (od 2026-12-09: 70..50)
+set_location_assignment PIN_70 -to ch_out[0]
+set_location_assignment PIN_69 -to ch_out[1]
+set_location_assignment PIN_66 -to ch_out[2]
+set_location_assignment PIN_65 -to ch_out[3]
+set_location_assignment PIN_64 -to ch_out[4]
+set_location_assignment PIN_62 -to ch_out[5]
+set_location_assignment PIN_61 -to ch_out[6]
+set_location_assignment PIN_60 -to ch_out[7]
+set_location_assignment PIN_59 -to ch_out[8]
+set_location_assignment PIN_58 -to ch_out[9]
+set_location_assignment PIN_57 -to ch_out[10]
+set_location_assignment PIN_56 -to ch_out[11]
+set_location_assignment PIN_55 -to ch_out[12]
+set_location_assignment PIN_54 -to ch_out[13]
+set_location_assignment PIN_52 -to ch_out[14]
+set_location_assignment PIN_50 -to ch_out[15]
 
 # Poziom wyjsc VCCB (arkusz Power: LDO U11/U12, Q1). vccb_off = 1 wylacza LDO.
 # vsel_*_n open-drain do dzielnika FB LDO - bez pull-upow (prad pull-upu zmienilby napiecie).
-set_location_assignment PIN_61  -to vccb_off
-set_location_assignment PIN_62  -to vsel_2v5_n
-set_location_assignment PIN_64  -to vsel_3v3_n
-set_location_assignment PIN_65  -to vsel_5v_n
+set_location_assignment PIN_38 -to vccb_off
+set_location_assignment PIN_39 -to vsel_2v5_n
+set_location_assignment PIN_41 -to vsel_3v3_n
+set_location_assignment PIN_43 -to vsel_5v_n
 set_instance_assignment -name WEAK_PULL_UP_RESISTOR OFF -to vsel_2v5_n
 set_instance_assignment -name WEAK_PULL_UP_RESISTOR OFF -to vsel_3v3_n
 set_instance_assignment -name WEAK_PULL_UP_RESISTOR OFF -to vsel_5v_n
 
-# Tester protokolow (zlacze J6, arkusz Protocol tester): banki 5 i 6
-set_location_assignment PIN_80  -to pt_sck
-set_location_assignment PIN_81  -to pt_mosi
-set_location_assignment PIN_84  -to pt_cs
-set_location_assignment PIN_85  -to pt_miso
-set_location_assignment PIN_86  -to pt_dir_spi
-set_location_assignment PIN_87  -to pt_dir_miso
-set_location_assignment PIN_77  -to pt_tx
-set_location_assignment PIN_79  -to pt_dir_tx
-set_location_assignment PIN_98  -to pt_rx
-set_location_assignment PIN_88  -to pt_sda_in
-set_location_assignment PIN_89  -to pt_scl_in
-set_location_assignment PIN_90  -to pt_sda_drv
-set_location_assignment PIN_91  -to pt_scl_drv
+# Tester protokolow (zlacze J6, arkusz Protocol tester)
+set_location_assignment PIN_97 -to pt_sck
+set_location_assignment PIN_88 -to pt_mosi
+set_location_assignment PIN_86 -to pt_cs
+set_location_assignment PIN_92 -to pt_miso
+set_location_assignment PIN_87 -to pt_dir_spi
+set_location_assignment PIN_91 -to pt_dir_miso
+set_location_assignment PIN_85 -to pt_tx
+set_location_assignment PIN_84 -to pt_dir_tx
+set_location_assignment PIN_81 -to pt_rx
+set_location_assignment PIN_96 -to pt_sda_in
+set_location_assignment PIN_93 -to pt_scl_in
+set_location_assignment PIN_90 -to pt_sda_drv
+set_location_assignment PIN_89 -to pt_scl_drv
 # PVCC (LDO U13, Q2): jak VCCB - psel_*_n open-drain bez pull-upow
-set_location_assignment PIN_92  -to pvcc_off
-set_location_assignment PIN_93  -to psel_2v5_n
-set_location_assignment PIN_96  -to psel_3v3_n
-set_location_assignment PIN_97  -to psel_5v_n
+set_location_assignment PIN_21 -to pvcc_off
+set_location_assignment PIN_22 -to psel_2v5_n
+set_location_assignment PIN_24 -to psel_3v3_n
+set_location_assignment PIN_25 -to psel_5v_n
 set_instance_assignment -name WEAK_PULL_UP_RESISTOR OFF -to psel_2v5_n
 set_instance_assignment -name WEAK_PULL_UP_RESISTOR OFF -to psel_3v3_n
 set_instance_assignment -name WEAK_PULL_UP_RESISTOR OFF -to psel_5v_n

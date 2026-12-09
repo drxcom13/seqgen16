@@ -52,9 +52,9 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   wg otworu maski (SMD), pozostałe NSMD z maską +0,05 mm, pasta 6/8 −12 %. Symbol w `seqgen16.kicad_sym`.
   **VCCB programowane** (2026-11-24, wszystkie grupy jednakowo): U11 TLV75801PDRV → `VCCB_A` (U4, U5), U12 → `VCCB_B`
   (U6, U7, U8), z VBUS; VOUT = 0,55 V × (1 + Rtop/Rbot), Rtop 20k, Rbot 8,87k (1,8 V); dodatkowe rezystory do GND
-  przez piny FPGA open-drain (stan niski = aktywny): `VSEL_2V5_N` 15,4k (2,5 V, pin 62), `VSEL_3V3_N` 7,32k (3,3 V,
-  pin 64), oba → 4,0 V, `VSEL_5V_N` 2,94k (pin 65, nastawa 5,53 V → dropout ≈ VBUS − 40 mV). EN obu LDO = `VCCB_EN`
-  (R48 100k do +3V3), Q1 2N7002 zwiera EN do GND, gdy `VCCB_OFF` (pin 61) wysoki (R49 100k do +3V3 na bramce – stan wyłączony też
+  przez piny FPGA open-drain (stan niski = aktywny): `VSEL_2V5_N` 15,4k (2,5 V, pin 39), `VSEL_3V3_N` 7,32k (3,3 V,
+  pin 41), oba → 4,0 V, `VSEL_5V_N` 2,94k (pin 43, nastawa 5,53 V → dropout ≈ VBUS − 40 mV). EN obu LDO = `VCCB_EN`
+  (R48 100k do +3V3), Q1 2N7002 zwiera EN do GND, gdy `VCCB_OFF` (pin 38) wysoki (R49 100k do +3V3 na bramce – stan wyłączony też
   przy niesterowanym pinie FPGA) – słabe pull-upy FPGA podczas
   konfiguracji → LDO wyłączone, wyjścia TXU w Hi-Z (Ioff). Bez klucza 5 V równolegle: TLV758P ma rozładowanie
   wyjścia 95 Ω przy EN = 0. Moc w LDO przy 1,8 V i 20 mA/wyjście: ~0,5–0,65 W na układ (RθJA 80 °C/W, WSON).
@@ -67,13 +67,13 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   połączenia.
   **Tester protokołów (2026-11-25, etap 1 = tryby master):** arkusz `tester.kicad_sch` („Protocol tester”, strona 7,
   utworzony skryptem jednorazowym – brak skryptu layout). J6 2x6 (1 PVCC, 2/4/8 GND, 3 SCK, 5 MOSI, 6 MISO, 7 CS,
-  9 SDA, 10 SCL, 11 TX, 12 RX), PVCC z U13 TLV75801P (dzielnik jak VCCB: R50–R54, EN: R55, Q2 + R56, piny 92/93/96/97
+  9 SDA, 10 SCL, 11 TX, 12 RX), PVCC z U13 TLV75801P (dzielnik jak VCCB: R50–R54, EN: R55, Q2 + R56, piny 21/22/24/25
   `PVCC_OFF`/`PSEL_*_N`), U14–U19 SN74LVC1T45 (A = FPGA +3V3, B = PVCC; DIR: `PT_DIR_SPI` dla SCK/MOSI/CS, `PT_DIR_MISO`,
   `PT_DIR_TX`, RX na stałe B→A), I2C: Q3/Q4 2N7002 open-drain (bramki 2,2k do GND – słaby pull-up FPGA przy konfiguracji
   nie może ich otworzyć) + U20 SN74LVC2T45 (DIR = GND) jako wejście; zwykłe translatory I2C (TXS0102, PCA9306, LSF)
   odrzucone – wymagają VCCA < VCCB, a PVCC może być 1,8 V. JP3 = pull-upy 2,2k do PVCC. 33R + TSD05C na każdej linii,
-  100k do poziomu spoczynkowego. Piny FPGA (banki 5/6): 80 SCK, 81 MOSI, 84 CS, 85 MISO, 86 DIR_SPI, 87 DIR_MISO,
-  77 TX, 79 DIR_TX, 98 RX, 88/89 SDA_IN/SCL_IN, 90/91 SDA_DRV/SCL_DRV. PCB: J6 i JP3 na górnej krawędzi (front),
+  100k do poziomu spoczynkowego. Piny FPGA (od 2026-12-09): 97 SCK, 88 MOSI, 86 CS, 92 MISO, 87 DIR_SPI, 91 DIR_MISO,
+  85 TX, 84 DIR_TX, 81 RX, 96/93 SDA_IN/SCL_IN, 90/89 SDA_DRV/SCL_DRV. PCB: J6 i JP3 na górnej krawędzi (front),
   SMD testera na spodzie między J6 a U1 (x 28–68 mm, nie dalej niż 68,5 – przelotki J3 przy x 69,25); użytkownik wybrał
   „upchnij na 80x80” zamiast powiększenia płytki. FPGA: `quartus/ip/proto_io` (Avalon 0x0003_0000, kolejki TX 512×10 /
   RX 512×9 w `pt_ram.vhd` – osobna encja, bo wnioskowanie w procesie dawało rejestry zamiast M9K), HOLD (zapis adres 5),
@@ -103,9 +103,9 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   `pcb/tools/place_parts.py` (2026-11-24, Python KiCada): footprinty z netlisty (kicadsexpr) na płytkę z sieciami,
   ścieżką symbolu (pod „Update PCB from Schematic”) i polami; rozmieszczenie w tabeli `PLACE` (mm od lewego górnego
   rogu płytki). Nowe UUID przez `Duplicate(False)` (kopia FOOTPRINT() powiela UUID biblioteki → DRC myli elementy).
-  U1 obrócony o 90° (piny 37–72 do buforów). Od 2026-11-24 CH0..15 = piny 60, 59, 58, 57, 56, 55, 54 (CH6, od 2026-11-25; wcześniej 52), 50, 47, 46,
-  45, 44, 43, 41, 39, 38 (malejąco = CH0 u góry, jak na J3) – w `.qsf`, etykietach U1 i README; obraz FPGA
-  (.sof/.pof) przebudowany 2026-11-25 z testerem i UART 110/111 (70 % LE, setup +6,0 ns, I2C SCL 3:2 od 2026-11-25; we flash płytki ewaluacyjnej jest jeszcze .pof ze starymi pinami). 2026-11-25 scalenie z drugim komputerem: PCB = lokalne rozmieszczenie i ścieżki użytkownika + footprinty testera z pozycji zdalnych + nowe J1 + strefa GND In1; zdalne ścieżki (na starym rozmieszczeniu) odrzucone. Odsprzęganie U1 na spodzie.
+  U1 obrócony o 90° (piny 37–72 do buforów). Od 2026-12-09 CH0..15 = piny 70, 69, 66, 65, 64, 62, 61, 60, 59, 58,
+  57, 56, 55, 54, 52, 50 (malejąco = CH0 u góry, jak na J3; wcześniej 60…38) – w `.qsf`, etykietach U1 i README; obraz FPGA
+  (.sof/.pof) przebudowany 2026-12-09 z nowym przypisaniem pinów (70 % LE, setup +6,03 ns, I2C SCL 3:2 od 2026-11-25; we flash płytki ewaluacyjnej jest jeszcze .pof ze starymi pinami). 2026-12-09: strefa GND na całej warstwie In1 (dodana skryptem, nazwa GND_In1; wcześniej usunięta przez użytkownika). 2026-11-25 scalenie z drugim komputerem: PCB = lokalne rozmieszczenie i ścieżki użytkownika + footprinty testera z pozycji zdalnych + nowe J1 + strefa GND In1; zdalne ścieżki (na starym rozmieszczeniu) odrzucone. Odsprzęganie U1 na spodzie.
   Reguły: klasa Default ścieżka 0,3 mm, przelotka 0,6/0,4 mm, odstęp 0,2 mm; U8 (VSSOP 0,5 mm) lokalny odstęp
   0,15 mm na footprincie – `kicad-cli pcb drc` nie wczytuje `.kicad_dru`.
   **Wzorzec układu = arkusz Config (poprawiony ręcznie przez użytkownika):** format A4, notatki u góry, bloki
