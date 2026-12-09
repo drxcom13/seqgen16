@@ -1,0 +1,185 @@
+{
+  "jobs": [
+    {
+      "id": "c70d1f7a-ae78-4db4-aaaa-f591eb5693f4",
+      "type": "pcb_export_gerbers",
+      "description": "Gerbers (JLCPCB)",
+      "settings": {
+        "output_dir": "",
+        "layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu",
+          "F.Paste",
+          "B.Paste",
+          "F.SilkS",
+          "B.SilkS",
+          "F.Mask",
+          "B.Mask",
+          "Edge.Cuts"
+        ],
+        "layers_to_include_on_all_layers": [],
+        "create_gerber_job_file": false,
+        "use_x2_format": false,
+        "include_netlist_attributes": false,
+        "disable_aperture_macros": false,
+        "use_protel_file_extension": true,
+        "subtract_solder_mask_from_silk": true,
+        "precision": 6,
+        "plot_footprint_values": false,
+        "plot_ref_des": true,
+        "plot_drawing_sheet": false,
+        "use_drill_origin": false,
+        "check_zones": true
+      }
+    },
+    {
+      "id": "0052b010-71c8-49a6-8f3a-759a1931cd0f",
+      "type": "pcb_export_drill",
+      "description": "Drill files (JLCPCB)",
+      "settings": {
+        "output_dir": "",
+        "format": "excellon",
+        "drill_origin": "abs",
+        "units": "mm",
+        "zero_format": "decimal",
+        "generate_map": false,
+        "excellon.combine_pth_npth": false,
+        "excellon.oval_drill_route": false,
+        "excellon.mirror_y": false,
+        "excellon.minimal_header": false
+      }
+    },
+    {
+      "id": "438a17ea-6b38-4c6b-a908-0334bec8ad89",
+      "type": "sch_export_bom",
+      "description": "BOM (JLCPCB assembly)",
+      "settings": {
+        "output_filename": "seqgen16-bom.csv",
+        "field_delimiter": ",",
+        "string_delimiter": "\"",
+        "ref_delimiter": ",",
+        "ref_range_delimiter": "",
+        "fields_ordered": [
+          "Value",
+          "Reference",
+          "Footprint",
+          "LCSC"
+        ],
+        "fields_labels": [
+          "Comment",
+          "Designator",
+          "Footprint",
+          "LCSC Part #"
+        ],
+        "fields_group_by": [
+          "Value",
+          "Footprint"
+        ],
+        "sort_field": "Reference",
+        "sort_asc": true,
+        "exclude_dnp": true,
+        "group_symbols": true
+      }
+    },
+    {
+      "id": "cf3ab483-caf2-40a5-a7a8-5fd29895bdb4",
+      "type": "pcb_export_pos",
+      "description": "Pick and place (JLCPCB assembly)",
+      "settings": {
+        "output_filename": "seqgen16-cpl.csv",
+        "format": "csv",
+        "units": "mm",
+        "side": "both",
+        "single_file": true,
+        "use_drill_place_file_origin": false,
+        "smd_only": false,
+        "exclude_dnp": true,
+        "negate_bottom_x": false
+      }
+    },
+    {
+      "id": "1f8e8026-4b01-406a-be46-c63378481b5b",
+      "type": "sch_export_plot_pdf",
+      "description": "Schematic PDF",
+      "settings": {
+        "output_filename": "seqgen16-schematic.pdf",
+        "format": "pdf",
+        "plot_all": true,
+        "plot_drawing_sheet": true,
+        "black_and_white": false,
+        "page_size": "auto",
+        "pdf_hierarchical_links": true,
+        "pdf_property_popups": true
+      }
+    },
+    {
+      "id": "f081156b-f763-49e4-907c-05d6c22c2a12",
+      "type": "pcb_export_pdf",
+      "description": "PCB copper layers PDF",
+      "settings": {
+        "output_filename": "seqgen16-copper.pdf",
+        "layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "layers_to_include_on_all_layers": [
+          "Edge.Cuts"
+        ],
+        "pdf_gen_mode": "one-page-per-layer-one-file",
+        "black_and_white": false,
+        "drill_shape": "small",
+        "plot_footprint_values": false,
+        "plot_ref_des": false,
+        "scale": 1.0,
+        "check_zones": true,
+        "single_document": true
+      }
+    }
+  ],
+  "meta": {
+    "version": 1
+  },
+  "outputs": [
+    {
+      "id": "f2151359-371f-4b36-9287-7e8d801c978d",
+      "type": "folder",
+      "description": "JLCPCB assembly (BOM + CPL)",
+      "only": [
+        "438a17ea-6b38-4c6b-a908-0334bec8ad89",
+        "cf3ab483-caf2-40a5-a7a8-5fd29895bdb4"
+      ],
+      "settings": {
+        "output_path": "production/jlcpcb"
+      }
+    },
+    {
+      "id": "7bcabab5-d986-4849-8192-cd861782857c",
+      "type": "folder",
+      "description": "Documentation PDFs",
+      "only": [
+        "1f8e8026-4b01-406a-be46-c63378481b5b",
+        "f081156b-f763-49e4-907c-05d6c22c2a12"
+      ],
+      "settings": {
+        "output_path": "production/docs"
+      }
+    },
+    {
+      "id": "215750c8-16c6-4f28-8bf2-ecab0e04645c",
+      "type": "archive",
+      "description": "JLCPCB fabrication (Gerber + drill ZIP)",
+      "only": [
+        "c70d1f7a-ae78-4db4-aaaa-f591eb5693f4",
+        "0052b010-71c8-49a6-8f3a-759a1931cd0f"
+      ],
+      "settings": {
+        "output_path": "production/jlcpcb/seqgen16-gerbers.zip",
+        "format": "zip"
+      }
+    }
+  ]
+}
