@@ -5,7 +5,11 @@
 	(uuid "c8e4a2b6-71d3-4f0e-8b5a-6d2e9c1f3a47")
 	(paper "A4")
 	(title_block
-		(title "SeqGen16 - clock, configuration, JTAG")
+		(title "16-channel Sequence Generator")
+		(date "2026-12-09")
+		(rev "A01")
+		(company "IXCOM")
+		(comment 1 "Jakub Pilch")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_02x05_Odd_Even"

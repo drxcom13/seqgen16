@@ -5,7 +5,11 @@
 	(uuid "632aede4-e3f7-45cb-9884-4c6bea2fef8a")
 	(paper "A4")
 	(title_block
-		(title "SeqGen16 - power supply")
+		(title "16-channel Sequence Generator")
+		(date "2026-12-09")
+		(rev "A01")
+		(company "IXCOM")
+		(comment 1 "Jakub Pilch")
 	)
 	(lib_symbols
 		(symbol "Device:C"

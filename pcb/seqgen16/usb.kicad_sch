@@ -5,7 +5,11 @@
 	(uuid "1629204b-a0c2-4310-8914-fdb935bb3391")
 	(paper "A4")
 	(title_block
-		(title "SeqGen16 - USB-UART")
+		(title "16-channel Sequence Generator")
+		(date "2026-12-09")
+		(rev "A01")
+		(company "IXCOM")
+		(comment 1 "Jakub Pilch")
 	)
 	(lib_symbols
 		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"

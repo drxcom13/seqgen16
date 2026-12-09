@@ -5,7 +5,11 @@
 	(uuid "4f76cd24-c827-4bac-8f4f-e754cd2133d4")
 	(paper "A4")
 	(title_block
-		(title "SeqGen16 - output buffers")
+		(title "16-channel Sequence Generator")
+		(date "2026-12-09")
+		(rev "A01")
+		(company "IXCOM")
+		(comment 1 "Jakub Pilch")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_02x02_Odd_Even"

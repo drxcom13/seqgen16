@@ -5,7 +5,11 @@
 	(uuid "57045bb3-eef3-4ded-ac1f-f0c92046707b")
 	(paper "A4")
 	(title_block
-		(title "SeqGen16 - protocol tester (SPI / I2C / UART)")
+		(title "16-channel Sequence Generator")
+		(date "2026-12-09")
+		(rev "A01")
+		(company "IXCOM")
+		(comment 1 "Jakub Pilch")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_02x06_Odd_Even"
