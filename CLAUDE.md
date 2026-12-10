@@ -252,13 +252,20 @@ Uwagi do pracy równoległej:
 
 ## Stan na koniec ostatniej sesji
 
-**PCB (2026-12-10, commit 387d3e3): rozmieszczenie i trasowanie skończone, gotowe do zamówienia.** DRC z parzystością
-schematu: 0 błędów połączeń, 0 niepołączonych; zostają 3 ostrzeżenia `starved_thermal` (C4 pad 2, U19 pad 5, J2 pad 2 –
-każdy pad ma inne połączenie z GND, akceptowane). ERC: tylko ostrzeżenie `lib_symbol_mismatch` U10. Pliki produkcyjne
-wygenerowane. Przed zamówieniem: sprawdzić u producenta przelotki 0,45/0,3 (pierścień 0,075 mm) i tekst 0,6 mm;
-numery LCSC i CPL w formacie JLCPCB gotowe (2026-12-10; obroty sprawdzić w podglądzie JLCPCB). Przelotka GND pod „Rev A01” (x 24,25, y 75,5) – użytkownik
-zdecydował zostawić. DRC sprawdzać na kopii po `ZONE_FILLER(b).Fill(b.Zones())` – zapisany plik ma nieaktualne
-wypełnienia i daje fałszywe błędy stref.
+**PCB (2026-12-10, commit 196d123): wersja do produkcji (rev A01) – użytkownik uznał płytkę za gotową.**
+Po ostatnich poprawkach użytkownika: przelotki GND w padach LDO U11–U13, C2 przy pinie 20 FT232, C44 na spodzie pod X1,
+szersze ścieżki GND, odstęp strefy GND_OUT 0,4 mm, 5 obszarów keepout (bez wylewek) pod J2, J3, J4/J5, J6.
+Dodane: 6 fiduciali, numery LCSC (schematy + pole na footprintach), CPL dla JLCPCB (`jlc_cpl.py`), modele 3D wszystkich
+montowanych elementów. DRC z parzystością schematu: 0 błędów, 0 niepołączonych, 0 ostrzeżeń parzystości; zostają
+4 `starved_thermal` (C4 pad 2, Q2 pad 2, U2 pad 7, J2 pad 2 – każdy pad ma inne połączenie z GND, akceptowane).
+ERC: tylko ostrzeżenie `lib_symbol_mismatch` U10. Pliki produkcyjne wygenerowane (w `.gitignore` – generować przed
+zamówieniem). Rendery do README: `docs/pcb_top.png`, `docs/pcb_bottom.png`, `docs/pcb_3d.png` (`kicad-cli pcb render`,
+3D: `--rotate "-40,0,25" --zoom 0.9 --floor`) – odświeżyć po zmianach płytki.
+Przed zamówieniem: sprawdzić u producenta przelotki 0,45/0,3 (pierścień 0,075 mm) i tekst 0,6 mm; obroty w podglądzie
+montażu JLCPCB; dostępność w LCSC – U1 (C17527731) nie było na stanie, U9 TPSM828302 (C34844058) tylko pojedyncze sztuki.
+Przelotka GND pod „Rev A01” (x 24,25, y 75,5) i data „2026-12-09” na opisie – użytkownik zdecydował zostawić.
+DRC sprawdzać na kopii po `ZONE_FILLER(b).Fill(b.Zones())` – zapisany plik ma nieaktualne wypełnienia i daje
+fałszywe błędy stref.
 
 Kompilacja FPGA z testerem (2026-11-25): 69 % LE, **M9K 42/42 (100 %)**, setup +7,747 ns, hold +0,286 ns.
 Żeby się zmieścić: RAM Nios 16 → **12 KB** (`create_system.tcl`, `link.ld`, `hw.h`, `mkhex`, `fw_sim.py`); firmware

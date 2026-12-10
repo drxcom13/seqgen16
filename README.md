@@ -104,8 +104,8 @@ pc/            seqgen.py (biblioteka), seqgen_gui.py, seqgen_cli.py, patterns.py
                fw_sim.py (symulator RV32I firmware), test_seqgen.py, test_firmware.py
 sim/           tb_seq_gen16.vhd + run_sim.do / run_sim.ps1 (Questa) – testbench samosprawdzający
 examples/      demo_16ch.json
-pcb/seqgen16/  projekt KiCad własnej płytki (w toku): arkusze FPGA, USB, Power, Outputs
-docs/          schemat blokowy (SVG/PNG), zrzuty ekranu aplikacji
+pcb/seqgen16/  projekt KiCad własnej płytki: arkusze FPGA, USB, Power, Outputs, Config, Protocol tester
+docs/          schemat blokowy (SVG/PNG), zrzuty ekranu aplikacji, rendery PCB
 CLAUDE.md      notatki dla asystenta AI (Claude Code) – stan projektu, decyzje, pułapki
 ```
 
@@ -127,6 +127,26 @@ CLAUDE.md      notatki dla asystenta AI (Claude Code) – stan projektu, decyzje
 4. Programowanie: `output_files\seqgen16.sof` (SRAM, do testów) lub `seqgen16.pof` (flash, zostaje po
    wyłączeniu zasilania) przez USB-Blaster na złączu JTAG J10.
    Późniejsze zmiany samego firmware bez ponownej kompilacji FPGA: `.\fw\build.ps1 -UpdateSof`.
+
+## Płytka drukowana (PCB)
+
+Własna płytka `pcb/seqgen16` (KiCad 10): 80 × 80 mm, 4 warstwy (F.Cu, In1 = GND, In2 = zasilania, B.Cu),
+4 otwory M3, rev A01. Rozmieszczenie i trasowanie zakończone; DRC z porównaniem ze schematem bez błędów
+i bez niepołączonych sieci. Płytka nie była jeszcze produkowana ani uruchamiana.
+
+![Płytka SeqGen16 – widok 3D](docs/pcb_3d.png)
+
+| Strona górna | Strona dolna |
+|---|---|
+| ![PCB – strona górna](docs/pcb_top.png) | ![PCB – strona dolna](docs/pcb_bottom.png) |
+
+- **Lewa krawędź:** USB-C (FT232RNL, zasilanie 5 V z USB), diody TX/RX, przycisk RESET, zworki BOOT_SEL / nCONFIG.
+- **Prawa krawędź:** J3 (2×16, wyjścia CH0…CH15), J4 (BASE_CLK), J5 (SYNC) – złącza kątowe,
+  bufory TXU0104/TXU0102 z programowanym poziomem 1,8 / 2,5 / 3,3 / 5 V.
+- **Górna krawędź:** J6 – tester protokołów SPI / I2C / UART, JP3 – pull-upy I2C.
+- **Dolna część:** zasilanie (TPSM828302 3,3 V, LDO poziomów wyjść), JTAG J2, oscylator 50 MHz.
+- Montaż w JLCPCB: pliki z `pcb/seqgen16/out.kicad_jobset` (Gerber, BOM z numerami LCSC, CPL przez
+  `pcb/tools/jlc_cpl.py`), fiduciale na obu stronach. Obudowa do druku 3D: [`enclosure/`](enclosure/README.md).
 
 ## Podłączenie
 
