@@ -15,18 +15,18 @@ Dwuczęściowa obudowa do druku 3D pod płytkę `pcb/seqgen16` (80 × 80 mm). Wy
 - **Base:** dno 2 mm, 4 słupki Ø7 pod otworami M3 (PCB 5 mm nad dnem – miejsce na końcówki pinów THT
   ~3 mm i elementy testera na spodzie), pogłębienia pod łby śrub od spodu, szczeliny wentylacyjne pod
   LDO (U11–U13).
-- **Lid:** 11 mm nad PCB (zworki z nasadkami ~9 mm), słupki dociskające PCB z otworami Ø4 na wtopki M3,
-  wycięcia w ściankach: USB-C 13 × 7 mm (miejsce na wtyk z obudową), J3, J4+J5, J6 (wysokość 5,9 mm –
-  wchodzi żeńska listwa 2,54 mm, piny wystają ~4 mm za ściankę). W pokrywie: otwór JTAG 18 × 10,5 mm
-  (wtyk IDC USB-Blastera od góry), okno JP3 (I2C pull-up), otwór RESET Ø3 z tulejką prowadzącą
-  (wciskanie szpilką), otwory LED TX/RX/PWR Ø2 i szczelina na D22/D23, szczeliny wentylacyjne, opisy
-  grawerowane 0,6 mm.
-- Zworki JP1/JP2 (nCONFIG, BOOT_SEL) są dostępne po zdjęciu pokrywy.
+- **Lid:** 11 mm nad PCB (zworki z nasadkami ~9 mm), słupki Ø8 dociskające PCB z otworami Ø4,0 × 8 mm
+  na wtopki M3, wycięcia w ściankach: USB-C 13 × 7 mm (miejsce na wtyk z obudową), J3, J4+J5, J6
+  (wysokość 5,9 mm – wchodzi żeńska listwa 2,54 mm, piny wystają ~4 mm za ściankę). W pokrywie: okno JP3
+  (I2C pull-up), otwór RESET Ø3 z tulejką prowadzącą (wciskanie szpilką), otwory LED TX/RX/PWR Ø2,
+  szczeliny wentylacyjne, opisy grawerowane 0,6 mm.
+- JTAG (J2), zworki JP1/JP2 (nCONFIG, BOOT_SEL) i diody D22/D23 są dostępne po zdjęciu pokrywy.
 
 ## Montaż
 
-4 × śruba **M3 × 12** (DIN 912 / ISO 7380) od spodu, przez słupek, PCB, w **wtopki M3** w pokrywie
-(np. M3 × 5,7, otwór Ø4,0). Bez wtopek: `INSERT_D = 2.5` w skrypcie i wkręty samogwintujące.
+4 × **wtopka M3** (heat-set insert, np. M3 × 5,7 mm, Ø zewn. ~4,6–5 mm) wciśnięta lutownicą w słupki pokrywy
+(otwór Ø4,0, głębokość 8 mm) i 4 × śruba **M3 × 12** (DIN 912 / ISO 7380) od spodu: pogłębienie w dnie,
+słupek, PCB, wtopka (~6,6 mm gwintu w wtopce). Średnicę otworu pod konkretne wtopki ustawia `INSERT_D`.
 
 Druk: base dnem do stołu, lid górą do stołu (bez podpór). PETG/ASA przy dłuższej pracy LDO przy 5 V.
 

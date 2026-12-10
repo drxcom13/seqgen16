@@ -150,8 +150,10 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   **Obudowa (2026-12-10, `enclosure/`):** dwie części do druku 3D, 85 × 85 × 21,6 mm, generowane skryptem
   `enclosure/make_enclosure.py` (parametry na początku; FCStd/STEP/STL to wyjścia skryptu – nie edytować ręcznie).
   Podział na wysokości górnej strony PCB, bo kątowe J3/J4/J5/J6 wystają ~6 mm za krawędź: base (dno 2 mm, słupki
-  5 mm, PCB z = 7,0…8,6) + lid (11 mm nad PCB, wycięcia w ściankach otwarte od dołu, okna JTAG/JP3, RESET Ø3 z tulejką,
-  otwory LED, grawer). M3×12 od spodu we wtopki M3 w pokrywie (Ø4,0). Układ: X = x płytki, Y = 80 − y płytki.
+  5 mm, PCB z = 7,0…8,6) + lid (11 mm nad PCB, wycięcia w ściankach otwarte od dołu, okno JP3, RESET Ø3 z tulejką,
+  otwory LED TX/RX/PWR, grawer). **Bez okna JTAG i otworu D22/D23** (usunięte na prośbę użytkownika – dostęp po zdjęciu
+  pokrywy). Mocowanie: **wtopki M3 (heat-set) w słupkach pokrywy Ø8** (otwór Ø4,0 × 8 mm, wymóg użytkownika – druk 3D),
+  śruby M3×12 od spodu. Układ: X = x płytki, Y = 80 − y płytki.
   **Pozycje złączy/otworów/LED przepisane ręcznie z `.kicad_pcb`** – przy zmianie rozmieszczenia poprawić skrypt.
   Kontrola kolizji: `kicad-cli pcb export step --subst-models -f -o enclosure\pcb.step ...` (w `.gitignore`), skrypt
   wypisuje objętość części wspólnej (ma być 0). Model STEP z kicad-cli: płytka na stronie (108,5; 65,0)…(188,5; 145,0),

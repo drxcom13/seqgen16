@@ -16,7 +16,8 @@
 #   base - floor, walls up to the PCB top, 4 standoffs, screws from below,
 #   lid  - walls with bottom-open notches for USB-C / J3 / J4 / J5 / J6 (the
 #          right-angle header pins stick out through the walls), pillars that
-#          clamp the PCB, M3 heat-set inserts, openings for JTAG, JP3, RESET, LEDs.
+#          clamp the PCB, M3 heat-set inserts, openings for JP3, RESET, TX/RX/PWR LEDs.
+#          JTAG (J2), JP1/JP2 and the user LEDs D22/D23 are reached with the lid off.
 
 import os
 import FreeCAD as App
@@ -37,11 +38,12 @@ R_OUT = 3.0           # outer corner radius
 R_IN = 1.0
 
 HOLES = [(4.0, 4.0), (76.0, 4.0), (4.0, 76.0), (76.0, 76.0)]   # M3, board coords
-POST_D = 7.0          # standoff / pillar diameter
+POST_D = 7.0          # base standoff diameter
+PILLAR_D = 8.0        # lid pillar diameter (wall around the insert)
 SCREW_D = 3.4         # M3 clearance
 HEAD_D = 6.5          # counterbore for M3 DIN912 / ISO7380 head
 HEAD_H = 3.2
-INSERT_D = 4.0        # M3 heat-set insert (e.g. 5.7 mm long) - use 2.5 for self-tapping
+INSERT_D = 4.0        # hole for an M3 heat-set insert (OD ~4.6-5, length <= 5.7)
 INSERT_H = 8.0
 
 ENGRAVE = 0.6         # label depth on the lid top
@@ -110,12 +112,10 @@ J45_Y = (fy(69.75), fy(53.8))          # J4 CLK + J5 SYNC (one notch)
 J6_X = (26.3, 43.4)                    # tester connector, top edge
 
 # lid openings (board coords)
-JTAG = (34.22, 59.23, 18.0, 10.5)      # J2 2x5 centre, opening w x h (IDC plug)
 JP3 = (48.82, 5.27, 5.0, 7.6)          # I2C pull-up jumper
 RESET = (6.92, 39.25)                  # SW1 PTS645, actuator 4.3 mm above PCB
 RESET_HOLE = 3.0
 LED_HOLES = [(6.9, 9.8), (7.0, 12.7), (7.14, 70.4)]   # TX, RX, PWR
-LED_SLOT = (7.1, 53.55, 2.2, 4.2)      # D22 + D23 (user LEDs), one slot
 
 VENT_X = [32 + 4 * i for i in range(9)]   # vents over the VCCB/PVCC LDOs
 VENT_Y = (fy(79.0), fy(69.0))
@@ -145,7 +145,7 @@ def make_lid():
     s = s.cut(rbox(IN_LO, IN_LO, Z_PCB_TOP - 1, IN_HI, IN_HI, Z_LID_IN, R_IN))
     # pillars clamp the PCB around the mounting holes
     for bx, by in HOLES:
-        s = s.fuse(cyl(bx, fy(by), Z_PCB_TOP, Z_LID_IN + 0.1, POST_D))
+        s = s.fuse(cyl(bx, fy(by), Z_PCB_TOP, Z_LID_IN + 0.1, PILLAR_D))
     # reset guide tube
     rx, ry = RESET[0], fy(RESET[1])
     s = s.fuse(cyl(rx, ry, Z_PCB_TOP + 4.3 + 1.0, Z_LID_IN + 0.1, RESET_HOLE + 2.5))
@@ -159,15 +159,12 @@ def make_lid():
         s = s.cut(box(IN_HI - 0.2, y0, zb, HI + 1, y1, Z_PCB_TOP + NOTCH_H))
     s = s.cut(box(J6_X[0], IN_HI - 0.2, zb, J6_X[1], HI + 1, Z_PCB_TOP + NOTCH_H))
     # top openings
-    for cx, cy, w, h in (JTAG, JP3):
-        s = s.cut(rbox(cx - w / 2, fy(cy) - h / 2, Z_LID_IN - 1,
-                       cx + w / 2, fy(cy) + h / 2, Z_TOP + 1, 0.8))
+    cx, cy, w, h = JP3
+    s = s.cut(rbox(cx - w / 2, fy(cy) - h / 2, Z_LID_IN - 1,
+                   cx + w / 2, fy(cy) + h / 2, Z_TOP + 1, 0.8))
     s = s.cut(cyl(rx, ry, Z_PCB_TOP + 1, Z_TOP + 1, RESET_HOLE))
     for bx, by in LED_HOLES:
         s = s.cut(cyl(bx, fy(by), Z_LID_IN - 1, Z_TOP + 1, 2.0))
-    cx, cy, w, h = LED_SLOT
-    s = s.cut(rbox(cx - w / 2, fy(cy) - h / 2, Z_LID_IN - 1,
-                   cx + w / 2, fy(cy) + h / 2, Z_TOP + 1, w / 2 - 0.01))
     for x in VENT_X:
         s = s.cut(rbox(x - VENT_W / 2, VENT_Y[0], Z_LID_IN - 1, x + VENT_W / 2,
                        VENT_Y[1], Z_TOP + 1, VENT_W / 2 - 0.01))
@@ -178,9 +175,7 @@ def make_lid():
         ("TX", 10.0, fy(9.8), 2.2, "left"),
         ("RX", 10.0, fy(12.7), 2.2, "left"),
         ("RESET", 10.0, ry, 2.5, "left"),
-        ("LED", 10.0, fy(53.55), 2.5, "left"),
         ("PWR", 10.0, fy(70.4), 2.5, "left"),
-        ("JTAG", JTAG[0], fy(JTAG[1]) + JTAG[3] / 2 + 2.6, 3.0, "center"),
         ("I2C PU", JP3[0] + 4.0, fy(JP3[1]), 2.5, "left"),
         ("PROTO", sum(J6_X) / 2, fy(5.5), 3.0, "center"),
         ("CH0", 78.5, fy(10.0), 2.5, "right"),
