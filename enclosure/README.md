@@ -1,7 +1,8 @@
 # Obudowa SeqGen16 (FreeCAD)
 
 Dwuczęściowa obudowa do druku 3D pod płytkę `pcb/seqgen16` (80 × 80 mm). Wymiary zewnętrzne
-**85 × 85 × 21,6 mm**, ścianki 2 mm, luz płytka–ścianka 0,5 mm.
+**85 × 85 × 21,6 mm**, ścianki 2 mm, luz płytka–ścianka 0,5 mm. Narożniki R3, górna krawędź pokrywy
+i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
 
 ![Obudowa](preview_closed.png)
 ![Rozstrzelony widok](preview_exploded.png)
@@ -19,7 +20,7 @@ Dwuczęściowa obudowa do druku 3D pod płytkę `pcb/seqgen16` (80 × 80 mm). Wy
   na wtopki M3, wycięcia w ściankach: USB-C 13 × 7 mm (miejsce na wtyk z obudową), J3, J4+J5, J6
   (wysokość 5,9 mm – wchodzi żeńska listwa 2,54 mm, piny wystają ~4 mm za ściankę). W pokrywie: okno JP3
   (I2C pull-up), otwór RESET Ø3 z tulejką prowadzącą (wciskanie szpilką), otwory LED TX/RX/PWR Ø2,
-  szczeliny wentylacyjne, opisy grawerowane 0,6 mm.
+  szczeliny wentylacyjne, opisy grawerowane 0,6 mm (nad J3 linia łącząca CH0 i CH15).
 - JTAG (J2), zworki JP1/JP2 (nCONFIG, BOOT_SEL) i diody D22/D23 są dostępne po zdjęciu pokrywy.
 
 ## Montaż

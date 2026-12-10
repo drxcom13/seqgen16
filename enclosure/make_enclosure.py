@@ -36,6 +36,7 @@ LID_CLEAR = 11.0      # PCB top to lid underside (headers + jumper caps ~9 mm)
 LID_T = 2.0
 R_OUT = 3.0           # outer corner radius
 R_IN = 1.0
+R_EDGE = 1.5          # rounding of the top (lid) and bottom (base) outer edges
 
 HOLES = [(4.0, 4.0), (76.0, 4.0), (4.0, 76.0), (76.0, 76.0)]   # M3, board coords
 POST_D = 7.0          # base standoff diameter
@@ -47,6 +48,8 @@ INSERT_D = 4.0        # hole for an M3 heat-set insert (OD ~4.6-5, length <= 5.7
 INSERT_H = 8.0
 
 ENGRAVE = 0.6         # label depth on the lid top
+LINE_W = 0.8          # engraved CH0..CH15 line width
+LINE_GAP = 1.2        # gap between the line ends and the labels
 FONT = r"C:\Windows\Fonts\arialbd.ttf"
 
 # derived Z levels
@@ -76,6 +79,13 @@ def rbox(x0, y0, z0, x1, y1, z1, r):
     edges = [e for e in b.Edges
              if abs(e.Vertexes[0].Point.z - e.Vertexes[1].Point.z) > 1e-6]
     return b.makeFillet(r, edges)
+
+
+def round_face_edges(shape, z, r):
+    """fillet all edges lying in the plane z (outer perimeter of a block)"""
+    edges = [e for e in shape.Edges
+             if abs(e.BoundBox.ZMin - z) < 1e-6 and abs(e.BoundBox.ZMax - z) < 1e-6]
+    return shape.makeFillet(r, edges)
 
 
 def cyl(x, y, z0, z1, d):
@@ -123,7 +133,7 @@ VENT_W = 1.6
 
 
 def make_base():
-    s = rbox(LO, LO, 0, HI, HI, Z_PCB_TOP, R_OUT)
+    s = round_face_edges(rbox(LO, LO, 0, HI, HI, Z_PCB_TOP, R_OUT), 0.0, R_EDGE)
     s = s.cut(rbox(IN_LO, IN_LO, FLOOR, IN_HI, IN_HI, Z_TOP, R_IN))
     for bx, by in HOLES:
         s = s.fuse(cyl(bx, fy(by), FLOOR - 0.1, Z_PCB_BOT, POST_D))
@@ -141,7 +151,7 @@ def make_base():
 
 
 def make_lid():
-    s = rbox(LO, LO, Z_PCB_TOP, HI, HI, Z_TOP, R_OUT)
+    s = round_face_edges(rbox(LO, LO, Z_PCB_TOP, HI, HI, Z_TOP, R_OUT), Z_TOP, R_EDGE)
     s = s.cut(rbox(IN_LO, IN_LO, Z_PCB_TOP - 1, IN_HI, IN_HI, Z_LID_IN, R_IN))
     # pillars clamp the PCB around the mounting holes
     for bx, by in HOLES:
@@ -183,10 +193,20 @@ def make_lid():
         ("CLK", 78.5, fy(57.3), 2.5, "right"),
         ("SYNC", 78.5, fy(66.3), 2.5, "right"),
     ]
+    tools = {}
     for t, x, y, size, al in labels:
         tool = text(t, x, y, size, al)
         if tool is not None:
+            tools[t] = tool
             s = s.cut(tool)
+    # J3 bracket: engraved line from below "CH0" to above "CH15",
+    # centred under the "CH0" label
+    if "CH0" in tools and "CH15" in tools:
+        b0, b15 = tools["CH0"].BoundBox, tools["CH15"].BoundBox
+        lx = (b0.XMin + b0.XMax) / 2
+        y_top, y_bot = b0.YMin - LINE_GAP, b15.YMax + LINE_GAP
+        s = s.cut(rbox(lx - LINE_W / 2, y_bot, Z_TOP - ENGRAVE,
+                       lx + LINE_W / 2, y_top, Z_TOP + 1, LINE_W / 2 - 0.01))
     return s.removeSplitter()
 
 
