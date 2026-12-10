@@ -198,7 +198,7 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
 ## Weryfikacja – jak uruchomić
 
 ```powershell
-cd pc ; python -m unittest test_seqgen test_firmware -v   # 40 testów; test_firmware wymaga fw/build/fw.bin
+cd pc ; python -m unittest test_seqgen test_firmware -v   # 52 testy (28 + 24); test_firmware wymaga fw/build/fw.bin
 .\sim\run_sim.ps1                                          # Questa, oczekiwane "TEST PASSED"
 .\fw\build.ps1 [-UpdateSof]                                # firmware -> quartus\onchip_ram.hex (+ obraz FPGA)
 .\quartus\build_fpga.ps1                                   # Platform Designer + pełna kompilacja (~3 min)
