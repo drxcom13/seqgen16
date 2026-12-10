@@ -73,7 +73,8 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   nie może ich otworzyć) + U20 SN74LVC2T45 (DIR = GND) jako wejście; zwykłe translatory I2C (TXS0102, PCA9306, LSF)
   odrzucone – wymagają VCCA < VCCB, a PVCC może być 1,8 V. JP3 = pull-upy 2,2k do PVCC. 33R + TSD05C na każdej linii,
   100k do poziomu spoczynkowego. Piny FPGA (od 2026-12-09): 97 SCK, 88 MOSI, 86 CS, 92 MISO, 87 DIR_SPI, 91 DIR_MISO,
-  85 TX, 84 DIR_TX, 81 RX, 96/93 SDA_IN/SCL_IN, 90/89 SDA_DRV/SCL_DRV. PCB: J6 i JP3 na górnej krawędzi (front),
+  85 TX, 84 DIR_TX, 81 RX, 96/93 SDA_IN/SCL_IN, 90/89 SDA_DRV/SCL_DRV. PCB: J6 (od 2026-12-10 złącze kątowe
+  `PinHeader_2x06_P2.54mm_Horizontal`, piny wystają za górną krawędź) i JP3 na górnej krawędzi (front),
   SMD testera na spodzie między J6 a U1 (x 28–68 mm, nie dalej niż 68,5 – przelotki J3 przy x 69,25); użytkownik wybrał
   „upchnij na 80x80” zamiast powiększenia płytki. FPGA: `quartus/ip/proto_io` (Avalon 0x0003_0000, kolejki TX 512×10 /
   RX 512×9 w `pt_ram.vhd` – osobna encja, bo wnioskowanie w procesie dawało rejestry zamiast M9K), HOLD (zapis adres 5),
@@ -106,8 +107,26 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   U1 obrócony o 90° (piny 37–72 do buforów). Od 2026-12-09 CH0..15 = piny 70, 69, 66, 65, 64, 62, 61, 60, 59, 58,
   57, 56, 55, 54, 52, 50 (malejąco = CH0 u góry, jak na J3; wcześniej 60…38) – w `.qsf`, etykietach U1 i README; obraz FPGA
   (.sof/.pof) przebudowany 2026-12-09 z nowym przypisaniem pinów (70 % LE, setup +6,03 ns, I2C SCL 3:2 od 2026-11-25; we flash płytki ewaluacyjnej jest jeszcze .pof ze starymi pinami). 2026-12-09: strefa GND na całej warstwie In1 (dodana skryptem, nazwa GND_In1; wcześniej usunięta przez użytkownika). 2026-11-25 scalenie z drugim komputerem: PCB = lokalne rozmieszczenie i ścieżki użytkownika + footprinty testera z pozycji zdalnych + nowe J1 + strefa GND In1; zdalne ścieżki (na starym rozmieszczeniu) odrzucone. Odsprzęganie U1 na spodzie.
-  Reguły: klasa Default ścieżka 0,3 mm, przelotka 0,6/0,4 mm, odstęp 0,2 mm; U8 (VSSOP 0,5 mm) lokalny odstęp
+  Reguły: klasa Default ścieżka 0,3 mm, odstęp 0,2 mm; **wszystkie przelotki 0,45/0,3 mm** (od 2026-12-09, wcześniej
+  0,6/0,4); min. tekst 0,6 mm, min. otwór–otwór 0,2 mm, silk_edge_clearance wyłączone (ustawienia użytkownika w
+  `.kicad_pro` – nie cofać). U8 (VSSOP 0,5 mm) lokalny odstęp
   0,15 mm na footprincie – `kicad-cli pcb drc` nie wczytuje `.kicad_dru`.
+  Przelotki zszywające GND (2026-12-09): 35 szt. w siatce 10 mm (punkty 5, 15 … 75 mm, przesunięte do ±4 mm), oznaczone
+  „free”; skrypt pilnował: miedź GND na F/B/In1, poza courtyardami, ≥ 0,35 mm od ścieżek innych sieci (także na In2,
+  gdzie pod strefami biegną ścieżki zasilania) i tylko w szerokiej miedzi In2. Bez „free” KiCad przypisuje wolnej
+  przelotce sieć strefy z In2.
+  Opis górny (2026-12-10): logo IXCOM = footprint `LOGO1` (board only, poza BOM/CPL, rysowany liniami skryptem –
+  nie z biblioteki), tekst „SeqGen16  Rev A01” / „2026-12-09” wpisany na stałe (zmieniać ręcznie przy nowej wersji),
+  legenda pinów J6, opisy ch0/ch15, OUT, BASE_CLK, SYNC, I2C PU. Tabelki tytułowe arkuszy: rev A01, firma IXCOM.
+  **Pliki produkcyjne:** `pcb/seqgen16/out.kicad_jobset` (6 zadań → `pcb/seqgen16/production/`, w `.gitignore`):
+  `jlcpcb/seqgen16-gerbers.zip` (Gerber bez X2, rozszerzenia Protel, maska odjęta od opisu, Excellon mm PTH/NPTH
+  osobno), `jlcpcb/seqgen16-bom.csv` (kolumna LCSC pusta – symbole nie mają pola `LCSC`),
+  `jlcpcb/seqgen16-cpl-all-pos.csv` (nagłówki KiCada, nie JLCPCB), `docs/seqgen16-schematic.pdf`,
+  `docs/seqgen16-copper.pdf` (strona na warstwę miedzi). Uruchamiać **z katalogu `pcb/seqgen16` z bezwzględnymi
+  ścieżkami** (`kicad-cli jobset run -f "$PWD\out.kicad_jobset" "$PWD\seqgen16.kicad_pro"`): ścieżki wyjść są
+  względne do bieżącego katalogu; `${KIPRJMOD}` w ścieżce wyjścia i względne `-f` wywracają kicad-cli 10 (segfault /
+  bad_alloc po pierwszym wyjściu); stdout do /dev/null daje kod 6. Archiwum ZIP nie tworzy katalogu – musi być po
+  wyjściu folderu w tym samym katalogu. Podgląd: `kicad-cli pcb render --side top`.
   **Wzorzec układu = arkusz Config (poprawiony ręcznie przez użytkownika):** format A4, notatki u góry, bloki
   funkcjonalne w rzędach, elementy 2-pinowe pionowo, +3V3 symbolem u góry, GND symbolem na dole (osobny symbol przy
   każdym elemencie), krótkie przewody, opisy Ref/Value po prawej. FPGA i Config układał użytkownik – nie ruszać.
@@ -201,6 +220,14 @@ Uwagi do pracy równoległej:
   ustawić ten sam adres.
 
 ## Stan na koniec ostatniej sesji
+
+**PCB (2026-12-10, commit 387d3e3): rozmieszczenie i trasowanie skończone, gotowe do zamówienia.** DRC z parzystością
+schematu: 0 błędów połączeń, 0 niepołączonych; zostają 3 ostrzeżenia `starved_thermal` (C4 pad 2, U19 pad 5, J2 pad 2 –
+każdy pad ma inne połączenie z GND, akceptowane). ERC: tylko ostrzeżenie `lib_symbol_mismatch` U10. Pliki produkcyjne
+wygenerowane. Przed zamówieniem: sprawdzić u producenta przelotki 0,45/0,3 (pierścień 0,075 mm) i tekst 0,6 mm;
+do montażu JLCPCB uzupełnić numery LCSC i nagłówki CPL. Przelotka GND pod „Rev A01” (x 24,25, y 75,5) – użytkownik
+zdecydował zostawić. DRC sprawdzać na kopii po `ZONE_FILLER(b).Fill(b.Zones())` – zapisany plik ma nieaktualne
+wypełnienia i daje fałszywe błędy stref.
 
 Kompilacja FPGA z testerem (2026-11-25): 69 % LE, **M9K 42/42 (100 %)**, setup +7,747 ns, hold +0,286 ns.
 Żeby się zmieścić: RAM Nios 16 → **12 KB** (`create_system.tcl`, `link.ld`, `hw.h`, `mkhex`, `fw_sim.py`); firmware
