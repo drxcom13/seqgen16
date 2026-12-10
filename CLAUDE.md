@@ -153,7 +153,9 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   5 mm, PCB z = 7,0…8,6) + lid (11 mm nad PCB, wycięcia w ściankach otwarte od dołu, okno JP3, RESET Ø3 z tulejką,
   otwory LED TX/RX/PWR, grawer). **Bez okna JTAG i otworu D22/D23** (usunięte na prośbę użytkownika – dostęp po zdjęciu
   pokrywy). Mocowanie: **wtopki M3 (heat-set) w słupkach pokrywy Ø8** (otwór Ø4,0 × 8 mm, wymóg użytkownika – druk 3D),
-  śruby M3×12 od spodu. Układ: X = x płytki, Y = 80 − y płytki.
+  śruby M3×12 od spodu. Na prośbę użytkownika: grawerowana linia łącząca napisy CH0 i CH15 nad J3 (0,8 mm, pod
+  środkiem „CH0”, `LINE_W`/`LINE_GAP`) oraz zaokrąglenie R1,5 górnej krawędzi pokrywy i dolnej krawędzi podstawy
+  (`R_EDGE`; krawędzie na styku części ostre, narożniki pionowe R3). Układ: X = x płytki, Y = 80 − y płytki.
   **Pozycje złączy/otworów/LED przepisane ręcznie z `.kicad_pcb`** – przy zmianie rozmieszczenia poprawić skrypt.
   Kontrola kolizji: `kicad-cli pcb export step --subst-models -f -o enclosure\pcb.step ...` (w `.gitignore`), skrypt
   wypisuje objętość części wspólnej (ma być 0). Model STEP z kicad-cli: płytka na stronie (108,5; 65,0)…(188,5; 145,0),
@@ -253,7 +255,7 @@ symulacja VHDL (3 testbenche, w tym `tb_proto_io`: SPI tryb 0/3 z opóźnieniem 
 SCL, UART 3 Mbd / 115200, HOLD, PVCC) TEST PASSED, czysty klon z GitHuba buduje się i przechodzi testy.
 Tester protokołów: etap 1 (master) gotowy, niesprawdzony na sprzęcie; etapy 2 (slave) i 3 (podsłuch) do zrobienia.
 
-**Obudowa (2026-12-10, commit 7d65189):** projekt w `enclosure/` (opis w sekcji Środowisko i `enclosure/README.md`),
+**Obudowa (2026-12-10, commity 7d65189 … a75d3ae):** projekt w `enclosure/` (opis w sekcji Środowisko i `enclosure/README.md`),
 sprawdzony z modelem 3D płytki (0 kolizji), niewydrukowany.
 
 **Otwarte / do zrobienia:**
