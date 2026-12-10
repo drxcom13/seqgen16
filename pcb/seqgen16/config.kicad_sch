@@ -2741,6 +2741,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 72.39 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d99b01c5-cdb4-44ff-b9c7-14804625b593")
 		)
@@ -2822,6 +2833,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C21190"
+			(at 55.88 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "30670a53-6825-45c0-af79-b4d938101688")
 		)
@@ -2893,6 +2915,17 @@
 			)
 		)
 		(property "Description" "X1 VDD"
+			(at 83.82 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 83.82 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -3061,6 +3094,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 39.37 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9abd8729-9b3d-4d21-b0fb-38cc89c3ba2c")
 		)
@@ -3142,6 +3186,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C21190"
+			(at 105.41 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a0c214e2-2577-4bc0-bbc8-5c20c18f48d8")
 		)
@@ -3213,6 +3268,17 @@
 			)
 		)
 		(property "Description" "Reset push button (PTS645 as on the eval kit)"
+			(at 142.24 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C221880"
 			(at 142.24 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -3458,6 +3524,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C21190"
+			(at 142.24 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3cb04a94-c058-4aa7-9431-3f612803b48b")
 		)
@@ -3610,6 +3687,17 @@
 			)
 		)
 		(property "Description" "TMS pull-up"
+			(at 50.8 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
 			(at 50.8 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -3950,6 +4038,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 82.55 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
 			(at 82.55 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -4426,6 +4525,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 60.96 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "cab39ec4-b440-43ff-9c71-b19f51356f9b")
 		)
@@ -4892,6 +5002,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2286"
+			(at 190.5 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "79b12c81-1ee8-4175-a0aa-34f987e7de59")
 		)
@@ -5040,6 +5161,17 @@
 			)
 		)
 		(property "Description" "CTS CB3LV 50 MHz HCMOS 3.3 V oscillator, 7x5 mm"
+			(at 50.8 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1851411"
 			(at 50.8 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -5295,6 +5427,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 95.25 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b1f2a154-7347-4722-aafc-90b08ac14f07")
 		)
@@ -5366,6 +5509,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 209.55 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
 			(at 209.55 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -5611,6 +5765,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2286"
+			(at 209.55 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "77ce39b5-2700-4c12-b53b-fd9f3a6390c9")
 		)
@@ -5836,6 +6001,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 190.5 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
 			(at 190.5 93.98 0)
 			(hide yes)
 			(show_name no)

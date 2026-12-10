@@ -7187,6 +7187,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23140"
+			(at 157.48 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "400451d5-7974-4259-a89b-3ebb006ed5a2")
 		)
@@ -7256,6 +7267,17 @@
 			)
 		)
 		(property "Description" "Bidirectional TVS 5.5 V, SOD-323"
+			(at 92.71 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20611048"
 			(at 92.71 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -7345,6 +7367,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 95.25 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4add9882-17cd-4671-a8b5-5e080fe94a0f")
 		)
@@ -7414,6 +7447,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 157.48 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 157.48 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -7657,6 +7701,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23140"
+			(at 157.48 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "197fe63f-114a-448a-a09e-bfe82e45a813")
 		)
@@ -7854,6 +7909,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 180.34 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e18a0b3b-1ba8-4d1f-9bcc-dbbf99e7262b")
 		)
@@ -7933,6 +7999,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 191.77 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "55bb53dd-9b8f-4acb-a0b6-95fe98e51539")
 		)
@@ -8002,6 +8079,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 72.39 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 72.39 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -8493,6 +8581,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23140"
+			(at 247.65 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0e15f161-9768-4e1d-82f7-5d7ed0242c9d")
 		)
@@ -8649,6 +8748,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 72.39 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 72.39 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -8882,6 +8992,17 @@
 			)
 		)
 		(property "Description" "Bidirectional TVS 5.5 V, SOD-323"
+			(at 191.77 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20611048"
 			(at 191.77 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -9135,6 +9256,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 95.25 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a041ada5-81c3-4d13-a2da-a3ee31188383")
 		)
@@ -9204,6 +9336,17 @@
 			)
 		)
 		(property "Description" "Bidirectional TVS 5.5 V, SOD-323"
+			(at 180.34 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20611048"
 			(at 180.34 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -9295,6 +9438,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 29.21 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2a29afe7-94a0-47e1-bebd-2ed7bd953967")
 		)
@@ -9364,6 +9518,17 @@
 			)
 		)
 		(property "Description" "Bidirectional TVS 5.5 V, SOD-323"
+			(at 270.51 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20611048"
 			(at 270.51 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9684,6 +9849,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 270.51 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "32e53fa1-cc80-453f-9a63-0d8296711f13")
 		)
@@ -9753,6 +9929,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 168.91 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 168.91 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -9834,6 +10021,17 @@
 			)
 		)
 		(property "Description" "4-bit fixed direction level translator A->B, OE active high, TSSOP-14"
+			(at 45.72 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2938871"
 			(at 45.72 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -9949,6 +10147,17 @@
 			)
 		)
 		(property "Description" "Bidirectional TVS 5.5 V, SOD-323"
+			(at 270.51 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20611048"
 			(at 270.51 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -10387,6 +10596,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23140"
+			(at 69.85 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c621dedd-c679-402a-8bc0-d6018a99bc45")
 		)
@@ -10456,6 +10676,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 247.65 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 247.65 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -10545,6 +10776,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 180.34 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9fc98030-bb81-4c2b-a807-81e05bd4c4c8")
 		)
@@ -10614,6 +10856,17 @@
 			)
 		)
 		(property "Description" "Bidirectional TVS 5.5 V, SOD-323"
+			(at 95.25 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20611048"
 			(at 95.25 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -10705,6 +10958,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 156.21 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "00d21d1d-fc9c-408b-8b07-ec9dc9ab1a79")
 		)
@@ -10774,6 +11038,17 @@
 			)
 		)
 		(property "Description" "Bidirectional TVS 5.5 V, SOD-323"
+			(at 92.71 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20611048"
 			(at 92.71 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -10942,6 +11217,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 204.47 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "72765e18-3e32-4bb7-9e27-f9d894fcba36")
 		)
@@ -11100,6 +11386,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 62.23 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9456a49d-ebe4-436a-a7bf-8463476963dc")
 		)
@@ -11179,6 +11476,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 92.71 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2594d594-3ef5-48dc-972b-24a492638b84")
 		)
@@ -11248,6 +11556,17 @@
 			)
 		)
 		(property "Description" "Bidirectional TVS 5.5 V, SOD-323"
+			(at 92.71 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20611048"
 			(at 92.71 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -11416,6 +11735,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 233.68 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4c051a1f-1272-4ddc-91d1-e045d1edf727")
 		)
@@ -11485,6 +11815,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 157.48 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 157.48 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -11651,6 +11992,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 95.25 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d7121cde-e389-4954-a827-1d187a02706c")
 		)
@@ -11730,6 +12082,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 180.34 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "84fb01e6-9100-464e-8f40-daea6c490339")
 		)
@@ -11799,6 +12162,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 247.65 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 247.65 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -11965,6 +12339,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23140"
+			(at 69.85 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5f7d8dbd-12d5-4953-a307-ffb02f1b9527")
 		)
@@ -12046,6 +12431,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 30.48 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bc31b3c6-bf9e-461e-9058-c57f02103488")
 		)
@@ -12117,6 +12513,17 @@
 			)
 		)
 		(property "Description" "2-bit fixed direction level translator A->B, OE active high, VSSOP-8"
+			(at 142.24 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5217871"
 			(at 142.24 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -12214,6 +12621,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 69.85 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 69.85 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -12498,6 +12916,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23140"
+			(at 168.91 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "78772389-06a8-43a4-944b-27ddf2083630")
 		)
@@ -12579,6 +13008,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 58.42 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c82ae62b-ca00-4ee9-8f65-3ad3beece3f2")
 		)
@@ -12650,6 +13090,17 @@
 			)
 		)
 		(property "Description" "VCCA"
+			(at 121.92 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 121.92 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -12818,6 +13269,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 115.57 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5aaa26f5-2f56-42c6-a783-432bff282f87")
 		)
@@ -12889,6 +13351,17 @@
 			)
 		)
 		(property "Description" "VCCB"
+			(at 144.78 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 144.78 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -13055,6 +13528,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 270.51 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "eba1d962-2a2a-4e12-8289-9f6684a15546")
 		)
@@ -13124,6 +13608,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 69.85 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 69.85 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -13290,6 +13785,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23140"
+			(at 247.65 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "26c88e85-a474-48f9-a0d5-e6dbeef495ae")
 		)
@@ -13359,6 +13865,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 72.39 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 72.39 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -13515,6 +14032,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 72.39 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 72.39 148.59 0)
 			(hide yes)
 			(show_name no)

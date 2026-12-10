@@ -5004,6 +5004,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C4190"
+			(at 243.84 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "17fc2a34-1c28-419b-9553-da5603155c99")
 		)
@@ -5073,6 +5084,17 @@
 			)
 		)
 		(property "Description" "U13 || when PSEL_3V3_N low -> 3.3 V, 1%"
+			(at 72.39 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2933256"
 			(at 72.39 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5154,6 +5176,17 @@
 			)
 		)
 		(property "Description" "PVCC_EN pull-up (U13 EN)"
+			(at 48.26 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
 			(at 48.26 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -5322,6 +5355,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 177.8 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4450bd7a-e665-4923-a01c-6fcb2fb1f19f")
 		)
@@ -5403,6 +5447,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 165.1 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b7bc828c-c89d-4bc3-876e-8a0c922e1a91")
 		)
@@ -5472,6 +5527,17 @@
 			)
 		)
 		(property "Description" "U13 || when PSEL_2V5_N low -> 2.5 V, 1%"
+			(at 72.39 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22804"
 			(at 72.39 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -5563,6 +5629,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 261.62 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c187ebae-5f2c-41d4-a8d1-a9d5c342929f")
 		)
@@ -5632,6 +5709,17 @@
 			)
 		)
 		(property "Description" "series resistor J_MISO (J6)"
+			(at 171.45 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 171.45 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -5954,6 +6042,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 76.2 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "73534635-4663-452b-a85f-c73e8a87e0a5")
 		)
@@ -6102,6 +6201,17 @@
 			)
 		)
 		(property "Description" "Level translator SPI MOSI: A = FPGA (+3V3), B = J6 (PVCC); DIR high = A->B"
+			(at 152.4 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7843"
 			(at 152.4 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -6434,6 +6544,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C177902"
+			(at 72.39 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d7664051-a308-42e3-9f2c-0af344910c7d")
 		)
@@ -6505,6 +6626,17 @@
 			)
 		)
 		(property "Description" "U15 VCCB decoupling, X7R"
+			(at 35.56 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 35.56 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -6748,6 +6880,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23140"
+			(at 255.27 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c60ca684-b65f-42e3-a4a5-238a4182a097")
 		)
@@ -6906,6 +7049,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 177.8 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3077139f-da3d-4c56-a701-0887fe178b49")
 		)
@@ -6975,6 +7129,17 @@
 			)
 		)
 		(property "Description" "series resistor J_SCK (J6)"
+			(at 171.45 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 171.45 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -7135,6 +7300,17 @@
 			)
 		)
 		(property "Description" "U18 VCCB decoupling, X7R"
+			(at 66.04 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 66.04 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -7459,6 +7635,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 55.88 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "21867e12-5c30-4508-8afb-8154628bea1d")
 		)
@@ -7530,6 +7717,17 @@
 			)
 		)
 		(property "Description" "J_CS idle level (pull-up to PVCC)"
+			(at 165.1 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
 			(at 165.1 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -7686,6 +7884,17 @@
 			)
 		)
 		(property "Description" "series resistor J_SCL (J6)"
+			(at 255.27 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 255.27 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -7854,6 +8063,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 76.2 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b1639290-baee-4c5b-bafd-45d196f16d88")
 		)
@@ -8002,6 +8222,17 @@
 			)
 		)
 		(property "Description" "U15 VCCA decoupling, X7R"
+			(at 35.56 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 35.56 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -8555,6 +8786,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 177.8 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ead7eb54-5d78-468e-8b33-8a107d3424ce")
 		)
@@ -8624,6 +8866,17 @@
 			)
 		)
 		(property "Description" "series resistor J_CS (J6)"
+			(at 171.45 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 171.45 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -8782,6 +9035,17 @@
 			)
 		)
 		(property "Description" "Q4 gate pull-down (FPGA weak pull-up during configuration -> gate < 1 V)"
+			(at 226.06 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C4190"
 			(at 226.06 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -9181,6 +9445,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C8545"
+			(at 236.22 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1c44e036-c00a-4013-bfc3-68a3501d111e")
 		)
@@ -9332,6 +9607,17 @@
 			)
 		)
 		(property "Description" "U16 VCCB decoupling, X7R"
+			(at 45.72 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 45.72 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9500,6 +9786,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 55.88 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "90214fce-c720-48b3-9a80-59f762f4200a")
 		)
@@ -9571,6 +9868,17 @@
 			)
 		)
 		(property "Description" "U20 VCCB decoupling, X7R"
+			(at 86.36 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 86.36 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9816,6 +10124,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 86.36 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bd560a8f-5f44-41c4-b8bd-4cad6977fe52")
 		)
@@ -9887,6 +10206,17 @@
 			)
 		)
 		(property "Description" "ESD protection J_MOSI, 5 V bidirectional"
+			(at 177.8 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20611048"
 			(at 177.8 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -10130,6 +10460,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23140"
+			(at 255.27 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4705a11d-0971-4316-bc49-63b2b25a8c65")
 		)
@@ -10211,6 +10552,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 165.1 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6cb817cf-672c-4d66-a8e3-16127869246b")
 		)
@@ -10282,6 +10634,17 @@
 			)
 		)
 		(property "Description" "U16 VCCA decoupling, X7R"
+			(at 45.72 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 45.72 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -10450,6 +10813,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C4190"
+			(at 243.84 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7ecf061c-7d29-405b-9caf-21eafbcedb13")
 		)
@@ -10598,6 +10972,17 @@
 			)
 		)
 		(property "Description" "J_SCK idle level (pull-down)"
+			(at 165.1 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
 			(at 165.1 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -10766,6 +11151,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C4184"
+			(at 68.58 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e1ec35b4-bbcd-427c-b6c5-3eb91c3dfb58")
 		)
@@ -10924,6 +11320,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23248"
+			(at 68.58 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2213ad5b-9500-4252-bcf2-ac41826b4089")
 		)
@@ -10995,6 +11402,17 @@
 			)
 		)
 		(property "Description" "Level translator SPI SCK: A = FPGA (+3V3), B = J6 (PVCC); DIR high = A->B"
+			(at 152.4 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7843"
 			(at 152.4 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -11254,6 +11672,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C7843"
+			(at 152.4 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "32ee9329-08dd-421e-90ea-c28e9240cabe")
 		)
@@ -11414,6 +11843,17 @@
 			)
 		)
 		(property "Description" "PVCC_OFF high (or FPGA pin undriven) -> PVCC_EN low -> U13 off, J6 translators Hi-Z"
+			(at 45.72 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C8545"
 			(at 45.72 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -11585,6 +12025,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C8545"
+			(at 236.22 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2ea9bf45-b368-473c-931e-4748ef6bfddb")
 		)
@@ -11746,6 +12197,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C7843"
+			(at 236.22 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7e0a5e89-6736-494a-b139-a0cfb7378746")
 		)
@@ -11829,6 +12291,17 @@
 			)
 		)
 		(property "Description" "U18 VCCA decoupling, X7R"
+			(at 66.04 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 66.04 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -12307,6 +12780,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C15849"
+			(at 33.02 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "55d8005f-146b-4793-8fb5-0787d52b3ddb")
 		)
@@ -12388,6 +12872,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 76.2 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1a396b59-ce35-4cf0-a1d1-4cbd8d9bbda0")
 		)
@@ -12459,6 +12954,17 @@
 			)
 		)
 		(property "Description" "Q3 gate pull-down (FPGA weak pull-up during configuration -> gate < 1 V)"
+			(at 226.06 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C4190"
 			(at 226.06 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -12736,6 +13242,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 261.62 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3bdf7713-4263-4574-8c4c-29822f6d6c25")
 		)
@@ -12971,6 +13488,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C7843"
+			(at 152.4 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "962b8529-12c5-43a7-81fe-02f9a8c6335d")
 		)
@@ -13139,6 +13667,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23140"
+			(at 82.55 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1a1cc74a-d807-4a82-8d15-9a5d2be2dd3a")
 		)
@@ -13297,6 +13836,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 25.4 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "70727517-837a-4d8c-96e8-c0c9744747e4")
 		)
@@ -13368,6 +13918,17 @@
 			)
 		)
 		(property "Description" "ESD protection J_TX, 5 V bidirectional"
+			(at 88.9 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20611048"
 			(at 88.9 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -13526,6 +14087,17 @@
 			)
 		)
 		(property "Description" "Level translator UART TX: A = FPGA (+3V3), B = J6 (PVCC); DIR high = A->B"
+			(at 63.5 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7843"
 			(at 63.5 127 0)
 			(hide yes)
 			(show_name no)
@@ -13696,6 +14268,17 @@
 			)
 		)
 		(property "Description" "U14 VCCA decoupling, X7R"
+			(at 25.4 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 25.4 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -13941,6 +14524,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20611048"
+			(at 261.62 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "312a9c21-e2f8-4eac-83ef-c8765903647d")
 		)
@@ -14089,6 +14683,17 @@
 			)
 		)
 		(property "Description" "Q2 gate pull-up: U13 off while FPGA pin is not driven"
+			(at 38.1 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
 			(at 38.1 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -14411,6 +15016,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23630"
+			(at 91.44 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "96979bd1-c7b7-4aa7-976b-71482ca6a751")
 		)
@@ -14569,6 +15185,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 248.92 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8a1419b8-26bb-4b45-b50b-561b7eaf21be")
 		)
@@ -14638,6 +15265,17 @@
 			)
 		)
 		(property "Description" "series resistor J_MOSI (J6)"
+			(at 171.45 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 171.45 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -14719,6 +15357,17 @@
 			)
 		)
 		(property "Description" "I2C SDA/SCL input translator, DIR = GND (B -> A); B = J6 side (PVCC)"
+			(at 236.22 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15741"
 			(at 236.22 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -14816,6 +15465,17 @@
 			)
 		)
 		(property "Description" "500 mA LDO, adjustable, PVCC for the protocol tester (J6, U14..U20 VCCB); thermal pad to GND copper"
+			(at 55.88 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2876308"
 			(at 55.88 63.5 0)
 			(hide yes)
 			(show_name no)

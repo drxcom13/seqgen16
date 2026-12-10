@@ -4322,6 +4322,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C357023"
+			(at 101.6 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "68c067ce-ca85-4c79-ab88-b352d842be5e")
 		)
@@ -4393,6 +4404,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 121.92 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 121.92 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4715,6 +4737,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C5246810"
+			(at 142.24 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d72cb72c-7460-4046-9468-686154768523")
 		)
@@ -4943,6 +4976,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2681320"
+			(at 167.64 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e44f9cc1-ff15-485f-8110-313fb3a06aba")
 		)
@@ -5036,6 +5080,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1779"
+			(at 111.76 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7292413a-ce2d-4805-951a-b5354dd7bf88")
 		)
@@ -5105,6 +5160,17 @@
 			)
 		)
 		(property "Description" "TPS22917 CT to VIN: SR = 2300/2200 ~ 1 mV/us -> VBUS ramp ~5 ms, inrush ~55 mA into ~52 uF; >= 10 V (CT pin 7 V)"
+			(at 153.67 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1604"
 			(at 153.67 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -5190,6 +5256,17 @@
 			)
 		)
 		(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+			(at 88.9 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7519"
 			(at 88.9 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -5437,6 +5514,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 72.39 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
 			(at 72.39 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -5835,6 +5923,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C3020560"
+			(at 38.1 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "A1"
 			(uuid "ad383e13-6a2a-4b95-b63c-9941dba081cd")
 		)
@@ -5951,6 +6050,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 168.91 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 168.91 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -6118,6 +6228,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C14663"
+			(at 111.76 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d88a2547-629b-494e-b9a2-99f1857fcc37")
 		)
@@ -6189,6 +6310,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 72.39 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
 			(at 72.39 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -6357,6 +6489,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C22966"
+			(at 182.88 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "dafddac9-ddd0-4d43-a797-d75b860d86ab")
 		)
@@ -6505,6 +6648,17 @@
 			)
 		)
 		(property "Description" "LED RX (FT232 CBUS1)"
+			(at 195.58 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2986030"
 			(at 195.58 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -6673,6 +6827,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C965802"
+			(at 182.88 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6254a697-ddca-45d7-a68f-6490150ab0df")
 		)
@@ -6754,6 +6919,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C151296"
+			(at 77.47 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0f4e55f3-0b72-4019-a300-3afbb55dd8d0")
 		)
@@ -6825,6 +7001,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 195.58 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22966"
 			(at 195.58 102.87 0)
 			(hide yes)
 			(show_name no)
