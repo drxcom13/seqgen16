@@ -9109,7 +9109,7 @@
 			(uuid "bf735a6a-1b87-4408-baa7-3a8584081da5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Oscillator.3dshapes/Oscillator_SMD_SeikoEpson_SG8002CA-4Pin_7.0x5.0mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Oscillator.3dshapes/Oscillator_SMD_Abracon_ASV-4Pin_7.0x5.1mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9468,6 +9468,17 @@
 			(uuid "a52fd78f-e392-443f-b081-898fa0db2398")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/seqgen16.3dshapes/TI_RDS0009A_QFN-FCMOD-9_3x3mm.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -25618,7 +25629,7 @@
 			(uuid "0d00b302-3f65-41d4-ae7d-0fe8bdcdcc76")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_QFP.3dshapes/EQFP-144-1EP_20x20mm_P0.5mm_EP5x5mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_QFP.3dshapes/LQFP-144_20x20mm_P0.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)

@@ -277,4 +277,15 @@
 		(uuid "6011ece8-6c09-4723-80cd-cf83861e8b94")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/seqgen16.3dshapes/TI_RDS0009A_QFN-FCMOD-9_3x3mm.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

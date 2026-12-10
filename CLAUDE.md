@@ -170,7 +170,11 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   **Pozycje złączy/otworów/LED przepisane ręcznie z `.kicad_pcb`** – przy zmianie rozmieszczenia poprawić skrypt.
   Kontrola kolizji: `kicad-cli pcb export step --subst-models -f -o enclosure\pcb.step ...` (w `.gitignore`), skrypt
   wypisuje objętość części wspólnej (ma być 0). Model STEP z kicad-cli: płytka na stronie (108,5; 65,0)…(188,5; 145,0),
-  Y = −y strony, z = 0 na spodzie PCB; brak modeli 3D U1 (EQFP-144) i X1. FreeCAD zapisuje `*.FCBak` (w `.gitignore`).
+  Y = −y strony, z = 0 na spodzie PCB. Modele 3D (2026-12-10): U1 = model LQFP-144 z biblioteki KiCad (EQFP-144
+  nie ma modelu; ten sam korpus i piny), X1 = Abracon ASV 7×5 (SG8002CA nie ma modelu), oba przypisane tylko na
+  płytce – „Update footprints from library” je usunie; U9 = własny uproszczony model 3×3×1,95 mm
+  `pcb/seqgen16/seqgen16.3dshapes/TI_RDS0009A_QFN-FCMOD-9_3x3mm.wrl` (+ `.step` dla eksportu STEP, z FreeCAD),
+  wpisany też w footprint biblioteki projektu. FreeCAD zapisuje `*.FCBak` (w `.gitignore`).
   Podgląd: FCStd zapisany z `freecadcmd` nie ma danych GUI – do zrzutów ekranu wczytywać STEP-y w `freecad.exe`
   (skrypt z `QTimer`, `ActiveView.saveImage`). Nie wydrukowano / nie przymierzono.
 - Toolchain RISC-V (RiscFree): `C:\altera_lite\25.1std\riscfree\toolchain\riscv32-unknown-elf\bin` – `fw/build.ps1` go znajduje.
