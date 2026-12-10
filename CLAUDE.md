@@ -146,6 +146,18 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   „Update symbols from library” U10 i flaga No Connect przeskakują; netlista bez zmian.
   RESET_N (pin 121) obsłużony w FPGA od 2026-11-23 (`reset_ctrl.vhd`). SC (Compact) odrzucony:
   prawdopodobnie bez inicjalizacji RAM z flash. W `.gitignore`: backupy, `.lck` (zawiera nazwę komputera), `.kicad_prl`.
+- FreeCAD **1.1.1**: `C:\Program Files\FreeCAD 1.1\bin` (`freecadcmd.exe` do skryptów, `freecad.exe` do podglądów).
+  **Obudowa (2026-12-10, `enclosure/`):** dwie części do druku 3D, 85 × 85 × 21,6 mm, generowane skryptem
+  `enclosure/make_enclosure.py` (parametry na początku; FCStd/STEP/STL to wyjścia skryptu – nie edytować ręcznie).
+  Podział na wysokości górnej strony PCB, bo kątowe J3/J4/J5/J6 wystają ~6 mm za krawędź: base (dno 2 mm, słupki
+  5 mm, PCB z = 7,0…8,6) + lid (11 mm nad PCB, wycięcia w ściankach otwarte od dołu, okna JTAG/JP3, RESET Ø3 z tulejką,
+  otwory LED, grawer). M3×12 od spodu we wtopki M3 w pokrywie (Ø4,0). Układ: X = x płytki, Y = 80 − y płytki.
+  **Pozycje złączy/otworów/LED przepisane ręcznie z `.kicad_pcb`** – przy zmianie rozmieszczenia poprawić skrypt.
+  Kontrola kolizji: `kicad-cli pcb export step --subst-models -f -o enclosure\pcb.step ...` (w `.gitignore`), skrypt
+  wypisuje objętość części wspólnej (ma być 0). Model STEP z kicad-cli: płytka na stronie (108,5; 65,0)…(188,5; 145,0),
+  Y = −y strony, z = 0 na spodzie PCB; brak modeli 3D U1 (EQFP-144) i X1. FreeCAD zapisuje `*.FCBak` (w `.gitignore`).
+  Podgląd: FCStd zapisany z `freecadcmd` nie ma danych GUI – do zrzutów ekranu wczytywać STEP-y w `freecad.exe`
+  (skrypt z `QTimer`, `ActiveView.saveImage`). Nie wydrukowano / nie przymierzono.
 - Toolchain RISC-V (RiscFree): `C:\altera_lite\25.1std\riscfree\toolchain\riscv32-unknown-elf\bin` – `fw/build.ps1` go znajduje.
 - Licencja Questa: plik `*License*.dat` w `C:\altera_lite` (`sim/run_sim.ps1` szuka go sam, sprawdza że plik
   zawiera linie INCREMENT/FEATURE). Zmienna użytkownika `SALT_LICENSE_SERVER` mogła wskazywać stary pusty plik.
@@ -238,6 +250,9 @@ Zrobione i zweryfikowane: firmware 2.3, 52 testy PC,
 symulacja VHDL (3 testbenche, w tym `tb_proto_io`: SPI tryb 0/3 z opóźnieniem MISO 30 ns, I2C z EEPROM i rozciąganiem
 SCL, UART 3 Mbd / 115200, HOLD, PVCC) TEST PASSED, czysty klon z GitHuba buduje się i przechodzi testy.
 Tester protokołów: etap 1 (master) gotowy, niesprawdzony na sprzęcie; etapy 2 (slave) i 3 (podsłuch) do zrobienia.
+
+**Obudowa (2026-12-10, commit 7d65189):** projekt w `enclosure/` (opis w sekcji Środowisko i `enclosure/README.md`),
+sprawdzony z modelem 3D płytki (0 kolizji), niewydrukowany.
 
 **Otwarte / do zrobienia:**
 0. **2026-11-22: do flash płytki ewaluacyjnej wgrany `.pof` z pinoutem WŁASNEJ płytki** (commit 20b6f6f) –
