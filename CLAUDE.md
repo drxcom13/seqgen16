@@ -118,10 +118,17 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   Opis górny (2026-12-10): logo IXCOM = footprint `LOGO1` (board only, poza BOM/CPL, rysowany liniami skryptem –
   nie z biblioteki), tekst „SeqGen16  Rev A01” / „2026-12-09” wpisany na stałe (zmieniać ręcznie przy nowej wersji),
   legenda pinów J6, opisy ch0/ch15, OUT, BASE_CLK, SYNC, I2C PU. Tabelki tytułowe arkuszy: rev A01, firma IXCOM.
+  Fiduciale (2026-12-10): FID1–FID3 na górze (8,5; 7,5), (67,25; 7,5), (70,5; 72,5), FID4–FID6 na spodzie (7,5; 7,5),
+  (69,75; 7,5), (7,5; 72,5) – `Fiducial_1mm_Mask2mm`, board only, poza BOM/CPL (nie ma ich w schemacie).
+  Pole `LCSC` footprintów wpisane skryptem z BOM (jak „Update PCB from Schematic”) – parzystość DRC bez ostrzeżeń.
+  W pcbnew: `m.SetField('LCSC', ...)`; `PCB_FIELD(m, n, name)` z istniejącym numerem nadpisuje Datasheet/Description.
   **Pliki produkcyjne:** `pcb/seqgen16/out.kicad_jobset` (6 zadań → `pcb/seqgen16/production/`, w `.gitignore`):
   `jlcpcb/seqgen16-gerbers.zip` (Gerber bez X2, rozszerzenia Protel, maska odjęta od opisu, Excellon mm PTH/NPTH
-  osobno), `jlcpcb/seqgen16-bom.csv` (kolumna LCSC pusta – symbole nie mają pola `LCSC`),
-  `jlcpcb/seqgen16-cpl-all-pos.csv` (nagłówki KiCada, nie JLCPCB), `docs/seqgen16-schematic.pdf`,
+  osobno), `jlcpcb/seqgen16-bom.csv` (kolumna „LCSC Part #” z ukrytego pola `LCSC` symboli – od 2026-12-10,
+  dobrane przez jlcsearch.tscircuit.com; goldpiny J2–J6/JP1–JP3 bez numeru; FB1 = zamiennik HCB3216KF-601T30),
+  `jlcpcb/seqgen16-cpl-all-pos.csv` (nagłówki KiCada) → **po jobsecie uruchomić `python ../tools/jlc_cpl.py`**
+  → `jlcpcb/seqgen16-cpl.csv` (Designator, Mid X, Mid Y, Rotation, Layer – do wysłania do JLCPCB; obroty bez
+  korekt, sprawdzić w podglądzie montażu JLCPCB; krok „Execute command” w jobsecie nie działał), `docs/seqgen16-schematic.pdf`,
   `docs/seqgen16-copper.pdf` (strona na warstwę miedzi). Uruchamiać **z katalogu `pcb/seqgen16` z bezwzględnymi
   ścieżkami** (`kicad-cli jobset run -f "$PWD\out.kicad_jobset" "$PWD\seqgen16.kicad_pro"`): ścieżki wyjść są
   względne do bieżącego katalogu; `${KIPRJMOD}` w ścieżce wyjścia i względne `-f` wywracają kicad-cli 10 (segfault /
@@ -245,7 +252,7 @@ Uwagi do pracy równoległej:
 schematu: 0 błędów połączeń, 0 niepołączonych; zostają 3 ostrzeżenia `starved_thermal` (C4 pad 2, U19 pad 5, J2 pad 2 –
 każdy pad ma inne połączenie z GND, akceptowane). ERC: tylko ostrzeżenie `lib_symbol_mismatch` U10. Pliki produkcyjne
 wygenerowane. Przed zamówieniem: sprawdzić u producenta przelotki 0,45/0,3 (pierścień 0,075 mm) i tekst 0,6 mm;
-do montażu JLCPCB uzupełnić numery LCSC i nagłówki CPL. Przelotka GND pod „Rev A01” (x 24,25, y 75,5) – użytkownik
+numery LCSC i CPL w formacie JLCPCB gotowe (2026-12-10; obroty sprawdzić w podglądzie JLCPCB). Przelotka GND pod „Rev A01” (x 24,25, y 75,5) – użytkownik
 zdecydował zostawić. DRC sprawdzać na kopii po `ZONE_FILLER(b).Fill(b.Zones())` – zapisany plik ma nieaktualne
 wypełnienia i daje fałszywe błędy stref.
 
