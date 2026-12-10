@@ -155,7 +155,11 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   pokrywy). Mocowanie: **wtopki M3 (heat-set) w słupkach pokrywy Ø8** (otwór Ø4,0 × 8 mm, wymóg użytkownika – druk 3D),
   śruby M3×12 od spodu. Na prośbę użytkownika: grawerowana linia łącząca napisy CH0 i CH15 nad J3 (0,8 mm, pod
   środkiem „CH0”, `LINE_W`/`LINE_GAP`) oraz zaokrąglenie R1,5 górnej krawędzi pokrywy i dolnej krawędzi podstawy
-  (`R_EDGE`; krawędzie na styku części ostre, narożniki pionowe R3). Układ: X = x płytki, Y = 80 − y płytki.
+  (`R_EDGE`; krawędzie na styku części ostre, narożniki pionowe R3). Na wierzchu pokrywy **osobne wgłębienia na naklejki
+  z opisem pinów przy każdym złączu** (wymóg użytkownika – nie jedno wspólne): OUT/J3 13 × 41, BASE_CLK/J4 13 × 5,6,
+  SYNC/J5 13 × 5,5 (X 56…69, na wysokości pinów), PROTO/J6 19 × 12 (przy górnej krawędzi); głębokość 0,5, R1,5,
+  lista `STICKERS`. Napis „SeqGen16” 5,5 mm na środku, obrócony o 90° (czytany od dołu, `LABEL_ROT`), bez napisu „USB”, „PROTO” pod wgłębieniem J6, szczeliny
+  wentylacyjne skrócone do Y 1…9. Układ: X = x płytki, Y = 80 − y płytki.
   **Pozycje złączy/otworów/LED przepisane ręcznie z `.kicad_pcb`** – przy zmianie rozmieszczenia poprawić skrypt.
   Kontrola kolizji: `kicad-cli pcb export step --subst-models -f -o enclosure\pcb.step ...` (w `.gitignore`), skrypt
   wypisuje objętość części wspólnej (ma być 0). Model STEP z kicad-cli: płytka na stronie (108,5; 65,0)…(188,5; 145,0),

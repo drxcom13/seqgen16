@@ -50,7 +50,18 @@ INSERT_H = 8.0
 ENGRAVE = 0.6         # label depth on the lid top
 LINE_W = 0.8          # engraved CH0..CH15 line width
 LINE_GAP = 1.2        # gap between the line ends and the labels
+# recesses on the lid top for pin-out stickers, one per connector, case X/Y
+# (x0, y0, x1, y1); J3/J4/J5 stickers line up with the header pins
+STICKERS = [
+    ("OUT J3", 56.0, 30.5, 69.0, 71.5),       # 13 x 41 mm, CH0 (top) .. CH15
+    ("BASE_CLK J4", 56.0, 19.9, 69.0, 25.5),  # 13 x 5.6 mm
+    ("SYNC J5", 56.0, 11.5, 69.0, 17.0),      # 13 x 5.5 mm (vents end at Y 9)
+    ("PROTO J6", 25.5, 66.5, 44.5, 78.5),     # 19 x 12 mm
+]
+STICKER_DEPTH = 0.5
+STICKER_R = 1.5
 FONT = r"C:\Windows\Fonts\arialbd.ttf"
+LABEL_ROT = {"SeqGen16": 90.0}   # label rotation, degrees CCW (reads bottom to top)
 
 # derived Z levels
 Z_PCB_BOT = FLOOR + STANDOFF
@@ -92,7 +103,7 @@ def cyl(x, y, z0, z1, d):
     return Part.makeCylinder(d / 2.0, z1 - z0, V(x, y, z0))
 
 
-def text(s, x, y, size, align="center"):
+def text(s, x, y, size, align="center", rot=0.0):
     """engraving tool for a label on the lid top; None if the font is missing"""
     if not os.path.exists(FONT):
         return None
@@ -102,6 +113,8 @@ def text(s, x, y, size, align="center"):
         if wires:
             faces.append(Part.makeFace(wires, "Part::FaceMakerBullseye"))
     sh = Part.makeCompound(faces)
+    if rot:
+        sh.rotate(V(0, 0, 0), V(0, 0, 1), rot)   # degrees, counter-clockwise
     bb = sh.BoundBox
     dx = {"left": -bb.XMin, "center": -(bb.XMin + bb.XMax) / 2,
           "right": -bb.XMax}[align]
@@ -128,7 +141,7 @@ RESET_HOLE = 3.0
 LED_HOLES = [(6.9, 9.8), (7.0, 12.7), (7.14, 70.4)]   # TX, RX, PWR
 
 VENT_X = [32 + 4 * i for i in range(9)]   # vents over the VCCB/PVCC LDOs
-VENT_Y = (fy(79.0), fy(69.0))
+VENT_Y = (fy(79.0), fy(71.0))
 VENT_W = 1.6
 
 
@@ -178,16 +191,18 @@ def make_lid():
     for x in VENT_X:
         s = s.cut(rbox(x - VENT_W / 2, VENT_Y[0], Z_LID_IN - 1, x + VENT_W / 2,
                        VENT_Y[1], Z_TOP + 1, VENT_W / 2 - 0.01))
+    # sticker recesses
+    for _, x0, y0, x1, y1 in STICKERS:
+        s = s.cut(rbox(x0, y0, Z_TOP - STICKER_DEPTH, x1, y1, Z_TOP + 1, STICKER_R))
     # labels
     labels = [
-        ("SeqGen16", 45.0, fy(30.0), 7.0, "center"),
-        ("USB", 11.0, USB_Y, 3.0, "left"),
+        ("SeqGen16", 36.0, fy(42.0), 5.5, "center"),
         ("TX", 10.0, fy(9.8), 2.2, "left"),
         ("RX", 10.0, fy(12.7), 2.2, "left"),
         ("RESET", 10.0, ry, 2.5, "left"),
         ("PWR", 10.0, fy(70.4), 2.5, "left"),
         ("I2C PU", JP3[0] + 4.0, fy(JP3[1]), 2.5, "left"),
-        ("PROTO", sum(J6_X) / 2, fy(5.5), 3.0, "center"),
+        ("PROTO", sum(J6_X) / 2, 63.5, 3.0, "center"),
         ("CH0", 78.5, fy(10.0), 2.5, "right"),
         ("CH15", 78.5, fy(48.1), 2.5, "right"),
         ("CLK", 78.5, fy(57.3), 2.5, "right"),
@@ -195,7 +210,7 @@ def make_lid():
     ]
     tools = {}
     for t, x, y, size, al in labels:
-        tool = text(t, x, y, size, al)
+        tool = text(t, x, y, size, al, LABEL_ROT.get(t, 0.0))
         if tool is not None:
             tools[t] = tool
             s = s.cut(tool)

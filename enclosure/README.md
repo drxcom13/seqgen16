@@ -21,6 +21,15 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
   (wysokość 5,9 mm – wchodzi żeńska listwa 2,54 mm, piny wystają ~4 mm za ściankę). W pokrywie: okno JP3
   (I2C pull-up), otwór RESET Ø3 z tulejką prowadzącą (wciskanie szpilką), otwory LED TX/RX/PWR Ø2,
   szczeliny wentylacyjne, opisy grawerowane 0,6 mm (nad J3 linia łącząca CH0 i CH15).
+  **Wgłębienia na naklejki z opisem pinów, osobno przy każdym złączu** (głębokość 0,5 mm, R1,5, lista
+  `STICKERS`; naklejkę robić ~0,5 mm mniejszą):
+
+  | Złącze | Wymiar | Położenie (X, Y w układzie skryptu) |
+  |---|---|---|
+  | OUT (J3) | 13 × 41 mm | 56…69, 30,5…71,5 – na wysokości pinów, CH0 u góry |
+  | BASE_CLK (J4) | 13 × 5,6 mm | 56…69, 19,9…25,5 |
+  | SYNC (J5) | 13 × 5,5 mm | 56…69, 11,5…17 |
+  | PROTO (J6) | 19 × 12 mm | 25,5…44,5, 66,5…78,5 – przy górnej krawędzi |
 - JTAG (J2), zworki JP1/JP2 (nCONFIG, BOOT_SEL) i diody D22/D23 są dostępne po zdjęciu pokrywy.
 
 ## Montaż
