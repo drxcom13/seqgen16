@@ -1,0 +1,254 @@
+# SeqGen16 enclosure generator for FreeCAD 1.x (tested with 1.1.1).
+#
+# Run:  "C:\Program Files\FreeCAD 1.1\bin\freecadcmd.exe" enclosure\make_enclosure.py
+#   or: FreeCAD GUI -> Macro -> Execute macro... (this file)
+#
+# Output (next to this script): seqgen16_case.FCStd, *_base/*_lid .step and .stl.
+# Optional: put the board model exported by
+#   kicad-cli pcb export step --subst-models -f -o enclosure\pcb.step pcb\seqgen16\seqgen16.kicad_pcb
+# next to this script - it is then placed in the .FCStd and checked for collisions.
+#
+# Coordinates: X = board x (mm from left edge), Y = 80 - board y (board top edge
+# = +Y, back of the case), Z = 0 at the bottom of the base. All board positions
+# below are taken from seqgen16.kicad_pcb (mm from the top-left board corner).
+#
+# Two-part case split at the PCB top surface:
+#   base - floor, walls up to the PCB top, 4 standoffs, screws from below,
+#   lid  - walls with bottom-open notches for USB-C / J3 / J4 / J5 / J6 (the
+#          right-angle header pins stick out through the walls), pillars that
+#          clamp the PCB, M3 heat-set inserts, openings for JTAG, JP3, RESET, LEDs.
+
+import os
+import FreeCAD as App
+import Part
+
+V = App.Vector
+
+# ---------------------------------------------------------------- parameters
+BOARD = 80.0          # PCB is 80 x 80 mm
+PCB_T = 1.6
+GAP = 0.5             # PCB edge to inner wall
+WALL = 2.0
+FLOOR = 2.0
+STANDOFF = 5.0        # PCB bottom above floor (THT pin tails ~3 mm)
+LID_CLEAR = 11.0      # PCB top to lid underside (headers + jumper caps ~9 mm)
+LID_T = 2.0
+R_OUT = 3.0           # outer corner radius
+R_IN = 1.0
+
+HOLES = [(4.0, 4.0), (76.0, 4.0), (4.0, 76.0), (76.0, 76.0)]   # M3, board coords
+POST_D = 7.0          # standoff / pillar diameter
+SCREW_D = 3.4         # M3 clearance
+HEAD_D = 6.5          # counterbore for M3 DIN912 / ISO7380 head
+HEAD_H = 3.2
+INSERT_D = 4.0        # M3 heat-set insert (e.g. 5.7 mm long) - use 2.5 for self-tapping
+INSERT_H = 8.0
+
+ENGRAVE = 0.6         # label depth on the lid top
+FONT = r"C:\Windows\Fonts\arialbd.ttf"
+
+# derived Z levels
+Z_PCB_BOT = FLOOR + STANDOFF
+Z_PCB_TOP = Z_PCB_BOT + PCB_T          # split plane base / lid
+Z_LID_IN = Z_PCB_TOP + LID_CLEAR
+Z_TOP = Z_LID_IN + LID_T
+
+LO = -GAP - WALL                       # outer extent
+HI = BOARD + GAP + WALL
+IN_LO = -GAP
+IN_HI = BOARD + GAP
+
+
+def fy(by):
+    """board y (down) -> case Y (up)"""
+    return BOARD - by
+
+
+def box(x0, y0, z0, x1, y1, z1):
+    return Part.makeBox(x1 - x0, y1 - y0, z1 - z0, V(x0, y0, z0))
+
+
+def rbox(x0, y0, z0, x1, y1, z1, r):
+    """box with rounded vertical edges"""
+    b = box(x0, y0, z0, x1, y1, z1)
+    edges = [e for e in b.Edges
+             if abs(e.Vertexes[0].Point.z - e.Vertexes[1].Point.z) > 1e-6]
+    return b.makeFillet(r, edges)
+
+
+def cyl(x, y, z0, z1, d):
+    return Part.makeCylinder(d / 2.0, z1 - z0, V(x, y, z0))
+
+
+def text(s, x, y, size, align="center"):
+    """engraving tool for a label on the lid top; None if the font is missing"""
+    if not os.path.exists(FONT):
+        return None
+    chars = Part.makeWireString(s, FONT, size, 0)
+    faces = []
+    for wires in chars:
+        if wires:
+            faces.append(Part.makeFace(wires, "Part::FaceMakerBullseye"))
+    sh = Part.makeCompound(faces)
+    bb = sh.BoundBox
+    dx = {"left": -bb.XMin, "center": -(bb.XMin + bb.XMax) / 2,
+          "right": -bb.XMax}[align]
+    sh.translate(V(x + dx, y - (bb.YMin + bb.YMax) / 2, Z_TOP - ENGRAVE))
+    return sh.extrude(V(0, 0, ENGRAVE + 1.0))
+
+
+# ---------------------------------------------------------------- features
+# USB-C J1 (USB4105, top mount): centre board y 20.0, mouth centre ~1.6 mm above PCB.
+USB_Y = fy(20.0)
+USB_ZC = Z_PCB_TOP + 1.63
+USB_W, USB_H = 13.0, 7.0               # room for the cable overmold
+
+# right-angle header notches: housing + mating female housing + clearance
+NOTCH_H = 5.9                          # 2-row housing is 5.08 mm tall
+J3_Y = (fy(50.3), fy(7.8))             # CH0..15, board y 7.8..50.3
+J45_Y = (fy(69.75), fy(53.8))          # J4 CLK + J5 SYNC (one notch)
+J6_X = (26.3, 43.4)                    # tester connector, top edge
+
+# lid openings (board coords)
+JTAG = (34.22, 59.23, 18.0, 10.5)      # J2 2x5 centre, opening w x h (IDC plug)
+JP3 = (48.82, 5.27, 5.0, 7.6)          # I2C pull-up jumper
+RESET = (6.92, 39.25)                  # SW1 PTS645, actuator 4.3 mm above PCB
+RESET_HOLE = 3.0
+LED_HOLES = [(6.9, 9.8), (7.0, 12.7), (7.14, 70.4)]   # TX, RX, PWR
+LED_SLOT = (7.1, 53.55, 2.2, 4.2)      # D22 + D23 (user LEDs), one slot
+
+VENT_X = [32 + 4 * i for i in range(9)]   # vents over the VCCB/PVCC LDOs
+VENT_Y = (fy(79.0), fy(69.0))
+VENT_W = 1.6
+
+
+def make_base():
+    s = rbox(LO, LO, 0, HI, HI, Z_PCB_TOP, R_OUT)
+    s = s.cut(rbox(IN_LO, IN_LO, FLOOR, IN_HI, IN_HI, Z_TOP, R_IN))
+    for bx, by in HOLES:
+        s = s.fuse(cyl(bx, fy(by), FLOOR - 0.1, Z_PCB_BOT, POST_D))
+    for bx, by in HOLES:
+        x, y = bx, fy(by)
+        s = s.cut(cyl(x, y, -1, Z_PCB_BOT + 1, SCREW_D))
+        s = s.cut(cyl(x, y, -1, HEAD_H, HEAD_D))
+    # USB-C notch (lower half)
+    s = s.cut(box(LO - 1, USB_Y - USB_W / 2, USB_ZC - USB_H / 2,
+                  IN_LO + 0.1, USB_Y + USB_W / 2, Z_TOP))
+    for x in VENT_X:
+        s = s.cut(rbox(x - VENT_W / 2, VENT_Y[0], -1, x + VENT_W / 2, VENT_Y[1],
+                       FLOOR + 1, VENT_W / 2 - 0.01))
+    return s.removeSplitter()
+
+
+def make_lid():
+    s = rbox(LO, LO, Z_PCB_TOP, HI, HI, Z_TOP, R_OUT)
+    s = s.cut(rbox(IN_LO, IN_LO, Z_PCB_TOP - 1, IN_HI, IN_HI, Z_LID_IN, R_IN))
+    # pillars clamp the PCB around the mounting holes
+    for bx, by in HOLES:
+        s = s.fuse(cyl(bx, fy(by), Z_PCB_TOP, Z_LID_IN + 0.1, POST_D))
+    # reset guide tube
+    rx, ry = RESET[0], fy(RESET[1])
+    s = s.fuse(cyl(rx, ry, Z_PCB_TOP + 4.3 + 1.0, Z_LID_IN + 0.1, RESET_HOLE + 2.5))
+    for bx, by in HOLES:
+        s = s.cut(cyl(bx, fy(by), Z_PCB_TOP - 1, Z_PCB_TOP + INSERT_H, INSERT_D))
+    zb = Z_PCB_TOP - 1
+    # wall notches, open at the bottom
+    s = s.cut(box(LO - 1, USB_Y - USB_W / 2, zb, IN_LO + 0.2,
+                  USB_Y + USB_W / 2, USB_ZC + USB_H / 2))
+    for y0, y1 in (J3_Y, J45_Y):
+        s = s.cut(box(IN_HI - 0.2, y0, zb, HI + 1, y1, Z_PCB_TOP + NOTCH_H))
+    s = s.cut(box(J6_X[0], IN_HI - 0.2, zb, J6_X[1], HI + 1, Z_PCB_TOP + NOTCH_H))
+    # top openings
+    for cx, cy, w, h in (JTAG, JP3):
+        s = s.cut(rbox(cx - w / 2, fy(cy) - h / 2, Z_LID_IN - 1,
+                       cx + w / 2, fy(cy) + h / 2, Z_TOP + 1, 0.8))
+    s = s.cut(cyl(rx, ry, Z_PCB_TOP + 1, Z_TOP + 1, RESET_HOLE))
+    for bx, by in LED_HOLES:
+        s = s.cut(cyl(bx, fy(by), Z_LID_IN - 1, Z_TOP + 1, 2.0))
+    cx, cy, w, h = LED_SLOT
+    s = s.cut(rbox(cx - w / 2, fy(cy) - h / 2, Z_LID_IN - 1,
+                   cx + w / 2, fy(cy) + h / 2, Z_TOP + 1, w / 2 - 0.01))
+    for x in VENT_X:
+        s = s.cut(rbox(x - VENT_W / 2, VENT_Y[0], Z_LID_IN - 1, x + VENT_W / 2,
+                       VENT_Y[1], Z_TOP + 1, VENT_W / 2 - 0.01))
+    # labels
+    labels = [
+        ("SeqGen16", 45.0, fy(30.0), 7.0, "center"),
+        ("USB", 11.0, USB_Y, 3.0, "left"),
+        ("TX", 10.0, fy(9.8), 2.2, "left"),
+        ("RX", 10.0, fy(12.7), 2.2, "left"),
+        ("RESET", 10.0, ry, 2.5, "left"),
+        ("LED", 10.0, fy(53.55), 2.5, "left"),
+        ("PWR", 10.0, fy(70.4), 2.5, "left"),
+        ("JTAG", JTAG[0], fy(JTAG[1]) + JTAG[3] / 2 + 2.6, 3.0, "center"),
+        ("I2C PU", JP3[0] + 4.0, fy(JP3[1]), 2.5, "left"),
+        ("PROTO", sum(J6_X) / 2, fy(5.5), 3.0, "center"),
+        ("CH0", 78.5, fy(10.0), 2.5, "right"),
+        ("CH15", 78.5, fy(48.1), 2.5, "right"),
+        ("CLK", 78.5, fy(57.3), 2.5, "right"),
+        ("SYNC", 78.5, fy(66.3), 2.5, "right"),
+    ]
+    for t, x, y, size, al in labels:
+        tool = text(t, x, y, size, al)
+        if tool is not None:
+            s = s.cut(tool)
+    return s.removeSplitter()
+
+
+def load_pcb(here):
+    """board STEP from kicad-cli, moved into case coordinates"""
+    path = os.path.join(here, "pcb.step")
+    if not os.path.exists(path):
+        return None
+    sh = Part.read(path)
+    # kicad-cli: X = page x, Y = -page y, Z = 0 at the PCB bottom
+    # board outline: page (108.5, 65.0) .. (188.5, 145.0)
+    sh.translate(V(-108.5, 145.0, Z_PCB_BOT))
+    return sh
+
+
+def main():
+    try:
+        here = os.path.dirname(os.path.abspath(__file__))
+    except NameError:
+        here = os.getcwd()
+    base = make_base()
+    lid = make_lid()
+
+    doc = App.newDocument("seqgen16_case")
+    ob = doc.addObject("Part::Feature", "Base")
+    ob.Shape = base
+    ol = doc.addObject("Part::Feature", "Lid")
+    ol.Shape = lid
+    pcb = load_pcb(here)
+    if pcb is not None:
+        op = doc.addObject("Part::Feature", "PCB")
+        op.Shape = pcb
+        bb = pcb.BoundBox
+        print("PCB bbox: X %.2f..%.2f  Y %.2f..%.2f  Z %.2f..%.2f"
+              % (bb.XMin, bb.XMax, bb.YMin, bb.YMax, bb.ZMin, bb.ZMax))
+        for name, part in (("base", base), ("lid", lid)):
+            vol = 0.0
+            for sol in pcb.Solids:
+                if sol.BoundBox.intersect(part.BoundBox):
+                    c = part.common(sol)
+                    if c.Volume > 1e-3:
+                        vol += c.Volume
+                        cb = c.BoundBox
+                        print("  collision %s: %.3f mm3 at X %.1f..%.1f Y %.1f..%.1f Z %.1f..%.1f"
+                              % (name, c.Volume, cb.XMin, cb.XMax, cb.YMin, cb.YMax,
+                                 cb.ZMin, cb.ZMax))
+            print("collision volume PCB / %s: %.3f mm3" % (name, vol))
+    doc.recompute()
+    doc.saveAs(os.path.join(here, "seqgen16_case.FCStd"))
+    for name, sh in (("base", base), ("lid", lid)):
+        sh.exportStep(os.path.join(here, "seqgen16_case_%s.step" % name))
+        mesh = sh.tessellate(0.02)
+        import Mesh
+        Mesh.Mesh(mesh).write(os.path.join(here, "seqgen16_case_%s.stl" % name))
+        print("%s: valid=%s volume=%.1f cm3 bbox Z %.1f..%.1f"
+              % (name, sh.isValid(), sh.Volume / 1000.0, sh.BoundBox.ZMin, sh.BoundBox.ZMax))
+    print("outer size %.1f x %.1f x %.1f mm" % (HI - LO, HI - LO, Z_TOP))
+
+
+main()

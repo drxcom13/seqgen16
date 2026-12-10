@@ -45,3 +45,8 @@ __pycache__/
 Thumbs.db
 desktop.ini
 pcb/**/.history/
+
+# --- obudowa (enclosure/): model plytki eksportowany z KiCada
+enclosure/pcb.step
+enclosure/__pycache__/
+enclosure/*.FCBak
