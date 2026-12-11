@@ -43,6 +43,8 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
   prętów są dwie płaskie belki 1,8 × 1,1 mm (wzdłuż diody) z końcówką 1,5 × 0,8 mm w otworze 1,6 × 0,9 mm.
   Wspólna osłona z dwoma otworami 2,0 × 1,3 mm, ścianka między nimi 0,6 mm, ścianka zewnętrzna 0,5 mm.
   Parametry: `USER_LEDS`, `UPIPE`, `UTIP`, `UHOLE`, `UBORE`, `USHROUD_WALL`.
+  Opis na pokrywie: jeden napis „LED1/2” (dwa osobne przy rozstawie 1,9 mm byłyby nieczytelne); LED1 = otwór
+  bliżej tylnej krawędzi (złącza J6), LED2 = bliżej przedniej.
 - **Wkładki w drugim kolorze (napis „SeqGen16” i logo IXCOM z płytki):** w pokrywie kieszenie głębokie na 1 mm
   (`INLAY_DEPTH`), osobna część `inlays` – 14 kawałków (8 liter, 6 części logo) mniejszych o **0,1 mm na stronę**
   (`INLAY_CLEAR`, luz 0,2 mm na szerokość), grubość 1 mm – po wciśnięciu równo z powierzchnią pokrywy. Napis 7,5 mm,
@@ -66,6 +68,7 @@ Druk: base dnem do stołu, lid górą do stołu (bez podpór). PETG/ASA przy dł
 | Plik | Opis |
 |---|---|
 | `make_enclosure.py` | Skrypt generujący (wszystkie wymiary jako parametry na początku pliku) |
+| `make_previews.py` | Podglądy `preview_*.png` z plików STEP (`freecad.exe enclosure\make_previews.py`, wymaga GUI, zamyka FreeCAD) |
 | `seqgen16_case.FCStd` | Model FreeCAD: Base, Lid, LightPipes, Inlays (+ PCB, jeśli był `pcb.step`) |
 | `seqgen16_case_base.step/.stl`, `seqgen16_case_lid.step/.stl` | Wyjścia do CAD / slicera |
 | `seqgen16_case_lightpipes.step/.stl` | 5 światłowodów LED: TX, RX, PWR, LED1, LED2 (w pozycji montażowej) |

@@ -349,6 +349,7 @@ def make_lid():
         ("RX", 10.0, fy(12.7), 2.2, "left"),
         ("RESET", 10.0, ry, 2.5, "left"),
         ("PWR", 10.0, fy(70.4), 2.5, "left"),
+        ("LED1/2", 10.0, fy((USER_LEDS[0][1] + USER_LEDS[1][1]) / 2), 2.2, "left"),  # LED1 = rear hole
         ("I2C PU", JP3[0] + 4.0, fy(JP3[1]), 2.5, "left"),
         ("PROTO", sum(J6_X) / 2, 63.5, 3.0, "center"),
         ("CH0", 78.5, fy(10.0), 2.5, "right"),
