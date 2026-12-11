@@ -234,27 +234,32 @@ cd pc ; python -m unittest test_seqgen test_firmware -v   # 52 testy (28 + 24); 
 - Testy GUI były robione skryptami spoza repo (sterowanie `App` + zrzut ekranu przez System.Drawing). Zrzuty do
   README: `docs/gui_main.png`, `docs/gui_editor.png`.
 
-## Notatka dla drugiej sesji (drugi komputer) – 2026-11-25
+## Notatka dla drugiej sesji (drugi komputer) – 2026-12-11
 
 Użytkownik pracuje na dwóch komputerach z osobnymi sesjami Claude Code. Na początku pracy zrób `git pull`.
-Ta sesja (commity `f1194c3`, `d505bc1`, `096c387`) dodała:
+Ta sesja przejrzała zmiany z drugiego komputera do `9a88421` (PCB rev A01, nowe piny FPGA, I2C 3:2, obudowa, JLCPCB):
+ERC 0 błędów, DRC z parzystością 0 niepołączonych / 0 różnic (+ 4 zaakceptowane `starved_thermal`), piny `.qsf`
+zgodne z etykietami U1, 3 testbenche VHDL i 52 testy PC przechodzą, FPGA 70 % LE / M9K 42/42 / setup +6,03 ns.
+Potem dodała (commity `dc77b60`, `a6060b3`, `765d623`):
 
-- **Tester protokołów SPI / I2C / UART na złączu J6** – szczegóły wyżej (sekcja sprzętu) i w README / PROTOCOL.md.
-  Etap 1 (tryby master) gotowy; etap 2 (slave) i 3 (podsłuch) do zrobienia. Nic nie sprawdzone na sprzęcie.
-- **Nowy arkusz `pcb/seqgen16/tester.kicad_sch`** (strona 7) + etykiety PT_* / PVCC_* / PSEL_* na U1F/U1G w
-  `fpga.kicad_sch` (piny 77–98; ich flagi No Connect usunięte).
-- **PCB:** 62 nowe footprinty testera dodane przez `place_parts.py` (bez `--move`): J6/JP3 na górnej krawędzi (front),
-  reszta na spodzie (x 28–68 mm, y 7–27 mm). Ścieżek do testera brak. **Nie uruchamiaj `place_parts.py --move`** –
-  przesunąłby elementy rozmieszczone ręcznie.
-- **RAM Nios 12 KB** (było 16 KB) – M9K 42/42. Każdy nowy bufor w FPGA wymaga zwolnienia pamięci.
-- Firmware 2.3 (komendy 0x40–0x45), 52 testy PC, 3 testbenche VHDL (`sim/run_sim.ps1`).
+- **Firmware:** domyślny `pt_div` 124 → **99** (I2C 100 kHz po starcie, zgodnie z `proto_io` i emulatorem po zmianie
+  taktowania 3:2); `onchip_ram.hex` przebudowany, obraz FPGA zaktualizowany `fw/build.ps1 -UpdateSof` (lokalnie).
+- **Obudowa – światłowody LED** TX/RX/PWR (część `lightpipes`, osłony w pokrywie) – szczegóły w sekcji obudowy wyżej
+  i w `enclosure/README.md`.
+- **Obudowa – wkładki w drugim kolorze:** napis „SeqGen16” (7,5 mm, wcześniej grawer 5,5 mm) i logo IXCOM (z LOGO1,
+  ×2,8) jako kieszenie 1 mm + część `inlays` z luzem 0,1 mm/stronę. Podglądy w `enclosure/` odświeżone.
+  Przy zmianach skryptu: kieszenie wycinać jednym `cut`, nie używać `makeOffset2D` na krzywych liter ani na
+  pojedynczych odcinkach (wysypuje się / liczy > 10 min).
+- Nic z tego nie wydrukowane ani nie sprawdzone na sprzęcie; we flash płytki ewaluacyjnej nadal stary `.pof`.
 
 Uwagi do pracy równoległej:
 - **U10 (TPS22917DBV), pin QOD:** biblioteki KiCad na obu komputerach się różnią (QOD w y = 0 albo −2,54) –
   „Update symbols from library” przestawia symbol i flagę No Connect. Netlista ta sama; nie commituj tej zmiany
   bez potrzeby albo ujednolić wersję KiCada.
-- `kicad-cli` i KiCad zmieniają `seqgen16.kicad_pro` (net_colors, step, same_local_global_power) – cofaj, jeśli
-  to jedyna zmiana.
+- `kicad-cli` i KiCad zmieniają `seqgen16.kicad_pro` – cofaj, jeśli to jedyna zmiana (ustawienia reguł użytkownika
+  w `.kicad_pro` zostawić).
+- Pliki obudowy (STEP/STL/FCStd) są wyjściem skryptu – po zmianie `make_enclosure.py` wygenerować je ponownie
+  (`freecadcmd enclosure\make_enclosure.py`, ~1,5 min, z `enclosure/pcb.step` sprawdza kolizje) i commitować razem.
 - Autor commitów: na drugim komputerze `git config user.email` jest inny niż na tym – jeśli to niezamierzone,
   ustawić ten sam adres.
 
