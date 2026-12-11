@@ -6614,7 +6614,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "RX"
+		(property "Value" "APT1608SURCK"
 			(at 191.77 115.57 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6658,7 +6658,29 @@
 				)
 			)
 		)
-		(property "LCSC" "C2986030"
+		(property "LCSC" "C5875723"
+			(at 195.58 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Kingbright"
+			(at 195.58 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "APT1608SURCK"
 			(at 195.58 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -6783,7 +6805,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TX"
+		(property "Value" "APT1608SURCK"
 			(at 179.07 115.57 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6827,7 +6849,29 @@
 				)
 			)
 		)
-		(property "LCSC" "C965802"
+		(property "LCSC" "C5875723"
+			(at 182.88 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Kingbright"
+			(at 182.88 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "APT1608SURCK"
 			(at 182.88 114.3 0)
 			(hide yes)
 			(show_name no)

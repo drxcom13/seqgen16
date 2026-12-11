@@ -125,7 +125,10 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   **Pliki produkcyjne:** `pcb/seqgen16/out.kicad_jobset` (6 zadań → `pcb/seqgen16/production/`, w `.gitignore`):
   `jlcpcb/seqgen16-gerbers.zip` (Gerber bez X2, rozszerzenia Protel, maska odjęta od opisu, Excellon mm PTH/NPTH
   osobno), `jlcpcb/seqgen16-bom.csv` (kolumna „LCSC Part #” z ukrytego pola `LCSC` symboli – od 2026-12-10,
-  dobrane przez jlcsearch.tscircuit.com; goldpiny J2–J6/JP1–JP3 bez numeru; FB1 = zamiennik HCB3216KF-601T30),
+  dobrane przez jlcsearch.tscircuit.com; goldpiny J2–J6/JP1–JP3 bez numeru; FB1 = zamiennik HCB3216KF-601T30; od 2026-12-11 wg użytkownika: C15/C18
+  47u/16V w 1210 (C5440143), C16 4,7u w 0805 jak C1 (C1779), FB2/FB3 = Würth 742863160 (pola MPN/Manufacturer,
+  brak w LCSC – pole LCSC puste: global sourcing albo części własne), wszystkie 33 Ω z wartością „33”; wszystkie LED D1, D2, D21–D23
+  = czerwone Kingbright APT1608SURCK, C5875723 – wartość symbolu = numer części, opisy TX/RX/PWR tylko na płytce),
   `jlcpcb/seqgen16-cpl-all-pos.csv` (nagłówki KiCada) → **po jobsecie uruchomić `python ../tools/jlc_cpl.py`**
   → `jlcpcb/seqgen16-cpl.csv` (Designator, Mid X, Mid Y, Rotation, Layer – do wysłania do JLCPCB; obroty bez
   korekt, sprawdzić w podglądzie montażu JLCPCB; krok „Execute command” w jobsecie nie działał), `docs/seqgen16-schematic.pdf`,

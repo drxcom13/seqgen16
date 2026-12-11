@@ -4775,7 +4775,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 44.45 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4808,7 +4808,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19666"
+		(property "LCSC" "C1779"
 			(at 44.45 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -7648,7 +7648,29 @@
 				)
 			)
 		)
-		(property "LCSC" "C133937"
+		(property "LCSC" ""
+			(at 31.75 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 31.75 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "742863160"
 			(at 31.75 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -8817,7 +8839,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "PWR green"
+		(property "Value" "APT1608SURCK"
 			(at 171.45 72.39 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8861,7 +8883,29 @@
 				)
 			)
 		)
-		(property "LCSC" "C2986030"
+		(property "LCSC" "C5875723"
+			(at 167.64 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Kingbright"
+			(at 167.64 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "APT1608SURCK"
 			(at 167.64 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -9168,7 +9212,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47u"
+		(property "Value" "47u/16V"
 			(at 119.38 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9179,7 +9223,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 116.84 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -9212,7 +9256,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C16780"
+		(property "LCSC" "C5440143"
 			(at 116.84 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -12900,7 +12944,29 @@
 				)
 			)
 		)
-		(property "LCSC" "C133937"
+		(property "LCSC" ""
+			(at 30.48 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 30.48 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "742863160"
 			(at 30.48 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -13190,7 +13256,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 29.21 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -13223,7 +13289,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C76659"
+		(property "LCSC" "C5440143"
 			(at 29.21 63.5 0)
 			(hide yes)
 			(show_name no)

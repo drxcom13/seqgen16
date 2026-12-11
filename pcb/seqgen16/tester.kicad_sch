@@ -5676,7 +5676,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "33"
 			(at 171.45 140.97 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6837,7 +6837,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "33"
 			(at 255.27 45.72 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7096,7 +7096,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "33"
 			(at 171.45 45.72 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7851,7 +7851,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "33"
 			(at 255.27 140.97 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8833,7 +8833,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "33"
 			(at 171.45 109.22 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10417,7 +10417,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "33"
 			(at 255.27 109.22 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13624,7 +13624,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "33"
 			(at 82.55 124.46 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15232,7 +15232,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "33"
 			(at 171.45 77.47 90)
 			(show_name no)
 			(do_not_autoplace no)
