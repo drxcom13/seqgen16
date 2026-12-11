@@ -182,8 +182,8 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   (skrypt z `QTimer`, `ActiveView.saveImage`). Nie wydrukowano / nie przymierzono.
   **Światłowody LED (2026-12-11):** osobna część `lightpipes` (pręty Ø2,2 z końcówką Ø1,9 w otworze Ø2 pokrywy, dół
   0,3 mm nad LED 0603) + w pokrywie osłony Ø3,4 / otwór Ø2,4 do 0,4 mm nad diodą (TX/RX wspólny blok, ścianka 0,5 mm).
-  LED1/LED2 (D22/D23, 1,9 mm od siebie): płaskie światłowody 1,8 × 1,1 (końcówka 1,5 × 0,8, otwór 1,6 × 0,9),
-  wspólna osłona z otworami 2,0 × 1,3, ścianka 0,6 mm (`USER_LEDS`, `UPIPE`, …).
+  LED1/LED2 (D22 (7,1; 52,6), D23 (7,1; 57,1) – D23 przesunięta przez użytkownika 2026-12-11, wcześniej 1,9 mm od
+  D22 i płaskie światłowody): takie same okrągłe pręty w `LED_HOLES`, osobne osłony, opisy LED1/LED2.
   Pliki `seqgen16_case_lightpipes.step/.stl`; kolizje z modelem płytki: 0.
   **Wkładki (2026-12-11):** napis „SeqGen16” (7,5 mm, środek X 33 / Y 35,5) i logo IXCOM (linie z footprintu LOGO1
   przepisane do `LOGO_LINES/ARCS/CIRCLES`, ×2,8, min. linia 1 mm, X 47,5) – kieszenie 1 mm w pokrywie, część `inlays`

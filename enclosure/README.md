@@ -20,7 +20,7 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
 - **Lid:** 11 mm nad PCB (zworki z nasadkami ~9 mm), słupki Ø8 dociskające PCB z otworami Ø4,0 × 8 mm
   na wtopki M3, wycięcia w ściankach: USB-C 13 × 7 mm (miejsce na wtyk z obudową), J3, J4+J5, J6
   (wysokość 5,9 mm – wchodzi żeńska listwa 2,54 mm, piny wystają ~4 mm za ściankę). W pokrywie: okno JP3
-  (I2C pull-up), otwór RESET Ø3 z tulejką prowadzącą (wciskanie szpilką), otwory LED TX/RX/PWR Ø2 i LED1/LED2 1,6 × 0,9 mm ze światłowodami (niżej),
+  (I2C pull-up), otwór RESET Ø3 z tulejką prowadzącą (wciskanie szpilką), otwory LED TX/RX/PWR/LED1/LED2 Ø2 ze światłowodami (niżej),
   szczeliny wentylacyjne, opisy grawerowane 0,6 mm (nad J3 linia łącząca CH0 i CH15), kieszenie na wkładki.
   **Wgłębienia na naklejki z opisem pinów, osobno przy każdym złączu** (głębokość 0,5 mm, R1,5, lista
   `STICKERS`; naklejkę robić ~0,5 mm mniejszą):
@@ -31,7 +31,8 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
   | BASE_CLK (J4) | 13 × 5,6 mm | 56…69, 19,9…25,5 |
   | SYNC (J5) | 13 × 5,5 mm | 56…69, 11,5…17 |
   | PROTO (J6) | 19 × 12 mm | 25,5…44,5, 66,5…78,5 – przy górnej krawędzi |
-- **Światłowody LED (TX D1, RX D2, PWR D21):** osobna część `lightpipes` – 3 pręty Ø2,2 mm z końcówką Ø1,9 mm,
+- **Światłowody LED (TX D1, RX D2, PWR D21, LED1 D22 – pin 132, LED2 D23 – pin 134):** osobna część `lightpipes` –
+  5 prętów Ø2,2 mm z końcówką Ø1,9 mm,
   która wchodzi w otwór Ø2 w pokrywie i kończy się na równo z jej powierzchnią. Dół pręta 0,3 mm nad diodą 0603.
   Pręty wkłada się od środka pokrywy przed montażem; stopień Ø2,2/Ø1,9 opiera się o pokrywę od spodu, a dioda
   na płytce nie pozwala prętowi wypaść. W pokrywie wokół każdego pręta nieprzezroczysta osłona Ø3,4 (otwór Ø2,4)
@@ -39,12 +40,7 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
   diody nie przechodzi do drugiej. Parametry: `LED_*`, `PIPE_*`, `BORE_D`, `SHROUD_*`.
   Druk: przezroczysty PETG lub żywica (SLA), pręty pionowo, końcówką do góry; górną powierzchnię można zmatowić.
   Zamiennik: gotowe światłowody Ø2 mm przycięte na długość 11,9 mm.
-- **Światłowody LED1 (D22, pin 132) i LED2 (D23, pin 134):** diody leżą tylko 1,9 mm od siebie, więc zamiast
-  prętów są dwie płaskie belki 1,8 × 1,1 mm (wzdłuż diody) z końcówką 1,5 × 0,8 mm w otworze 1,6 × 0,9 mm.
-  Wspólna osłona z dwoma otworami 2,0 × 1,3 mm, ścianka między nimi 0,6 mm, ścianka zewnętrzna 0,5 mm.
-  Parametry: `USER_LEDS`, `UPIPE`, `UTIP`, `UHOLE`, `UBORE`, `USHROUD_WALL`.
-  Opis na pokrywie: jeden napis „LED1/2” (dwa osobne przy rozstawie 1,9 mm byłyby nieczytelne); LED1 = otwór
-  bliżej tylnej krawędzi (złącza J6), LED2 = bliżej przedniej.
+  LED1 i LED2 (4,5 mm od siebie) mają osobne osłony i osobne opisy na pokrywie.
 - **Wkładki w drugim kolorze (napis „SeqGen16” i logo IXCOM z płytki):** w pokrywie kieszenie głębokie na 1 mm
   (`INLAY_DEPTH`), osobna część `inlays` – 14 kawałków (8 liter, 6 części logo) mniejszych o **0,1 mm na stronę**
   (`INLAY_CLEAR`, luz 0,2 mm na szerokość), grubość 1 mm – po wciśnięciu równo z powierzchnią pokrywy. Napis 7,5 mm,

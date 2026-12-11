@@ -22,10 +22,9 @@
 #   inlays - "SeqGen16" title and the IXCOM logo (as on the PCB) for a second
 #          print colour: pockets in the lid top, inlay pieces smaller by INLAY_CLEAR
 #          per side, flush with the top when pressed in (glue if loose).
-#   light pipes - 3 round rods (TX/RX/PWR) + 2 flat bars (LED1/LED2, only 1.9 mm
-#          apart), print in clear PETG / resin; they carry the LED light to the lid
-#          top; pushed in from inside, the step at the lid underside stops them, the
-#          LED below keeps them in place.
+#   light pipes - 5 round rods (TX/RX/PWR/LED1/LED2), print in clear PETG / resin;
+#          they carry the LED light to the lid top; pushed in from inside, the step at
+#          the lid underside stops them, the LED below keeps them in place.
 #          JTAG (J2) and JP1/JP2 are reached with the lid off.
 
 import os
@@ -146,11 +145,6 @@ def round_face_edges(shape, z, r):
     return shape.makeFillet(r, edges)
 
 
-def cbox(x, y, z0, z1, size):
-    """box centred on (x, y) with size (dx, dy)"""
-    return box(x - size[0] / 2, y - size[1] / 2, z0, x + size[0] / 2, y + size[1] / 2, z1)
-
-
 def cyl(x, y, z0, z1, d):
     return Part.makeCylinder(d / 2.0, z1 - z0, V(x, y, z0))
 
@@ -253,7 +247,8 @@ J6_X = (26.3, 43.4)                    # tester connector, top edge
 JP3 = (48.82, 5.27, 5.0, 7.6)          # I2C pull-up jumper
 RESET = (6.92, 39.25)                  # SW1 PTS645, actuator 4.3 mm above PCB
 RESET_HOLE = 3.0
-LED_HOLES = [(6.9, 9.8), (7.0, 12.7), (7.14, 70.4)]   # TX (D1), RX (D2), PWR (D21), 0603
+LED_HOLES = [(6.9, 9.8), (7.0, 12.7), (7.14, 70.4),  # TX (D1), RX (D2), PWR (D21), 0603
+             (7.1, 52.6), (7.1, 57.1)]                # LED1 (D22, pin 132), LED2 (D23, pin 134)
 LED_HOLE_D = 2.0       # hole in the lid skin (light pipe tip)
 LED_H = 0.8            # 0603 LED height above the PCB
 PIPE_TIP_D = 1.9       # light pipe tip through the lid skin, flush with the top
@@ -262,14 +257,6 @@ PIPE_GAP = 0.3         # light pipe bottom above the LED
 BORE_D = 2.4           # shroud bore
 SHROUD_D = 3.4         # shroud outer diameter (TX/RX 2.9 mm apart -> one block, 0.5 mm wall)
 SHROUD_GAP = 0.4       # shroud bottom above the LED top
-# user LEDs LED1 (D22, FPGA pin 132) / LED2 (D23, pin 134): 0603 lying along X,
-# only 1.9 mm apart in Y -> flat rectangular light pipes, one shroud block
-USER_LEDS = [(7.1, 52.6), (7.1, 54.5)]
-UPIPE = (1.8, 1.1)     # pipe body X x Y (step under the lid skin = stop)
-UTIP = (1.5, 0.8)      # pipe tip through the lid skin, flush with the top
-UHOLE = (1.6, 0.9)     # opening in the lid skin
-UBORE = (2.0, 1.3)     # shroud bores, wall between them 1.9 - 1.3 = 0.6 mm
-USHROUD_WALL = 0.5     # outer wall of the shroud block
 
 VENT_X = [32 + 4 * i for i in range(9)]   # vents over the VCCB/PVCC LDOs
 VENT_Y = (fy(79.0), fy(71.0))
@@ -309,13 +296,6 @@ def make_lid():
         s = s.fuse(cyl(bx, fy(by), z_sh, Z_LID_IN + 0.1, SHROUD_D))
     for bx, by in LED_HOLES:
         s = s.cut(cyl(bx, fy(by), Z_PCB_TOP, Z_LID_IN, BORE_D))
-    ux = [x for x, _ in USER_LEDS]
-    uy = [fy(y) for _, y in USER_LEDS]
-    s = s.fuse(rbox(min(ux) - UBORE[0] / 2 - USHROUD_WALL, min(uy) - UBORE[1] / 2 - USHROUD_WALL, z_sh,
-                    max(ux) + UBORE[0] / 2 + USHROUD_WALL, max(uy) + UBORE[1] / 2 + USHROUD_WALL,
-                    Z_LID_IN + 0.1, 0.5))
-    for bx, by in USER_LEDS:
-        s = s.cut(cbox(bx, fy(by), Z_PCB_TOP, Z_LID_IN, UBORE))
     for bx, by in HOLES:
         s = s.cut(cyl(bx, fy(by), Z_PCB_TOP - 1, Z_PCB_TOP + INSERT_H, INSERT_D))
     zb = Z_PCB_TOP - 1
@@ -332,8 +312,6 @@ def make_lid():
     s = s.cut(cyl(rx, ry, Z_PCB_TOP + 1, Z_TOP + 1, RESET_HOLE))
     for bx, by in LED_HOLES:
         s = s.cut(cyl(bx, fy(by), Z_LID_IN - 1, Z_TOP + 1, LED_HOLE_D))
-    for bx, by in USER_LEDS:
-        s = s.cut(cbox(bx, fy(by), Z_LID_IN - 1, Z_TOP + 1, UHOLE))
     for x in VENT_X:
         s = s.cut(rbox(x - VENT_W / 2, VENT_Y[0], Z_LID_IN - 1, x + VENT_W / 2,
                        VENT_Y[1], Z_TOP + 1, VENT_W / 2 - 0.01))
@@ -349,7 +327,8 @@ def make_lid():
         ("RX", 10.0, fy(12.7), 2.2, "left"),
         ("RESET", 10.0, ry, 2.5, "left"),
         ("PWR", 10.0, fy(70.4), 2.5, "left"),
-        ("LED1/2", 10.0, fy((USER_LEDS[0][1] + USER_LEDS[1][1]) / 2), 2.2, "left"),  # LED1 = rear hole
+        ("LED1", 10.0, fy(52.6), 2.2, "left"),
+        ("LED2", 10.0, fy(57.1), 2.2, "left"),
         ("I2C PU", JP3[0] + 4.0, fy(JP3[1]), 2.5, "left"),
         ("PROTO", sum(J6_X) / 2, 63.5, 3.0, "center"),
         ("CH0", 78.5, fy(10.0), 2.5, "right"),
@@ -390,11 +369,6 @@ def make_lightpipes():
         x, y = bx, fy(by)
         body = cyl(x, y, Z_PCB_TOP + LED_H + PIPE_GAP, Z_LID_IN, PIPE_D)
         tip = cyl(x, y, Z_LID_IN - 0.01, Z_TOP, PIPE_TIP_D)
-        out.append(body.fuse(tip).removeSplitter())
-    for bx, by in USER_LEDS:
-        x, y = bx, fy(by)
-        body = cbox(x, y, Z_PCB_TOP + LED_H + PIPE_GAP, Z_LID_IN, UPIPE)
-        tip = cbox(x, y, Z_LID_IN - 0.01, Z_TOP, UTIP)
         out.append(body.fuse(tip).removeSplitter())
     return Part.makeCompound(out)
 
