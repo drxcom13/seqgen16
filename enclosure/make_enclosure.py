@@ -16,7 +16,11 @@
 #   base - floor, walls up to the PCB top, 4 standoffs, screws from below,
 #   lid  - walls with bottom-open notches for USB-C / J3 / J4 / J5 / J6 (the
 #          right-angle header pins stick out through the walls), pillars that
-#          clamp the PCB, M3 heat-set inserts, openings for JP3, RESET, TX/RX/PWR LEDs.
+#          clamp the PCB, M3 heat-set inserts, openings for JP3, RESET, TX/RX/PWR LEDs,
+#          opaque shrouds around the LED light paths (no TX/RX cross-talk),
+#   light pipes - 3 rods (print in clear PETG / resin) that carry the TX/RX/PWR LED
+#          light to the lid top; pushed in from inside, the step at the lid underside
+#          stops them, the LED below keeps them in place.
 #          JTAG (J2), JP1/JP2 and the user LEDs D22/D23 are reached with the lid off.
 
 import os
@@ -138,7 +142,15 @@ J6_X = (26.3, 43.4)                    # tester connector, top edge
 JP3 = (48.82, 5.27, 5.0, 7.6)          # I2C pull-up jumper
 RESET = (6.92, 39.25)                  # SW1 PTS645, actuator 4.3 mm above PCB
 RESET_HOLE = 3.0
-LED_HOLES = [(6.9, 9.8), (7.0, 12.7), (7.14, 70.4)]   # TX, RX, PWR
+LED_HOLES = [(6.9, 9.8), (7.0, 12.7), (7.14, 70.4)]   # TX (D1), RX (D2), PWR (D21), 0603
+LED_HOLE_D = 2.0       # hole in the lid skin (light pipe tip)
+LED_H = 0.8            # 0603 LED height above the PCB
+PIPE_TIP_D = 1.9       # light pipe tip through the lid skin, flush with the top
+PIPE_D = 2.2           # light pipe body (step under the lid skin = stop)
+PIPE_GAP = 0.3         # light pipe bottom above the LED
+BORE_D = 2.4           # shroud bore
+SHROUD_D = 3.4         # shroud outer diameter (TX/RX 2.9 mm apart -> one block, 0.5 mm wall)
+SHROUD_GAP = 0.4       # shroud bottom above the LED top
 
 VENT_X = [32 + 4 * i for i in range(9)]   # vents over the VCCB/PVCC LDOs
 VENT_Y = (fy(79.0), fy(71.0))
@@ -172,6 +184,12 @@ def make_lid():
     # reset guide tube
     rx, ry = RESET[0], fy(RESET[1])
     s = s.fuse(cyl(rx, ry, Z_PCB_TOP + 4.3 + 1.0, Z_LID_IN + 0.1, RESET_HOLE + 2.5))
+    # LED light-pipe shrouds (opaque tubes down to just above the LEDs)
+    z_sh = Z_PCB_TOP + LED_H + SHROUD_GAP
+    for bx, by in LED_HOLES:
+        s = s.fuse(cyl(bx, fy(by), z_sh, Z_LID_IN + 0.1, SHROUD_D))
+    for bx, by in LED_HOLES:
+        s = s.cut(cyl(bx, fy(by), Z_PCB_TOP, Z_LID_IN, BORE_D))
     for bx, by in HOLES:
         s = s.cut(cyl(bx, fy(by), Z_PCB_TOP - 1, Z_PCB_TOP + INSERT_H, INSERT_D))
     zb = Z_PCB_TOP - 1
@@ -187,7 +205,7 @@ def make_lid():
                    cx + w / 2, fy(cy) + h / 2, Z_TOP + 1, 0.8))
     s = s.cut(cyl(rx, ry, Z_PCB_TOP + 1, Z_TOP + 1, RESET_HOLE))
     for bx, by in LED_HOLES:
-        s = s.cut(cyl(bx, fy(by), Z_LID_IN - 1, Z_TOP + 1, 2.0))
+        s = s.cut(cyl(bx, fy(by), Z_LID_IN - 1, Z_TOP + 1, LED_HOLE_D))
     for x in VENT_X:
         s = s.cut(rbox(x - VENT_W / 2, VENT_Y[0], Z_LID_IN - 1, x + VENT_W / 2,
                        VENT_Y[1], Z_TOP + 1, VENT_W / 2 - 0.01))
@@ -225,6 +243,17 @@ def make_lid():
     return s.removeSplitter()
 
 
+def make_lightpipes():
+    """3 light pipes in their assembled position (print upright, tip up)"""
+    out = []
+    for bx, by in LED_HOLES:
+        x, y = bx, fy(by)
+        body = cyl(x, y, Z_PCB_TOP + LED_H + PIPE_GAP, Z_LID_IN, PIPE_D)
+        tip = cyl(x, y, Z_LID_IN - 0.01, Z_TOP, PIPE_TIP_D)
+        out.append(body.fuse(tip).removeSplitter())
+    return Part.makeCompound(out)
+
+
 def load_pcb(here):
     """board STEP from kicad-cli, moved into case coordinates"""
     path = os.path.join(here, "pcb.step")
@@ -244,12 +273,15 @@ def main():
         here = os.getcwd()
     base = make_base()
     lid = make_lid()
+    pipes = make_lightpipes()
 
     doc = App.newDocument("seqgen16_case")
     ob = doc.addObject("Part::Feature", "Base")
     ob.Shape = base
     ol = doc.addObject("Part::Feature", "Lid")
     ol.Shape = lid
+    oq = doc.addObject("Part::Feature", "LightPipes")
+    oq.Shape = pipes
     pcb = load_pcb(here)
     if pcb is not None:
         op = doc.addObject("Part::Feature", "PCB")
@@ -257,7 +289,7 @@ def main():
         bb = pcb.BoundBox
         print("PCB bbox: X %.2f..%.2f  Y %.2f..%.2f  Z %.2f..%.2f"
               % (bb.XMin, bb.XMax, bb.YMin, bb.YMax, bb.ZMin, bb.ZMax))
-        for name, part in (("base", base), ("lid", lid)):
+        for name, part in (("base", base), ("lid", lid), ("lightpipes", pipes)):
             vol = 0.0
             for sol in pcb.Solids:
                 if sol.BoundBox.intersect(part.BoundBox):
@@ -271,7 +303,8 @@ def main():
             print("collision volume PCB / %s: %.3f mm3" % (name, vol))
     doc.recompute()
     doc.saveAs(os.path.join(here, "seqgen16_case.FCStd"))
-    for name, sh in (("base", base), ("lid", lid)):
+    print("light pipes / lid overlap: %.3f mm3" % pipes.common(lid).Volume)
+    for name, sh in (("base", base), ("lid", lid), ("lightpipes", pipes)):
         sh.exportStep(os.path.join(here, "seqgen16_case_%s.step" % name))
         mesh = sh.tessellate(0.02)
         import Mesh

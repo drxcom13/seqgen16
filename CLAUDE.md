@@ -177,6 +177,9 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   wpisany też w footprint biblioteki projektu. FreeCAD zapisuje `*.FCBak` (w `.gitignore`).
   Podgląd: FCStd zapisany z `freecadcmd` nie ma danych GUI – do zrzutów ekranu wczytywać STEP-y w `freecad.exe`
   (skrypt z `QTimer`, `ActiveView.saveImage`). Nie wydrukowano / nie przymierzono.
+  **Światłowody LED (2026-12-11):** osobna część `lightpipes` (pręty Ø2,2 z końcówką Ø1,9 w otworze Ø2 pokrywy, dół
+  0,3 mm nad LED 0603) + w pokrywie osłony Ø3,4 / otwór Ø2,4 do 0,4 mm nad diodą (TX/RX wspólny blok, ścianka 0,5 mm).
+  Pliki `seqgen16_case_lightpipes.step/.stl`; kolizje z modelem płytki: 0.
 - Toolchain RISC-V (RiscFree): `C:\altera_lite\25.1std\riscfree\toolchain\riscv32-unknown-elf\bin` – `fw/build.ps1` go znajduje.
 - Licencja Questa: plik `*License*.dat` w `C:\altera_lite` (`sim/run_sim.ps1` szuka go sam, sprawdza że plik
   zawiera linie INCREMENT/FEATURE). Zmienna użytkownika `SALT_LICENSE_SERVER` mogła wskazywać stary pusty plik.

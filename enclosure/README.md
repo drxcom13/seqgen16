@@ -19,7 +19,7 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
 - **Lid:** 11 mm nad PCB (zworki z nasadkami ~9 mm), słupki Ø8 dociskające PCB z otworami Ø4,0 × 8 mm
   na wtopki M3, wycięcia w ściankach: USB-C 13 × 7 mm (miejsce na wtyk z obudową), J3, J4+J5, J6
   (wysokość 5,9 mm – wchodzi żeńska listwa 2,54 mm, piny wystają ~4 mm za ściankę). W pokrywie: okno JP3
-  (I2C pull-up), otwór RESET Ø3 z tulejką prowadzącą (wciskanie szpilką), otwory LED TX/RX/PWR Ø2,
+  (I2C pull-up), otwór RESET Ø3 z tulejką prowadzącą (wciskanie szpilką), otwory LED TX/RX/PWR Ø2 ze światłowodami (niżej),
   szczeliny wentylacyjne, opisy grawerowane 0,6 mm (nad J3 linia łącząca CH0 i CH15).
   **Wgłębienia na naklejki z opisem pinów, osobno przy każdym złączu** (głębokość 0,5 mm, R1,5, lista
   `STICKERS`; naklejkę robić ~0,5 mm mniejszą):
@@ -30,6 +30,14 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
   | BASE_CLK (J4) | 13 × 5,6 mm | 56…69, 19,9…25,5 |
   | SYNC (J5) | 13 × 5,5 mm | 56…69, 11,5…17 |
   | PROTO (J6) | 19 × 12 mm | 25,5…44,5, 66,5…78,5 – przy górnej krawędzi |
+- **Światłowody LED (TX D1, RX D2, PWR D21):** osobna część `lightpipes` – 3 pręty Ø2,2 mm z końcówką Ø1,9 mm,
+  która wchodzi w otwór Ø2 w pokrywie i kończy się na równo z jej powierzchnią. Dół pręta 0,3 mm nad diodą 0603.
+  Pręty wkłada się od środka pokrywy przed montażem; stopień Ø2,2/Ø1,9 opiera się o pokrywę od spodu, a dioda
+  na płytce nie pozwala prętowi wypaść. W pokrywie wokół każdego pręta nieprzezroczysta osłona Ø3,4 (otwór Ø2,4)
+  sięgająca 0,4 mm nad diodę – TX i RX (2,9 mm od siebie) mają wspólny blok ze ścianką 0,5 mm, więc światło jednej
+  diody nie przechodzi do drugiej. Parametry: `LED_*`, `PIPE_*`, `BORE_D`, `SHROUD_*`.
+  Druk: przezroczysty PETG lub żywica (SLA), pręty pionowo, końcówką do góry; górną powierzchnię można zmatowić.
+  Zamiennik: gotowe światłowody Ø2 mm przycięte na długość 11,9 mm.
 - JTAG (J2), zworki JP1/JP2 (nCONFIG, BOOT_SEL) i diody D22/D23 są dostępne po zdjęciu pokrywy.
 
 ## Montaż
@@ -45,8 +53,9 @@ Druk: base dnem do stołu, lid górą do stołu (bez podpór). PETG/ASA przy dł
 | Plik | Opis |
 |---|---|
 | `make_enclosure.py` | Skrypt generujący (wszystkie wymiary jako parametry na początku pliku) |
-| `seqgen16_case.FCStd` | Model FreeCAD: Base, Lid (+ PCB, jeśli był `pcb.step`) |
+| `seqgen16_case.FCStd` | Model FreeCAD: Base, Lid, LightPipes (+ PCB, jeśli był `pcb.step`) |
 | `seqgen16_case_base.step/.stl`, `seqgen16_case_lid.step/.stl` | Wyjścia do CAD / slicera |
+| `seqgen16_case_lightpipes.step/.stl` | 3 światłowody LED (w pozycji montażowej) |
 
 Generowanie (model płytki opcjonalny – służy do sprawdzenia kolizji, nie jest w repo):
 

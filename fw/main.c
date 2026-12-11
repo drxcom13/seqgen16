@@ -40,7 +40,7 @@ static uint8_t vout_level = 0;
 
 /* tester protokolow (J6): kopie rejestrow i poziom PVCC (te same kody co VOUT) */
 static uint16_t pt_ctrl = 0;
-static uint32_t pt_div = 124u;
+static uint32_t pt_div = 99u;                  /* I2C 100 kHz (jak po resecie proto_io) */
 static uint8_t  pt_level = 0;
 
 
