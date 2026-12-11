@@ -20,7 +20,7 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
 - **Lid:** 11 mm nad PCB (zworki z nasadkami ~9 mm), słupki Ø8 dociskające PCB z otworami Ø4,0 × 8 mm
   na wtopki M3, wycięcia w ściankach: USB-C 13 × 7 mm (miejsce na wtyk z obudową), J3, J4+J5, J6
   (wysokość 5,9 mm – wchodzi żeńska listwa 2,54 mm, piny wystają ~4 mm za ściankę). W pokrywie: okno JP3
-  (I2C pull-up), otwór RESET Ø3 z tulejką prowadzącą (wciskanie szpilką), otwory LED TX/RX/PWR Ø2 ze światłowodami (niżej),
+  (I2C pull-up), otwór RESET Ø3 z tulejką prowadzącą (wciskanie szpilką), otwory LED TX/RX/PWR Ø2 i LED1/LED2 1,6 × 0,9 mm ze światłowodami (niżej),
   szczeliny wentylacyjne, opisy grawerowane 0,6 mm (nad J3 linia łącząca CH0 i CH15), kieszenie na wkładki.
   **Wgłębienia na naklejki z opisem pinów, osobno przy każdym złączu** (głębokość 0,5 mm, R1,5, lista
   `STICKERS`; naklejkę robić ~0,5 mm mniejszą):
@@ -39,6 +39,10 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
   diody nie przechodzi do drugiej. Parametry: `LED_*`, `PIPE_*`, `BORE_D`, `SHROUD_*`.
   Druk: przezroczysty PETG lub żywica (SLA), pręty pionowo, końcówką do góry; górną powierzchnię można zmatowić.
   Zamiennik: gotowe światłowody Ø2 mm przycięte na długość 11,9 mm.
+- **Światłowody LED1 (D22, pin 132) i LED2 (D23, pin 134):** diody leżą tylko 1,9 mm od siebie, więc zamiast
+  prętów są dwie płaskie belki 1,8 × 1,1 mm (wzdłuż diody) z końcówką 1,5 × 0,8 mm w otworze 1,6 × 0,9 mm.
+  Wspólna osłona z dwoma otworami 2,0 × 1,3 mm, ścianka między nimi 0,6 mm, ścianka zewnętrzna 0,5 mm.
+  Parametry: `USER_LEDS`, `UPIPE`, `UTIP`, `UHOLE`, `UBORE`, `USHROUD_WALL`.
 - **Wkładki w drugim kolorze (napis „SeqGen16” i logo IXCOM z płytki):** w pokrywie kieszenie głębokie na 1 mm
   (`INLAY_DEPTH`), osobna część `inlays` – 14 kawałków (8 liter, 6 części logo) mniejszych o **0,1 mm na stronę**
   (`INLAY_CLEAR`, luz 0,2 mm na szerokość), grubość 1 mm – po wciśnięciu równo z powierzchnią pokrywy. Napis 7,5 mm,
@@ -47,7 +51,7 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
   miejsca wkładek ok. 0,8 mm, ścianki między kieszeniami ok. 0,85 mm. Druk wkładek widoczną stroną do stołu
   (gładka powierzchnia), z innego filamentu (np. biały PLA/PETG); przy luźnym pasowaniu kropla kleju CA.
   Luz do zmiany w `INLAY_CLEAR` (0,05–0,15 mm zależnie od drukarki).
-- JTAG (J2), zworki JP1/JP2 (nCONFIG, BOOT_SEL) i diody D22/D23 są dostępne po zdjęciu pokrywy.
+- JTAG (J2) i zworki JP1/JP2 (nCONFIG, BOOT_SEL) są dostępne po zdjęciu pokrywy.
 
 ## Montaż
 
@@ -64,7 +68,7 @@ Druk: base dnem do stołu, lid górą do stołu (bez podpór). PETG/ASA przy dł
 | `make_enclosure.py` | Skrypt generujący (wszystkie wymiary jako parametry na początku pliku) |
 | `seqgen16_case.FCStd` | Model FreeCAD: Base, Lid, LightPipes, Inlays (+ PCB, jeśli był `pcb.step`) |
 | `seqgen16_case_base.step/.stl`, `seqgen16_case_lid.step/.stl` | Wyjścia do CAD / slicera |
-| `seqgen16_case_lightpipes.step/.stl` | 3 światłowody LED (w pozycji montażowej) |
+| `seqgen16_case_lightpipes.step/.stl` | 5 światłowodów LED: TX, RX, PWR, LED1, LED2 (w pozycji montażowej) |
 | `seqgen16_case_inlays.step/.stl` | wkładki napisu i logo (w pozycji montażowej, drugi kolor) |
 
 Generowanie (model płytki opcjonalny – służy do sprawdzenia kolizji, nie jest w repo):

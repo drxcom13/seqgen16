@@ -161,8 +161,8 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   `enclosure/make_enclosure.py` (parametry na początku; FCStd/STEP/STL to wyjścia skryptu – nie edytować ręcznie).
   Podział na wysokości górnej strony PCB, bo kątowe J3/J4/J5/J6 wystają ~6 mm za krawędź: base (dno 2 mm, słupki
   5 mm, PCB z = 7,0…8,6) + lid (11 mm nad PCB, wycięcia w ściankach otwarte od dołu, okno JP3, RESET Ø3 z tulejką,
-  otwory LED TX/RX/PWR, grawer). **Bez okna JTAG i otworu D22/D23** (usunięte na prośbę użytkownika – dostęp po zdjęciu
-  pokrywy). Mocowanie: **wtopki M3 (heat-set) w słupkach pokrywy Ø8** (otwór Ø4,0 × 8 mm, wymóg użytkownika – druk 3D),
+  otwory LED TX/RX/PWR, grawer). **Bez okna JTAG** (usunięte na prośbę użytkownika – dostęp po zdjęciu
+  pokrywy); otwory LED1/LED2 (D22/D23) przywrócone 2026-12-11 na prośbę użytkownika. Mocowanie: **wtopki M3 (heat-set) w słupkach pokrywy Ø8** (otwór Ø4,0 × 8 mm, wymóg użytkownika – druk 3D),
   śruby M3×12 od spodu. Na prośbę użytkownika: grawerowana linia łącząca napisy CH0 i CH15 nad J3 (0,8 mm, pod
   środkiem „CH0”, `LINE_W`/`LINE_GAP`) oraz zaokrąglenie R1,5 górnej krawędzi pokrywy i dolnej krawędzi podstawy
   (`R_EDGE`; krawędzie na styku części ostre, narożniki pionowe R3). Na wierzchu pokrywy **osobne wgłębienia na naklejki
@@ -182,6 +182,8 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   (skrypt z `QTimer`, `ActiveView.saveImage`). Nie wydrukowano / nie przymierzono.
   **Światłowody LED (2026-12-11):** osobna część `lightpipes` (pręty Ø2,2 z końcówką Ø1,9 w otworze Ø2 pokrywy, dół
   0,3 mm nad LED 0603) + w pokrywie osłony Ø3,4 / otwór Ø2,4 do 0,4 mm nad diodą (TX/RX wspólny blok, ścianka 0,5 mm).
+  LED1/LED2 (D22/D23, 1,9 mm od siebie): płaskie światłowody 1,8 × 1,1 (końcówka 1,5 × 0,8, otwór 1,6 × 0,9),
+  wspólna osłona z otworami 2,0 × 1,3, ścianka 0,6 mm (`USER_LEDS`, `UPIPE`, …).
   Pliki `seqgen16_case_lightpipes.step/.stl`; kolizje z modelem płytki: 0.
   **Wkładki (2026-12-11):** napis „SeqGen16” (7,5 mm, środek X 33 / Y 35,5) i logo IXCOM (linie z footprintu LOGO1
   przepisane do `LOGO_LINES/ARCS/CIRCLES`, ×2,8, min. linia 1 mm, X 47,5) – kieszenie 1 mm w pokrywie, część `inlays`

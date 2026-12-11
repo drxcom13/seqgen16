@@ -4959,7 +4959,7 @@
 			)
 		)
 		(property "Value" "APT1608SURCK"
-			(at 193 102.91 0)
+			(at 195.072 112.776 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5744,7 +5744,7 @@
 			)
 		)
 		(property "Value" "APT1608SURCK"
-			(at 212.05 104.18 0)
+			(at 213.106 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
