@@ -270,15 +270,20 @@ Uwagi do pracy równoległej:
 
 ## Stan na koniec ostatniej sesji
 
-**PCB (2026-12-10, commit 196d123): wersja do produkcji (rev A01) – użytkownik uznał płytkę za gotową.**
-Po ostatnich poprawkach użytkownika: przelotki GND w padach LDO U11–U13, C2 przy pinie 20 FT232, C44 na spodzie pod X1,
+**PCB (2026-12-11, commit 7bc243a): wersja do produkcji (rev A01), pliki JLCPCB wygenerowane 2026-12-11.**
+Poprawki użytkownika (2026-12-10): przelotki GND w padach LDO U11–U13, C2 przy pinie 20 FT232, C44 na spodzie pod X1,
 szersze ścieżki GND, odstęp strefy GND_OUT 0,4 mm, 5 obszarów keepout (bez wylewek) pod J2, J3, J4/J5, J6.
 Dodane: 6 fiduciali, numery LCSC (schematy + pole na footprintach), CPL dla JLCPCB (`jlc_cpl.py`), modele 3D wszystkich
-montowanych elementów. DRC z parzystością schematu: 0 błędów, 0 niepołączonych, 0 ostrzeżeń parzystości; zostają
-4 `starved_thermal` (C4 pad 2, Q2 pad 2, U2 pad 7, J2 pad 2 – każdy pad ma inne połączenie z GND, akceptowane).
-ERC: tylko ostrzeżenie `lib_symbol_mismatch` U10. Pliki produkcyjne wygenerowane (w `.gitignore` – generować przed
-zamówieniem). Rendery do README: `docs/pcb_top.png`, `docs/pcb_bottom.png`, `docs/pcb_3d.png` (`kicad-cli pcb render`,
-3D: `--rotate "-40,0,25" --zoom 0.9 --floor`) – odświeżyć po zmianach płytki.
+montowanych elementów. Zmiany części 2026-12-11 (wg użytkownika): C15/C18 47u/16V 1210 (C19–C22 przesunięte o 0,6 mm
+w prawo, C15 z przelotką GND pod padem), C16 0805, FB2/FB3 Würth 742863160 (bez numeru LCSC), 33 Ω z wartością „33”,
+wszystkie LED czerwone APT1608SURCK; LED2 (D23, z R31) przesunięta przez użytkownika na y 57,1 (4,5 mm od D22).
+DRC z parzystością schematu: 0 błędów, 0 niepołączonych, 0 różnic; zostają 4 `starved_thermal` (C4 pad 2, Q2 pad 2,
+U2 pad 7, J2 pad 2 – każdy pad ma inne połączenie z GND, akceptowane). ERC: tylko `lib_symbol_mismatch` U10.
+Pliki produkcyjne (w `.gitignore`): gerbery 13 plików, BOM 47 pozycji / 229 elementów, CPL 229 (169 góra, 60 spód);
+bez numeru LCSC: FB2/FB3 (Global Sourcing albo części własne), J2–J6, JP1–JP3 (do ręcznego lutowania). W
+`production/jlcpcb/` leży też `seqgen16-bom.xlsx` użytkownika – nie ruszać. Rendery do README: `docs/pcb_top.png`,
+`docs/pcb_bottom.png`, `docs/pcb_3d.png` (`kicad-cli pcb render`, 3D: `--rotate "-40,0,25" --zoom 0.9 --floor`) –
+odświeżyć po zmianach płytki; po przesunięciu złączy/LED/RESET poprawić też pozycje w `enclosure/make_enclosure.py`.
 Przed zamówieniem: sprawdzić u producenta przelotki 0,45/0,3 (pierścień 0,075 mm) i tekst 0,6 mm; obroty w podglądzie
 montażu JLCPCB; dostępność w LCSC – U1 (C17527731) nie było na stanie, U9 TPSM828302 (C34844058) tylko pojedyncze sztuki.
 Przelotka GND pod „Rev A01” (x 24,25, y 75,5) i data „2026-12-09” na opisie – użytkownik zdecydował zostawić.
