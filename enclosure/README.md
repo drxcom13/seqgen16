@@ -6,6 +6,7 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
 
 ![Obudowa](preview_closed.png)
 ![Rozstrzelony widok](preview_exploded.png)
+![Wnętrze pokrywy: osłony diod LED ze światłowodami](preview_lid_inside.png)
 
 ## Budowa
 
