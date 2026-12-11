@@ -18,6 +18,9 @@
 #          right-angle header pins stick out through the walls), pillars that
 #          clamp the PCB, M3 heat-set inserts, openings for JP3, RESET, TX/RX/PWR LEDs,
 #          opaque shrouds around the LED light paths (no TX/RX cross-talk),
+#   inlays - "SeqGen16" title and the IXCOM logo (as on the PCB) for a second
+#          print colour: pockets in the lid top, inlay pieces smaller by INLAY_CLEAR
+#          per side, flush with the top when pressed in (glue if loose).
 #   light pipes - 3 rods (print in clear PETG / resin) that carry the TX/RX/PWR LED
 #          light to the lid top; pushed in from inside, the step at the lid underside
 #          stops them, the LED below keeps them in place.
@@ -65,7 +68,45 @@ STICKERS = [
 STICKER_DEPTH = 0.5
 STICKER_R = 1.5
 FONT = r"C:\Windows\Fonts\arialbd.ttf"
-LABEL_ROT = {"SeqGen16": 90.0}   # label rotation, degrees CCW (reads bottom to top)
+
+# coloured inlays (second print): title + IXCOM logo
+INLAY_DEPTH = 1.0     # pocket depth = inlay thickness (flush with the lid top)
+INLAY_CLEAR = 0.1     # gap per side between pocket and inlay
+TITLE = ("SeqGen16", 33.0, 35.5, 7.5, 90.0)   # text, case X, Y, font size, rotation CCW
+LOGO_POS = (47.5, 35.5)                        # case X, Y of the logo centre
+LOGO_SCALE = 2.8                               # PCB logo is 14 x 3.5 mm
+LOGO_ROT = 90.0                                # degrees CCW (reads bottom to top, like the title)
+LOGO_MIN_W = 1.0                               # minimum stroke width on the lid
+# IXCOM logo = footprint LOGO1 (seqgen16:IXCOM_Logo) silkscreen, KiCad coords (y down), stroke width
+LOGO_LINES = [
+    ((-6.84145, -1.331824), (-6.84145, 1.331823), 0.3171),
+    ((-6.6829, -0.745187), (-4.574179, -0.745187), 0.22197),
+    ((-6.6829, -0.079276), (-5.604757, -0.079276), 0.22197),
+    ((-6.6829, 0.665911), (-4.574179, 0.665911), 0.22197),
+    ((-6.429219, -1.744055), (-3.670442, -1.744055), 0.3171),
+    ((-6.429219, 1.744054), (-3.670442, 1.744054), 0.3171),
+    ((-3.258211, -1.331824), (-3.258211, 1.331823), 0.3171),
+    ((-2.164213, -0.903738), (-2.164213, 0.776896), 0.412231),
+    ((-1.450737, -0.903738), (0.134767, 0.776896), 0.412231),
+    ((0.134767, -0.903738), (-1.450737, 0.776896), 0.412231),
+    ((5.255945, -0.903738), (6.112117, 0.396375), 0.412231),
+    ((5.255945, 0.776896), (5.255945, -0.903738), 0.412231),
+    ((6.112117, 0.396375), (6.968289, -0.903738), 0.412231),
+    ((6.968289, -0.903738), (6.968289, 0.776896), 0.412231),
+]
+LOGO_ARCS = [   # start, mid, end, width
+    ((-6.84145, -1.331824), (-6.72071, -1.623315), (-6.429219, -1.744055), 0.3171),
+    ((-6.429219, 1.744054), (-6.72071, 1.623314), (-6.84145, 1.331823), 0.3171),
+    ((-3.670442, -1.744055), (-3.378951, -1.623315), (-3.258211, -1.331824), 0.3171),
+    ((-3.258211, 1.331823), (-3.378951, 1.623314), (-3.670442, 1.744054), 0.3171),
+    ((2.173731, 0.476725), (0.689694, -0.063421), (2.173731, -0.603566), 0.412231),
+]
+LOGO_CIRCLES = [  # centre, radius, width; small ones become filled dots
+    ((-5.255946, -0.079276), 0.237825, 0.206115),
+    ((-4.225369, -0.745187), 0.237826, 0.206115),
+    ((-4.225369, 0.665911), 0.237826, 0.206115),
+    ((3.828992, -0.063421), 0.840317, 0.412231),
+]
 
 # derived Z levels
 Z_PCB_BOT = FLOOR + STANDOFF
@@ -107,14 +148,17 @@ def cyl(x, y, z0, z1, d):
     return Part.makeCylinder(d / 2.0, z1 - z0, V(x, y, z0))
 
 
-def text(s, x, y, size, align="center", rot=0.0):
-    """engraving tool for a label on the lid top; None if the font is missing"""
+def text_faces(s, x, y, size, align="center", rot=0.0, z=0.0, poly=False):
+    """planar faces of a text at height z; None if the font is missing"""
     if not os.path.exists(FONT):
         return None
     chars = Part.makeWireString(s, FONT, size, 0)
     faces = []
     for wires in chars:
         if wires:
+            if poly:                      # outlines as fine polygons: fast, robust 2D offset
+                wires = [Part.makePolygon(w.discretize(Deflection=0.02) + [w.discretize(Deflection=0.02)[0]])
+                         for w in wires]
             faces.append(Part.makeFace(wires, "Part::FaceMakerBullseye"))
     sh = Part.makeCompound(faces)
     if rot:
@@ -122,8 +166,68 @@ def text(s, x, y, size, align="center", rot=0.0):
     bb = sh.BoundBox
     dx = {"left": -bb.XMin, "center": -(bb.XMin + bb.XMax) / 2,
           "right": -bb.XMax}[align]
-    sh.translate(V(x + dx, y - (bb.YMin + bb.YMax) / 2, Z_TOP - ENGRAVE))
-    return sh.extrude(V(0, 0, ENGRAVE + 1.0))
+    sh.translate(V(x + dx, y - (bb.YMin + bb.YMax) / 2, z))
+    return sh
+
+
+def text(s, x, y, size, align="center", rot=0.0):
+    """engraving tool for a label on the lid top; None if the font is missing"""
+    sh = text_faces(s, x, y, size, align, rot, Z_TOP - ENGRAVE)
+    return None if sh is None else sh.extrude(V(0, 0, ENGRAVE + 1.0))
+
+
+def line_stroke(a, b, w, z0, h):
+    """solid of a straight stroke a-b, width w, round caps, from z0 up by h"""
+    a, b = V(a.x, a.y, z0), V(b.x, b.y, z0)
+    d = b - a
+    n = V(-d.y, d.x, 0).normalize() * (w / 2.0)
+    rect = Part.Face(Part.makePolygon([a + n, b + n, b - n, a - n, a + n])).extrude(V(0, 0, h))
+    return [rect, Part.makeCylinder(w / 2.0, h, a), Part.makeCylinder(w / 2.0, h, b)]
+
+
+def logo_solid(shrink, z0, h):
+    """IXCOM logo as one solid (several lumps) from z0 up by h, strokes narrowed by 2 * shrink"""
+    k = LOGO_SCALE
+
+    def p(pt):          # KiCad (y down) -> logo plane (y up), scaled
+        return V(pt[0] * k, -pt[1] * k, 0)
+
+    def w(width):
+        return max(width * k, LOGO_MIN_W) - 2 * shrink
+    parts = []
+    for a, b, width in LOGO_LINES:
+        parts += line_stroke(p(a), p(b), w(width), z0, h)
+    for a, m, b, width in LOGO_ARCS:
+        pts = Part.Arc(p(a), p(m), p(b)).toShape().discretize(13)
+        for i in range(12):
+            parts += line_stroke(pts[i], pts[i + 1], w(width), z0, h)
+    for c, r, width in LOGO_CIRCLES:
+        ww = w(width)
+        ro, ri = r * k + ww / 2, r * k - ww / 2
+        cc = V(p(c).x, p(c).y, z0)
+        ring = Part.makeCylinder(ro, h, cc)
+        if ri > 0.4:                      # ring; small circles -> filled dots
+            ring = ring.cut(Part.makeCylinder(ri, h + 2, cc - V(0, 0, 1)))
+        parts.append(ring)
+    sh = parts[0].fuse(parts[1:]).removeSplitter()
+    sh.rotate(V(0, 0, 0), V(0, 0, 1), LOGO_ROT)
+    bb = sh.BoundBox
+    sh.translate(V(LOGO_POS[0] - (bb.XMin + bb.XMax) / 2, LOGO_POS[1] - (bb.YMin + bb.YMax) / 2, 0))
+    return sh
+
+
+def inlay_solids(shrink, z0, h):
+    """title letters + logo as solids from z0 up by h (shrink > 0: inlay pieces, 0: pockets)"""
+    t, x, y, size, rot = TITLE
+    title = text_faces(t, x, y, size, "center", rot, z0, poly=True)
+    out = []
+    if title is not None:
+        for f in title.Faces:
+            if shrink:
+                f = f.makeOffset2D(-shrink)
+            out.append(f.extrude(V(0, 0, h)))
+    out += list(logo_solid(shrink, z0, h).Solids)
+    return out
 
 
 # ---------------------------------------------------------------- features
@@ -209,12 +313,14 @@ def make_lid():
     for x in VENT_X:
         s = s.cut(rbox(x - VENT_W / 2, VENT_Y[0], Z_LID_IN - 1, x + VENT_W / 2,
                        VENT_Y[1], Z_TOP + 1, VENT_W / 2 - 0.01))
+    # pockets for the coloured inlays (title + logo)
+    tools = inlay_solids(0.0, Z_TOP - INLAY_DEPTH, INLAY_DEPTH + 1.0)
+    s = s.cut(Part.makeCompound(tools))                 # one boolean for all pockets
     # sticker recesses
     for _, x0, y0, x1, y1 in STICKERS:
         s = s.cut(rbox(x0, y0, Z_TOP - STICKER_DEPTH, x1, y1, Z_TOP + 1, STICKER_R))
     # labels
     labels = [
-        ("SeqGen16", 36.0, fy(42.0), 5.5, "center"),
         ("TX", 10.0, fy(9.8), 2.2, "left"),
         ("RX", 10.0, fy(12.7), 2.2, "left"),
         ("RESET", 10.0, ry, 2.5, "left"),
@@ -228,7 +334,7 @@ def make_lid():
     ]
     tools = {}
     for t, x, y, size, al in labels:
-        tool = text(t, x, y, size, al, LABEL_ROT.get(t, 0.0))
+        tool = text(t, x, y, size, al)
         if tool is not None:
             tools[t] = tool
             s = s.cut(tool)
@@ -241,6 +347,15 @@ def make_lid():
         s = s.cut(rbox(lx - LINE_W / 2, y_bot, Z_TOP - ENGRAVE,
                        lx + LINE_W / 2, y_top, Z_TOP + 1, LINE_W / 2 - 0.01))
     return s.removeSplitter()
+
+
+def make_inlays():
+    """title and logo pieces in their assembled position (print top face down)"""
+    out = inlay_solids(INLAY_CLEAR, Z_TOP - INLAY_DEPTH, INLAY_DEPTH)
+    for k, sol in enumerate(out):
+        if not sol.isValid():
+            print("  inlay piece %d invalid, volume %.2f" % (k, sol.Volume))
+    return Part.makeCompound(out)
 
 
 def make_lightpipes():
@@ -267,13 +382,19 @@ def load_pcb(here):
 
 
 def main():
+    import time
+    t0 = time.time()
     try:
         here = os.path.dirname(os.path.abspath(__file__))
     except NameError:
         here = os.getcwd()
     base = make_base()
+    print("base %.1f s" % (time.time() - t0))
     lid = make_lid()
+    print("lid %.1f s" % (time.time() - t0))
     pipes = make_lightpipes()
+    inlays = make_inlays()
+    print("inlays %.1f s" % (time.time() - t0))
 
     doc = App.newDocument("seqgen16_case")
     ob = doc.addObject("Part::Feature", "Base")
@@ -282,6 +403,8 @@ def main():
     ol.Shape = lid
     oq = doc.addObject("Part::Feature", "LightPipes")
     oq.Shape = pipes
+    oi = doc.addObject("Part::Feature", "Inlays")
+    oi.Shape = inlays
     pcb = load_pcb(here)
     if pcb is not None:
         op = doc.addObject("Part::Feature", "PCB")
@@ -304,7 +427,8 @@ def main():
     doc.recompute()
     doc.saveAs(os.path.join(here, "seqgen16_case.FCStd"))
     print("light pipes / lid overlap: %.3f mm3" % pipes.common(lid).Volume)
-    for name, sh in (("base", base), ("lid", lid), ("lightpipes", pipes)):
+    print("inlays / lid overlap: %.3f mm3, inlay pieces: %d" % (inlays.common(lid).Volume, len(inlays.Solids)))
+    for name, sh in (("base", base), ("lid", lid), ("lightpipes", pipes), ("inlays", inlays)):
         sh.exportStep(os.path.join(here, "seqgen16_case_%s.step" % name))
         mesh = sh.tessellate(0.02)
         import Mesh

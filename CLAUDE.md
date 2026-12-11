@@ -180,6 +180,11 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   **Światłowody LED (2026-12-11):** osobna część `lightpipes` (pręty Ø2,2 z końcówką Ø1,9 w otworze Ø2 pokrywy, dół
   0,3 mm nad LED 0603) + w pokrywie osłony Ø3,4 / otwór Ø2,4 do 0,4 mm nad diodą (TX/RX wspólny blok, ścianka 0,5 mm).
   Pliki `seqgen16_case_lightpipes.step/.stl`; kolizje z modelem płytki: 0.
+  **Wkładki (2026-12-11):** napis „SeqGen16” (7,5 mm, środek X 33 / Y 35,5) i logo IXCOM (linie z footprintu LOGO1
+  przepisane do `LOGO_LINES/ARCS/CIRCLES`, ×2,8, min. linia 1 mm, X 47,5) – kieszenie 1 mm w pokrywie, część `inlays`
+  mniejsza o `INLAY_CLEAR` 0,1 mm/stronę. Technika: kontury liter jako łamane (`poly=True`, offset 2D stabilny),
+  kreski logo budowane od razu jako bryły i łączone w 3D, wszystkie kieszenie jednym `cut` (inaczej FreeCAD liczył
+  > 10 min / wysypywał się na `makeOffset2D`). Generowanie ~1,5 min.
 - Toolchain RISC-V (RiscFree): `C:\altera_lite\25.1std\riscfree\toolchain\riscv32-unknown-elf\bin` – `fw/build.ps1` go znajduje.
 - Licencja Questa: plik `*License*.dat` w `C:\altera_lite` (`sim/run_sim.ps1` szuka go sam, sprawdza że plik
   zawiera linie INCREMENT/FEATURE). Zmienna użytkownika `SALT_LICENSE_SERVER` mogła wskazywać stary pusty plik.
