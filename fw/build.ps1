@@ -1,6 +1,7 @@
 # Buduje firmware Nios V (bare-metal) i wpisuje go do obrazu FPGA.
 #   .\build.ps1                 -> build\fw.elf + ..\quartus\onchip_ram.hex
 #   .\build.ps1 -UpdateSof      -> dodatkowo aktualizuje RAM w .sof/.pof bez ponownej kompilacji
+#                                  (wszystkie zbudowane rewizje: 10M08 i np. 10M16)
 # Wymaga toolchaina RISC-V z "Ashling RiscFree IDE for Altera FPGAs" (darmowy).
 param(
     [switch]$UpdateSof,
@@ -34,8 +35,16 @@ if ($LASTEXITCODE) { throw "Kompilacja nieudana" }
 python mkhex.py build\fw.bin ..\quartus\onchip_ram.hex 12288
 
 if ($UpdateSof) {
+    # Wszystkie zbudowane rewizje: seqgen16 (10M08) i seqgen16_<uklad> (np. 10M16, build_fpga.ps1 -Device)
     Push-Location ..\quartus
-    & "$Quartus\quartus\bin64\quartus_cdb.exe" seqgen16 -c seqgen16 --update_mif
-    & "$Quartus\quartus\bin64\quartus_asm.exe" seqgen16 -c seqgen16
+    $qpf = Get-Content seqgen16.qpf -Raw   # Quartus dopisuje rewizje do .qpf (plik w repo) - przywracamy
+    foreach ($q in @(Get-ChildItem seqgen16*.qsf)) {
+        $rev = $q.BaseName
+        if (-not (Test-Path "output_files\$rev.sof")) { continue }
+        Write-Host "Aktualizacja RAM w obrazie $rev"
+        & "$Quartus\quartus\bin64\quartus_cdb.exe" seqgen16 -c $rev --update_mif
+        & "$Quartus\quartus\bin64\quartus_asm.exe" seqgen16 -c $rev
+    }
+    [IO.File]::WriteAllText("$PWD\seqgen16.qpf", $qpf)
     Pop-Location
 }

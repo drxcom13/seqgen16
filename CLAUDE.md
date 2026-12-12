@@ -30,6 +30,7 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
 | BASE_CLK nadaje **tylko gdy pracuje kanał**; przy START wyjścia BASE_CLK/SYNC schodzą na 1 takt do 0 | Błąd wykryty symulacją: gdy BASE_CLK był w stanie 1 w chwili START, nie było zbocza narastającego. |
 | Rejestry PERIOD/LAST/CFG **tylko do zapisu**, firmware trzyma kopie (`shadow`) | Oszczędność ~200+ LE na multiplekserze odczytu. |
 | `FAST_OUTPUT_REGISTER` na wszystkich wyjściach kanałów/BASE_CLK/SYNC | Minimalny rozrzut zboczy między pinami; każde wyjście musi pochodzić wprost z rejestru (nie psuj tego). |
+| **Zamiennik U1 = 10M16SAE144** (`build_fpga.ps1 -Device 10M16SAE144C8G`), nie wersja D | 2026-12-12: problem z dostępnością 10M08SAE144. Użytkownik chciał opcji z układem D (osobne zasilanie rdzenia, wybór rezystorem 0 Ω), ale MAX 10 D nie istnieje w E144 (Quartus 25.1: tylko F256/U324/F484/V81/DB610). 10M16SAE144 ma identyczne piny (także VCC_ONE/VCCA/GND – sprawdzone w `.pin`), płytka bez zmian. |
 | Protokół binarny `A5 5A | CMD | LEN | payload | CRC16-CCITT-FALSE` | Odporny na śmieci na linii; opis w `PROTOCOL.md`. Wersja firmware 2.3. |
 
 ## Środowisko (ten komputer użytkownika)
@@ -88,7 +89,7 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   Ograniczenia: SPI slave będzie możliwy do ~4 MHz (próbkowanie SCK zegarem 50 MHz + opóźnienie MISO).),
   Outputs (TXU0104/TXU0102, VCCB = VCCB_A/VCCB_B 1,8–5 V, 33R + TSD05C, złącza J3 2x16, J4/J5 2x2), Config (oscylator 50 MHz, LED 132/134,
   RESET_N 121, zworki nCONFIG/BOOT_SEL, JTAG 2x5). U1 = **10M08SAE144** (decyzja użytkownika 2026-11-23; zgodne z
-  `DEVICE` w `.qsf`). KiCad nie ma symbolu SA – jest w bibliotece projektu `seqgen16.kicad_sym` (kopia SC, piny
+  `DEVICE` w `.qsf`); zamiennik bez zmian płytki: 10M16SAE144 (2026-12-12, osobny obraz FPGA – patrz Weryfikacja). KiCad nie ma symbolu SA – jest w bibliotece projektu `seqgen16.kicad_sym` (kopia SC, piny
   3/4/5 = ANAIN1/REFGND/ADC_VREF; ADC nieużywany: ANAIN1, REFGND → GND, ADC_VREF NC).
   **Piny `.qsf` = etykiety globalne na U1 w `fpga.kicad_sch`** (TXD 111, RXD 110 – od 2026-11-24, wcześniej 70/69; CH0..15, SYNC 28, BASE_CLK 29) –
   zmieniaj oba miejsca razem. Przypisanie dla płytki ewaluacyjnej: `git show 22c6dcf:quartus/seqgen16.qsf`.
@@ -154,8 +155,9 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   zależą od konfiguracji bibliotek na danym komputerze (kicad-cli bez skonfigurowanych bibliotek zgłasza ich ~260).
   Różne wersje biblioteki KiCad na komputerach: TPS22917DBV ma pin QOD w (10,16; 0) albo (10,16; −2,54) – przy
   „Update symbols from library” U10 i flaga No Connect przeskakują; netlista bez zmian.
-  RESET_N (pin 121) obsłużony w FPGA od 2026-11-23 (`reset_ctrl.vhd`). SC (Compact) odrzucony:
-  prawdopodobnie bez inicjalizacji RAM z flash. W `.gitignore`: backupy, `.lck` (zawiera nazwę komputera), `.kicad_prl`.
+  RESET_N (pin 121) obsłużony w FPGA od 2026-11-23 (`reset_ctrl.vhd`). SC (Compact) odrzucony – **potwierdzone
+  kompilacją 10M16SCE144C8G 2026-12-12**: Error 16021/16031, brak inicjalizacji pamięci (RAM Nios z `onchip_ram.hex` +
+  32 pamięci `seq_channel`). Obejście (firmware w UFM + kopiowanie do RAM) omówione, użytkownik wybrał zostanie przy SA. W `.gitignore`: backupy, `.lck` (zawiera nazwę komputera), `.kicad_prl`.
 - FreeCAD **1.1.1**: `C:\Program Files\FreeCAD 1.1\bin` (`freecadcmd.exe` do skryptów, `freecad.exe` do podglądów).
   **Obudowa (2026-12-10, `enclosure/`):** dwie części do druku 3D, 85 × 85 × 21,6 mm, generowane skryptem
   `enclosure/make_enclosure.py` (parametry na początku; FCStd/STEP/STL to wyjścia skryptu – nie edytować ręcznie).
@@ -230,7 +232,15 @@ cd pc ; python -m unittest test_seqgen test_firmware -v   # 52 testy (28 + 24); 
 .\sim\run_sim.ps1                                          # Questa, oczekiwane "TEST PASSED"
 .\fw\build.ps1 [-UpdateSof]                                # firmware -> quartus\onchip_ram.hex (+ obraz FPGA)
 .\quartus\build_fpga.ps1                                   # Platform Designer + pełna kompilacja (~3 min)
+.\quartus\build_fpga.ps1 -Device 10M16SAE144C8G           # zamiennik U1 -> rewizja seqgen16_10m16sae144c8g
 ```
+
+- **Inny układ niż 10M08SAE144C8G** (2026-12-12): `build_fpga.ps1 -Device` tworzy rewizję `seqgen16_<układ>.qsf`
+  (kopia `seqgen16.qsf` z inną linią DEVICE, w `.gitignore`) i kompiluje `-c <rewizja>` → osobne `db` i
+  `output_files\seqgen16_<układ>.sof/.pof`. `nios_sys` zawsze generowany dla 10M08 (HDL wspólny dla MAX 10).
+  Quartus dopisuje rewizję do `seqgen16.qpf` – oba skrypty przywracają ten plik. `fw\build.ps1 -UpdateSof`
+  aktualizuje wszystkie rewizje z istniejącym `.sof`. Wynik 10M16: 35 % LE, M9K 52/61, setup +6,725 ns.
+  Pinów i `.qsf` nie zmieniaj osobno dla 10M16 – zmiany tylko w `seqgen16.qsf`.
 
 - `pc/emulator.py` – model zachowania płytki w Pythonie (port „EMU” w GUI/CLI).
 - `pc/fw_sim.py` – symulator RV32I wykonujący **prawdziwy** `fw/build/fw.bin` z modelami UART i rejestrów

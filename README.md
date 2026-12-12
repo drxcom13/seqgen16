@@ -83,6 +83,12 @@ kompilacji, nie ma ich w repozytorium).
 Wszystkie 18 wyjść (CH0-15, BASE_CLK, SYNC) ma
 ostatni rejestr w komórce I/O (`FAST_OUTPUT_REGISTER`).
 
+**Zamiennik U1 – 10M16SAE144** (`build_fpga.ps1 -Device 10M16SAE144C8G`, 2026-12-12): ta sama obudowa E144
+i rozkład pinów (także zasilania), płytka bez zmian; potrzebny jest tylko osobny obraz FPGA. Wynik: 5 586 / 15 840 LE (35 %),
+M9K 52 / 61, setup slack +6,725 ns, hold +0,309 ns. Wersje MAX 10 z dwoma zasilaniami (D) nie istnieją
+w obudowie E144 (tylko BGA), więc nie mogą być zamiennikiem. Wersje SC (Compact, np. 10M16SCE144) też nie pasują – nie obsługują
+inicjalizacji pamięci z flash, z której startuje firmware Nios (Quartus: Error 16021).
+
 Wariant z Nios V/m (debuger JTAG, `build_fpga.ps1 -Cpu niosv_m`) też jest dostępny – zajmuje ok. 1,5–2 tys. LE więcej.
 
 > **Nios II vs Nios V:** Quartus 25.1 nie zawiera już rdzenia Nios II Gen2 w Platform Designerze,
@@ -124,9 +130,13 @@ CLAUDE.md      notatki dla asystenta AI (Claude Code) – stan projektu, decyzje
    ```powershell
    .\quartus\build_fpga.ps1
    ```
+   Dla zamiennika U1: `.\quartus\build_fpga.ps1 -Device 10M16SAE144C8G` (dozwolone też `10M08SAE144I7G`,
+   `10M16SAE144I7G`). Powstaje osobna rewizja Quartusa `seqgen16_<układ>` (plik `.qsf` generowany z `seqgen16.qsf`)
+   i obrazy `output_files\seqgen16_10m16sae144c8g.sof/.pof`. Obraz dla 10M08 nie zaprogramuje 10M16 i odwrotnie.
 4. Programowanie: `output_files\seqgen16.sof` (SRAM, do testów) lub `seqgen16.pof` (flash, zostaje po
    wyłączeniu zasilania) przez USB-Blaster na złączu JTAG J10.
-   Późniejsze zmiany samego firmware bez ponownej kompilacji FPGA: `.\fw\build.ps1 -UpdateSof`.
+   Późniejsze zmiany samego firmware bez ponownej kompilacji FPGA: `.\fw\build.ps1 -UpdateSof`
+   (aktualizuje wszystkie zbudowane rewizje).
 
 ## Płytka drukowana (PCB)
 
@@ -144,6 +154,7 @@ i bez niepołączonych sieci. Płytka nie była jeszcze produkowana ani uruchami
 - **Prawa krawędź:** J3 (2×16, wyjścia CH0…CH15), J4 (BASE_CLK), J5 (SYNC) – złącza kątowe,
   bufory TXU0104/TXU0102 z programowanym poziomem 1,8 / 2,5 / 3,3 / 5 V.
 - **Górna krawędź:** J6 – tester protokołów SPI / I2C / UART, JP3 – pull-upy I2C.
+- **U1:** 10M08SAE144C8G; zamiennik bez zmian płytki: 10M16SAE144C8G (inny obraz FPGA, patrz Budowanie).
 - **Dolna część:** zasilanie (TPSM828302 3,3 V, LDO poziomów wyjść), JTAG J2, oscylator 50 MHz.
 - Montaż w JLCPCB: pliki z `pcb/seqgen16/out.kicad_jobset` (Gerber, BOM z numerami LCSC, CPL przez
   `pcb/tools/jlc_cpl.py`), fiduciale na obu stronach. Obudowa do druku 3D: [`enclosure/`](enclosure/README.md).

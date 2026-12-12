@@ -16,6 +16,7 @@ quartus/*.jdi
 quartus/*.pin
 quartus/*.done
 quartus/c5_pin_model_dump.txt
+quartus/seqgen16_*.qsf
 
 # --- firmware (generowane przez fw/build.ps1; quartus/onchip_ram.hex zostaje w repo)
 fw/build/
