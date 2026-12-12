@@ -6442,6 +6442,17 @@
 				)
 			)
 		)
+		(property "Alternative" "10M16SAE144C8G (pin-compatible; FPGA image: build_fpga.ps1 -Device 10M16SAE144C8G)"
+			(at 138.43 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "12"
 			(uuid "f6828772-8e91-4fd6-8f3d-f78b66e38dc0")
 		)
@@ -6973,6 +6984,17 @@
 				)
 			)
 		)
+		(property "Alternative" "10M16SAE144C8G (pin-compatible; FPGA image: build_fpga.ps1 -Device 10M16SAE144C8G)"
+			(at 137.16 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "12"
 			(uuid "f6828772-8e91-4fd6-8f3d-f78b66e38dc6")
 		)
@@ -7494,6 +7516,17 @@
 			)
 		)
 		(property "LCSC" "C17527731"
+			(at 137.16 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Alternative" "10M16SAE144C8G (pin-compatible; FPGA image: build_fpga.ps1 -Device 10M16SAE144C8G)"
 			(at 137.16 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -8189,6 +8222,17 @@
 				)
 			)
 		)
+		(property "Alternative" "10M16SAE144C8G (pin-compatible; FPGA image: build_fpga.ps1 -Device 10M16SAE144C8G)"
+			(at 64.77 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "12"
 			(uuid "f6828772-8e91-4fd6-8f3d-f78b66e38dc3")
 		)
@@ -8710,6 +8754,17 @@
 			)
 		)
 		(property "LCSC" "C17527731"
+			(at 220.98 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Alternative" "10M16SAE144C8G (pin-compatible; FPGA image: build_fpga.ps1 -Device 10M16SAE144C8G)"
 			(at 220.98 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -9251,6 +9306,17 @@
 				)
 			)
 		)
+		(property "Alternative" "10M16SAE144C8G (pin-compatible; FPGA image: build_fpga.ps1 -Device 10M16SAE144C8G)"
+			(at 133.35 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "12"
 			(uuid "f6828772-8e91-4fd6-8f3d-f78b66e38dc5")
 		)
@@ -9771,6 +9837,17 @@
 			)
 		)
 		(property "LCSC" "C17527731"
+			(at 228.6 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Alternative" "10M16SAE144C8G (pin-compatible; FPGA image: build_fpga.ps1 -Device 10M16SAE144C8G)"
 			(at 228.6 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -10312,6 +10389,17 @@
 				)
 			)
 		)
+		(property "Alternative" "10M16SAE144C8G (pin-compatible; FPGA image: build_fpga.ps1 -Device 10M16SAE144C8G)"
+			(at 64.77 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "12"
 			(uuid "f6828772-8e91-4fd6-8f3d-f78b66e38dc8")
 		)
@@ -10843,6 +10931,17 @@
 				)
 			)
 		)
+		(property "Alternative" "10M16SAE144C8G (pin-compatible; FPGA image: build_fpga.ps1 -Device 10M16SAE144C8G)"
+			(at 64.77 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "12"
 			(uuid "08957b3a-416b-44e7-9fcf-b8d5c6cc2085")
 		)
@@ -11364,6 +11463,17 @@
 			)
 		)
 		(property "LCSC" "C17527731"
+			(at 64.77 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Alternative" "10M16SAE144C8G (pin-compatible; FPGA image: build_fpga.ps1 -Device 10M16SAE144C8G)"
 			(at 64.77 110.49 0)
 			(hide yes)
 			(show_name no)

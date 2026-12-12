@@ -126,7 +126,9 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   **Pliki produkcyjne:** `pcb/seqgen16/out.kicad_jobset` (6 zadań → `pcb/seqgen16/production/`, w `.gitignore`):
   `jlcpcb/seqgen16-gerbers.zip` (Gerber bez X2, rozszerzenia Protel, maska odjęta od opisu, Excellon mm PTH/NPTH
   osobno), `jlcpcb/seqgen16-bom.csv` (kolumna „LCSC Part #” z ukrytego pola `LCSC` symboli – od 2026-12-10,
-  dobrane przez jlcsearch.tscircuit.com; goldpiny J2–J6/JP1–JP3 bez numeru; FB1 = zamiennik HCB3216KF-601T30; od 2026-12-11 wg użytkownika: C15/C18
+  dobrane przez jlcsearch.tscircuit.com; goldpiny J2–J6/JP1–JP3 bez numeru; od 2026-12-12 kolumna „Alternative” z pola `Alternative`
+  na U1 (wszystkie 10 jednostek): 10M16SAE144C8G – bez numeru LCSC (jlcsearch go nie zna; na stanie było tylko
+  10M08SAE144I7G C1521872 i 10M16SCE144C8G, który nie pasuje); FB1 = zamiennik HCB3216KF-601T30; od 2026-12-11 wg użytkownika: C15/C18
   47u/16V w 1210 (C5440143), C16 4,7u w 0805 jak C1 (C1779), FB2/FB3 = Würth 742863160 (pola MPN/Manufacturer,
   brak w LCSC – pole LCSC puste: global sourcing albo części własne), wszystkie 33 Ω z wartością „33”; wszystkie LED D1, D2, D21–D23
   = czerwone Kingbright APT1608SURCK, C5875723 – wartość symbolu = numer części, opisy TX/RX/PWR tylko na płytce),

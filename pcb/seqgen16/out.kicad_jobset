@@ -65,13 +65,15 @@
           "Value",
           "Reference",
           "Footprint",
-          "LCSC"
+          "LCSC",
+          "Alternative"
         ],
         "fields_labels": [
           "Comment",
           "Designator",
           "Footprint",
-          "LCSC Part #"
+          "LCSC Part #",
+          "Alternative"
         ],
         "fields_group_by": [
           "Value",
