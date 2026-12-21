@@ -58,14 +58,12 @@ def scene(objs):
 def run():
     # closed
     d = scene(lambda doc: (load(doc, "seqgen16_case_base.step", GREY), load(doc, "seqgen16_case_lid.step", GREY),
-                           load(doc, "seqgen16_case_lightpipes.step", (0.80, 0.88, 0.95)),
-                           load(doc, "seqgen16_case_inlays.step", (0.85, 0.85, 0.82)), pcb(doc)))
+                           load(doc, "seqgen16_case_lightpipes.step", (0.80, 0.88, 0.95)), pcb(doc)))
     shot("preview_closed.png", lambda v: v.viewIsometric())
     App.closeDocument(d.Name)
-    # exploded: lid + pipes + inlays raised
+    # exploded: lid + pipes raised
     d = scene(lambda doc: (load(doc, "seqgen16_case_base.step", GREY), load(doc, "seqgen16_case_lid.step", GREY, 14.0),
-                           load(doc, "seqgen16_case_lightpipes.step", (0.80, 0.88, 0.95), 14.0),
-                           load(doc, "seqgen16_case_inlays.step", (0.85, 0.85, 0.82), 14.0), pcb(doc)))
+                           load(doc, "seqgen16_case_lightpipes.step", (0.80, 0.88, 0.95), 14.0), pcb(doc)))
     shot("preview_exploded.png", lambda v: v.viewIsometric())
     App.closeDocument(d.Name)
     # lid inside (lid upside down, light pipes in place)

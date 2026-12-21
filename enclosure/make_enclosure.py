@@ -4,7 +4,7 @@
 #   or: FreeCAD GUI -> Macro -> Execute macro... (this file)
 #
 # Output (next to this script): seqgen16_case.FCStd, *.step (assembled position) and
-# *.stl (print position: on the bed, lid and inlays top face down).
+# *.stl (print position: on the bed, lid top face down).
 # Optional: put the board model exported by
 #   kicad-cli pcb export step --subst-models -f -o enclosure\pcb.step pcb\seqgen16\seqgen16.kicad_pcb
 # next to this script - it is then placed in the .FCStd and checked for collisions.
@@ -19,10 +19,8 @@
 #          right-angle header pins stick out through the walls), pillars that
 #          clamp the PCB, M3 heat-set inserts, openings for JP3, RESET, TX/RX/PWR LEDs
 #          and the user LEDs LED1/LED2 (D22/D23), opaque shrouds around the LED light
-#          paths (no cross-talk between neighbouring LEDs),
-#   inlays - "SeqGen16" title and the IXCOM logo (as on the PCB) for a second
-#          print colour: pockets in the lid top, inlay pieces smaller by INLAY_CLEAR
-#          per side, flush with the top when pressed in (glue if loose).
+#          paths (no cross-talk between neighbouring LEDs); the top has no lettering, only
+#          a thin frame groove marking the field for one printed sticker,
 #   light pipes - 5 round rods (TX/RX/PWR/LED1/LED2), print in clear PETG / resin;
 #          they carry the LED light to the lid top; pushed in from inside, the step at
 #          the lid underside stops them, the LED below keeps them in place.
@@ -58,59 +56,13 @@ FOOT_H = 4.4          # would leave 0.25 mm - not printable); foot top above the
 INSERT_D = 4.0        # hole for an M3 heat-set insert (OD ~4.6-5, length <= 5.7)
 INSERT_H = 8.0
 
-ENGRAVE = 0.6         # label depth on the lid top
-LINE_W = 0.8          # engraved CH0..CH15 line width
-LINE_GAP = 1.2        # gap between the line ends and the labels
-# recesses on the lid top for pin-out stickers, one per connector, case X/Y
-# (x0, y0, x1, y1); J3/J4/J5 stickers line up with the header pins
-STICKERS = [
-    ("OUT J3", 56.0, 30.5, 69.0, 71.5),       # 13 x 41 mm, CH0 (top) .. CH15
-    ("BASE_CLK J4", 56.0, 19.9, 69.0, 25.5),  # 13 x 5.6 mm
-    ("SYNC J5", 56.0, 11.5, 69.0, 17.0),      # 13 x 5.5 mm (vents end at Y 9)
-    ("PROTO J6", 25.5, 66.5, 44.5, 78.5),     # 19 x 12 mm
-]
-STICKER_DEPTH = 0.5
-STICKER_R = 1.5
-FONT = r"C:\Windows\Fonts\arialbd.ttf"
-
-# coloured inlays (second print): title + IXCOM logo
-INLAY_DEPTH = 1.0     # pocket depth = inlay thickness (flush with the lid top)
-INLAY_CLEAR = 0.1     # gap per side between pocket and inlay
-TITLE = ("SeqGen16", 33.0, 35.5, 7.5, 90.0)   # text, case X, Y, font size, rotation CCW
-LOGO_POS = (47.5, 35.5)                        # case X, Y of the logo centre
-LOGO_SCALE = 2.8                               # PCB logo is 14 x 3.5 mm
-LOGO_ROT = 90.0                                # degrees CCW (reads bottom to top, like the title)
-LOGO_MIN_W = 1.0                               # minimum stroke width on the lid
-# IXCOM logo = footprint LOGO1 (seqgen16:IXCOM_Logo) silkscreen, KiCad coords (y down), stroke width
-LOGO_LINES = [
-    ((-6.84145, -1.331824), (-6.84145, 1.331823), 0.3171),
-    ((-6.6829, -0.745187), (-4.574179, -0.745187), 0.22197),
-    ((-6.6829, -0.079276), (-5.604757, -0.079276), 0.22197),
-    ((-6.6829, 0.665911), (-4.574179, 0.665911), 0.22197),
-    ((-6.429219, -1.744055), (-3.670442, -1.744055), 0.3171),
-    ((-6.429219, 1.744054), (-3.670442, 1.744054), 0.3171),
-    ((-3.258211, -1.331824), (-3.258211, 1.331823), 0.3171),
-    ((-2.164213, -0.903738), (-2.164213, 0.776896), 0.412231),
-    ((-1.450737, -0.903738), (0.134767, 0.776896), 0.412231),
-    ((0.134767, -0.903738), (-1.450737, 0.776896), 0.412231),
-    ((5.255945, -0.903738), (6.112117, 0.396375), 0.412231),
-    ((5.255945, 0.776896), (5.255945, -0.903738), 0.412231),
-    ((6.112117, 0.396375), (6.968289, -0.903738), 0.412231),
-    ((6.968289, -0.903738), (6.968289, 0.776896), 0.412231),
-]
-LOGO_ARCS = [   # start, mid, end, width
-    ((-6.84145, -1.331824), (-6.72071, -1.623315), (-6.429219, -1.744055), 0.3171),
-    ((-6.429219, 1.744054), (-6.72071, 1.623314), (-6.84145, 1.331823), 0.3171),
-    ((-3.670442, -1.744055), (-3.378951, -1.623315), (-3.258211, -1.331824), 0.3171),
-    ((-3.258211, 1.331823), (-3.378951, 1.623314), (-3.670442, 1.744054), 0.3171),
-    ((2.173731, 0.476725), (0.689694, -0.063421), (2.173731, -0.603566), 0.412231),
-]
-LOGO_CIRCLES = [  # centre, radius, width; small ones become filled dots
-    ((-5.255946, -0.079276), 0.237825, 0.206115),
-    ((-4.225369, -0.745187), 0.237826, 0.206115),
-    ((-4.225369, 0.665911), 0.237826, 0.206115),
-    ((3.828992, -0.063421), 0.840317, 0.412231),
-]
+# field for one sticker on the lid top (all labels are printed on the sticker):
+# flat surface inside a thin frame groove. No deep recess: the lid is printed top
+# face down, a 60 mm wide recess would be an unsupported bridge 0.5 mm above the bed.
+STICKER = (11.0, 11.0, 79.0, 69.0)    # flat field, case X/Y (x0, y0, x1, y1): 68 x 58 mm
+STICKER_R = 2.0       # field corner radius
+FRAME_W = 0.8         # frame groove width (runs around the field)
+FRAME_D = 0.4         # frame groove depth
 
 # derived Z levels
 Z_PCB_BOT = FLOOR + STANDOFF
@@ -150,88 +102,6 @@ def round_face_edges(shape, z, r):
 
 def cyl(x, y, z0, z1, d):
     return Part.makeCylinder(d / 2.0, z1 - z0, V(x, y, z0))
-
-
-def text_faces(s, x, y, size, align="center", rot=0.0, z=0.0, poly=False):
-    """planar faces of a text at height z; None if the font is missing"""
-    if not os.path.exists(FONT):
-        return None
-    chars = Part.makeWireString(s, FONT, size, 0)
-    faces = []
-    for wires in chars:
-        if wires:
-            if poly:                      # outlines as fine polygons: fast, robust 2D offset
-                wires = [Part.makePolygon(w.discretize(Deflection=0.02) + [w.discretize(Deflection=0.02)[0]])
-                         for w in wires]
-            faces.append(Part.makeFace(wires, "Part::FaceMakerBullseye"))
-    sh = Part.makeCompound(faces)
-    if rot:
-        sh.rotate(V(0, 0, 0), V(0, 0, 1), rot)   # degrees, counter-clockwise
-    bb = sh.BoundBox
-    dx = {"left": -bb.XMin, "center": -(bb.XMin + bb.XMax) / 2,
-          "right": -bb.XMax}[align]
-    sh.translate(V(x + dx, y - (bb.YMin + bb.YMax) / 2, z))
-    return sh
-
-
-def text(s, x, y, size, align="center", rot=0.0):
-    """engraving tool for a label on the lid top; None if the font is missing"""
-    sh = text_faces(s, x, y, size, align, rot, Z_TOP - ENGRAVE)
-    return None if sh is None else sh.extrude(V(0, 0, ENGRAVE + 1.0))
-
-
-def line_stroke(a, b, w, z0, h):
-    """solid of a straight stroke a-b, width w, round caps, from z0 up by h"""
-    a, b = V(a.x, a.y, z0), V(b.x, b.y, z0)
-    d = b - a
-    n = V(-d.y, d.x, 0).normalize() * (w / 2.0)
-    rect = Part.Face(Part.makePolygon([a + n, b + n, b - n, a - n, a + n])).extrude(V(0, 0, h))
-    return [rect, Part.makeCylinder(w / 2.0, h, a), Part.makeCylinder(w / 2.0, h, b)]
-
-
-def logo_solid(shrink, z0, h):
-    """IXCOM logo as one solid (several lumps) from z0 up by h, strokes narrowed by 2 * shrink"""
-    k = LOGO_SCALE
-
-    def p(pt):          # KiCad (y down) -> logo plane (y up), scaled
-        return V(pt[0] * k, -pt[1] * k, 0)
-
-    def w(width):
-        return max(width * k, LOGO_MIN_W) - 2 * shrink
-    parts = []
-    for a, b, width in LOGO_LINES:
-        parts += line_stroke(p(a), p(b), w(width), z0, h)
-    for a, m, b, width in LOGO_ARCS:
-        pts = Part.Arc(p(a), p(m), p(b)).toShape().discretize(13)
-        for i in range(12):
-            parts += line_stroke(pts[i], pts[i + 1], w(width), z0, h)
-    for c, r, width in LOGO_CIRCLES:
-        ww = w(width)
-        ro, ri = r * k + ww / 2, r * k - ww / 2
-        cc = V(p(c).x, p(c).y, z0)
-        ring = Part.makeCylinder(ro, h, cc)
-        if ri > 0.4:                      # ring; small circles -> filled dots
-            ring = ring.cut(Part.makeCylinder(ri, h + 2, cc - V(0, 0, 1)))
-        parts.append(ring)
-    sh = parts[0].fuse(parts[1:]).removeSplitter()
-    sh.rotate(V(0, 0, 0), V(0, 0, 1), LOGO_ROT)
-    bb = sh.BoundBox
-    sh.translate(V(LOGO_POS[0] - (bb.XMin + bb.XMax) / 2, LOGO_POS[1] - (bb.YMin + bb.YMax) / 2, 0))
-    return sh
-
-
-def inlay_solids(shrink, z0, h):
-    """title letters + logo as solids from z0 up by h (shrink > 0: inlay pieces, 0: pockets)"""
-    t, x, y, size, rot = TITLE
-    title = text_faces(t, x, y, size, "center", rot, z0, poly=True)
-    out = []
-    if title is not None:
-        for f in title.Faces:
-            if shrink:
-                f = f.makeOffset2D(-shrink)
-            out.append(f.extrude(V(0, 0, h)))
-    out += list(logo_solid(shrink, z0, h).Solids)
-    return out
 
 
 # ---------------------------------------------------------------- features
@@ -319,51 +189,13 @@ def make_lid():
     for x in VENT_X:
         s = s.cut(rbox(x - VENT_W / 2, VENT_Y[0], Z_LID_IN - 1, x + VENT_W / 2,
                        VENT_Y[1], Z_TOP + 1, VENT_W / 2 - 0.01))
-    # pockets for the coloured inlays (title + logo)
-    tools = inlay_solids(0.0, Z_TOP - INLAY_DEPTH, INLAY_DEPTH + 1.0)
-    s = s.cut(Part.makeCompound(tools))                 # one boolean for all pockets
-    # sticker recesses
-    for _, x0, y0, x1, y1 in STICKERS:
-        s = s.cut(rbox(x0, y0, Z_TOP - STICKER_DEPTH, x1, y1, Z_TOP + 1, STICKER_R))
-    # labels
-    labels = [
-        ("TX", 10.0, fy(9.8), 2.2, "left"),
-        ("RX", 10.0, fy(12.7), 2.2, "left"),
-        ("RESET", 10.0, ry, 2.5, "left"),
-        ("PWR", 10.0, fy(70.4), 2.5, "left"),
-        ("LED1", 10.0, fy(52.6), 2.2, "left"),
-        ("LED2", 10.0, fy(57.1), 2.2, "left"),
-        ("I2C PU", JP3[0] + 4.0, fy(JP3[1]), 2.5, "left"),
-        ("PROTO", sum(J6_X) / 2, 63.5, 3.0, "center"),
-        ("CH0", 78.5, fy(10.0), 2.5, "right"),
-        ("CH15", 78.5, fy(48.1), 2.5, "right"),
-        ("CLK", 78.5, fy(57.3), 2.5, "right"),
-        ("SYNC", 78.5, fy(66.3), 2.5, "right"),
-    ]
-    tools = {}
-    for t, x, y, size, al in labels:
-        tool = text(t, x, y, size, al)
-        if tool is not None:
-            tools[t] = tool
-            s = s.cut(tool)
-    # J3 bracket: engraved line from below "CH0" to above "CH15",
-    # centred under the "CH0" label
-    if "CH0" in tools and "CH15" in tools:
-        b0, b15 = tools["CH0"].BoundBox, tools["CH15"].BoundBox
-        lx = (b0.XMin + b0.XMax) / 2
-        y_top, y_bot = b0.YMin - LINE_GAP, b15.YMax + LINE_GAP
-        s = s.cut(rbox(lx - LINE_W / 2, y_bot, Z_TOP - ENGRAVE,
-                       lx + LINE_W / 2, y_top, Z_TOP + 1, LINE_W / 2 - 0.01))
+    # frame groove around the sticker field
+    x0, y0, x1, y1 = STICKER
+    w, z0 = FRAME_W, Z_TOP - FRAME_D
+    frame = rbox(x0 - w, y0 - w, z0, x1 + w, y1 + w, Z_TOP + 1, STICKER_R + w)
+    frame = frame.cut(rbox(x0, y0, z0 - 1, x1, y1, Z_TOP + 2, STICKER_R))
+    s = s.cut(frame)
     return s.removeSplitter()
-
-
-def make_inlays():
-    """title and logo pieces in their assembled position (print top face down)"""
-    out = inlay_solids(INLAY_CLEAR, Z_TOP - INLAY_DEPTH, INLAY_DEPTH)
-    for k, sol in enumerate(out):
-        if not sol.isValid():
-            print("  inlay piece %d invalid, volume %.2f" % (k, sol.Volume))
-    return Part.makeCompound(out)
 
 
 def make_lightpipes():
@@ -379,10 +211,10 @@ def make_lightpipes():
 
 def print_pose(name, shape):
     """copy of a part as it lies on the print bed (Z = 0) - used for the STL files.
-    Lid and inlays are turned top face down: with the lid the other way up the LED
+    The lid is turned top face down: with the lid the other way up the LED
     shrouds and the reset tube would start in mid-air (slicer: "floating regions")."""
     sh = shape.copy()
-    if name in ("lid", "inlays"):
+    if name == "lid":
         sh.rotate(V(BOARD / 2, BOARD / 2, 0), V(1, 0, 0), 180)
     sh.translate(V(0, 0, -sh.BoundBox.ZMin))
     return sh
@@ -412,8 +244,6 @@ def main():
     lid = make_lid()
     print("lid %.1f s" % (time.time() - t0))
     pipes = make_lightpipes()
-    inlays = make_inlays()
-    print("inlays %.1f s" % (time.time() - t0))
 
     doc = App.newDocument("seqgen16_case")
     ob = doc.addObject("Part::Feature", "Base")
@@ -422,8 +252,6 @@ def main():
     ol.Shape = lid
     oq = doc.addObject("Part::Feature", "LightPipes")
     oq.Shape = pipes
-    oi = doc.addObject("Part::Feature", "Inlays")
-    oi.Shape = inlays
     pcb = load_pcb(here)
     if pcb is not None:
         op = doc.addObject("Part::Feature", "PCB")
@@ -446,8 +274,7 @@ def main():
     doc.recompute()
     doc.saveAs(os.path.join(here, "seqgen16_case.FCStd"))
     print("light pipes / lid overlap: %.3f mm3" % pipes.common(lid).Volume)
-    print("inlays / lid overlap: %.3f mm3, inlay pieces: %d" % (inlays.common(lid).Volume, len(inlays.Solids)))
-    for name, sh in (("base", base), ("lid", lid), ("lightpipes", pipes), ("inlays", inlays)):
+    for name, sh in (("base", base), ("lid", lid), ("lightpipes", pipes)):
         sh.exportStep(os.path.join(here, "seqgen16_case_%s.step" % name))
         mesh = print_pose(name, sh).tessellate(0.02)
         import Mesh

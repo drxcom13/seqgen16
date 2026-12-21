@@ -22,16 +22,18 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
   na wtopki M3, wycięcia w ściankach: USB-C 13 × 7 mm (miejsce na wtyk z obudową), J3, J4+J5, J6
   (wysokość 5,9 mm – wchodzi żeńska listwa 2,54 mm, piny wystają ~4 mm za ściankę). W pokrywie: okno JP3
   (I2C pull-up), otwór RESET Ø3 z tulejką prowadzącą (wciskanie szpilką), otwory LED TX/RX/PWR/LED1/LED2 Ø2 ze światłowodami (niżej),
-  szczeliny wentylacyjne, opisy grawerowane 0,6 mm (nad J3 linia łącząca CH0 i CH15), kieszenie na wkładki.
-  **Wgłębienia na naklejki z opisem pinów, osobno przy każdym złączu** (głębokość 0,5 mm, R1,5, lista
-  `STICKERS`; naklejkę robić ~0,5 mm mniejszą):
+  szczeliny wentylacyjne.
+- **Pole na naklejkę:** wierzch pokrywy nie ma żadnych napisów – wszystkie opisy są na jednej naklejce **68 × 58 mm**
+  (R2, naklejkę robić ~0,5 mm mniejszą). Pole X 11…79, Y 11…69 (układ skryptu, parametr `STICKER`) jest płaskie, na równo
+  z wierzchem, a otacza je rowek 0,8 × 0,4 mm (`FRAME_W`, `FRAME_D`). Bez wgłębienia, bo pokrywa drukuje się wierzchem do
+  stołu – duże wgłębienie byłoby mostem ~60 mm bez podparcia. Otwory LED i RESET są na lewo od pola, JP3 nad nim,
+  szczeliny wentylacyjne pod nim, więc naklejka niczego nie zasłania.
+- **Naklejka:** `make_sticker.py` generuje gotowy projekt 67,5 × 57,5 mm (pole minus 0,25 mm na stronę) z opisami na
+  wysokości pinów, diod i otworów oraz logo IXCOM; pozycje CH0–CH5, TX, RX i PWR są lekko ściśnięte, bo ich piny / diody leżą blisko
+  krawędzi pola lub poza nim – kreska wskazuje właściwe miejsce. W złączach górny rząd pinów to pady nieparzyste (sygnały), dolny parzyste
+  (OUT/CLK/SYNC: GND). Drukować w skali 100 % (na A4 jest odcinek kontrolny 50 mm).
 
-  | Złącze | Wymiar | Położenie (X, Y w układzie skryptu) |
-  |---|---|---|
-  | OUT (J3) | 13 × 41 mm | 56…69, 30,5…71,5 – na wysokości pinów, CH0 u góry |
-  | BASE_CLK (J4) | 13 × 5,6 mm | 56…69, 19,9…25,5 |
-  | SYNC (J5) | 13 × 5,5 mm | 56…69, 11,5…17 |
-  | PROTO (J6) | 19 × 12 mm | 25,5…44,5, 66,5…78,5 – przy górnej krawędzi |
+  ![Naklejka na pokrywie](preview_sticker.png)
 - **Światłowody LED (TX D1, RX D2, PWR D21, LED1 D22 – pin 132, LED2 D23 – pin 134):** osobna część `lightpipes` –
   5 prętów Ø2,2 mm z końcówką Ø1,9 mm,
   która wchodzi w otwór Ø2 w pokrywie i kończy się na równo z jej powierzchnią. Dół pręta 0,3 mm nad diodą 0603.
@@ -41,15 +43,7 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
   diody nie przechodzi do drugiej. Parametry: `LED_*`, `PIPE_*`, `BORE_D`, `SHROUD_*`.
   Druk: przezroczysty PETG lub żywica (SLA), pręty pionowo, końcówką do góry; górną powierzchnię można zmatowić.
   Zamiennik: gotowe światłowody Ø2 mm przycięte na długość 11,9 mm.
-  LED1 i LED2 (4,5 mm od siebie) mają osobne osłony i osobne opisy na pokrywie.
-- **Wkładki w drugim kolorze (napis „SeqGen16” i logo IXCOM z płytki):** w pokrywie kieszenie głębokie na 1 mm
-  (`INLAY_DEPTH`), osobna część `inlays` – 14 kawałków (8 liter, 6 części logo) mniejszych o **0,1 mm na stronę**
-  (`INLAY_CLEAR`, luz 0,2 mm na szerokość), grubość 1 mm – po wciśnięciu równo z powierzchnią pokrywy. Napis 7,5 mm,
-  logo z footprintu `LOGO1` (`seqgen16:IXCOM_Logo`) w skali ×2,8 (ok. 39 × 10 mm), linie co najmniej 1 mm
-  (`LOGO_MIN_W`), małe kółka jako pełne kropki – cieńszych linii nie da się wydrukować jako wkładki. Najcieńsze
-  miejsca wkładek ok. 0,8 mm, ścianki między kieszeniami ok. 0,85 mm. Druk wkładek widoczną stroną do stołu
-  (gładka powierzchnia), z innego filamentu (np. biały PLA/PETG); przy luźnym pasowaniu kropla kleju CA.
-  Luz do zmiany w `INLAY_CLEAR` (0,05–0,15 mm zależnie od drukarki).
+  LED1 i LED2 (4,5 mm od siebie) mają osobne osłony.
 - JTAG (J2) i zworki JP1/JP2 (nCONFIG, BOOT_SEL) są dostępne po zdjęciu pokrywy.
 
 ## Montaż
@@ -58,7 +52,7 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
 (otwór Ø4,0, głębokość 8 mm) i 4 × śruba **M3 × 12** (DIN 912 / ISO 7380) od spodu: pogłębienie w dnie,
 słupek, PCB, wtopka (~6,6 mm gwintu w wtopce). Średnicę otworu pod konkretne wtopki ustawia `INSERT_D`.
 
-Druk: pliki **STL są już w pozycji do druku** (Z = 0; base dnem, lid i wkładki wierzchem do stołu, światłowody
+Druk: pliki **STL są już w pozycji do druku** (Z = 0; base dnem, lid wierzchem do stołu, światłowody
 pionowo) – nie odwracać w slicerze, bez podpór. STEP i FCStd są w pozycji montażowej: pokrywa wczytana z nich
 wierzchem do góry daje w slicerze „floating regions” (osłony LED i tulejka RESET zaczynają się w powietrzu). PETG/ASA przy dłuższej pracy LDO przy 5 V.
 
@@ -68,10 +62,11 @@ wierzchem do góry daje w slicerze „floating regions” (osłony LED i tulejka
 |---|---|
 | `make_enclosure.py` | Skrypt generujący (wszystkie wymiary jako parametry na początku pliku) |
 | `make_previews.py` | Podglądy `preview_*.png` z plików STEP (`freecad.exe enclosure\make_previews.py`, wymaga GUI, zamyka FreeCAD) |
-| `seqgen16_case.FCStd` | Model FreeCAD: Base, Lid, LightPipes, Inlays (+ PCB, jeśli był `pcb.step`) |
+| `make_sticker.py` | Generator naklejki (`python enclosure\make_sticker.py`, PDF przez Microsoft Edge) |
+| `seqgen16_sticker.svg/.pdf`, `seqgen16_sticker_a4.pdf` | Naklejka 1:1 (strona = naklejka) i arkusz A4 z 6 sztukami i znacznikami cięcia |
+| `seqgen16_case.FCStd` | Model FreeCAD: Base, Lid, LightPipes (+ PCB, jeśli był `pcb.step`) |
 | `seqgen16_case_base.step/.stl`, `seqgen16_case_lid.step/.stl` | Wyjścia do CAD / slicera |
 | `seqgen16_case_lightpipes.step/.stl` | 5 światłowodów LED: TX, RX, PWR, LED1, LED2 |
-| `seqgen16_case_inlays.step/.stl` | wkładki napisu i logo (drugi kolor) |
 
 Generowanie (model płytki opcjonalny – służy do sprawdzenia kolizji, nie jest w repo):
 

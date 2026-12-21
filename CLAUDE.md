@@ -165,15 +165,18 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   `enclosure/make_enclosure.py` (parametry na początku; FCStd/STEP/STL to wyjścia skryptu – nie edytować ręcznie).
   Podział na wysokości górnej strony PCB, bo kątowe J3/J4/J5/J6 wystają ~6 mm za krawędź: base (dno 2 mm, słupki
   5 mm, PCB z = 7,0…8,6) + lid (11 mm nad PCB, wycięcia w ściankach otwarte od dołu, okno JP3, RESET Ø3 z tulejką,
-  otwory LED TX/RX/PWR, grawer). **Bez okna JTAG** (usunięte na prośbę użytkownika – dostęp po zdjęciu
+  otwory LED TX/RX/PWR/LED1/LED2). **Bez okna JTAG** (usunięte na prośbę użytkownika – dostęp po zdjęciu
   pokrywy); otwory LED1/LED2 (D22/D23) przywrócone 2026-12-11 na prośbę użytkownika. Mocowanie: **wtopki M3 (heat-set) w słupkach pokrywy Ø8** (otwór Ø4,0 × 8 mm, wymóg użytkownika – druk 3D),
-  śruby M3×12 od spodu. Na prośbę użytkownika: grawerowana linia łącząca napisy CH0 i CH15 nad J3 (0,8 mm, pod
-  środkiem „CH0”, `LINE_W`/`LINE_GAP`) oraz zaokrąglenie R1,5 górnej krawędzi pokrywy i dolnej krawędzi podstawy
-  (`R_EDGE`; krawędzie na styku części ostre, narożniki pionowe R3). Na wierzchu pokrywy **osobne wgłębienia na naklejki
-  z opisem pinów przy każdym złączu** (wymóg użytkownika – nie jedno wspólne): OUT/J3 13 × 41, BASE_CLK/J4 13 × 5,6,
-  SYNC/J5 13 × 5,5 (X 56…69, na wysokości pinów), PROTO/J6 19 × 12 (przy górnej krawędzi); głębokość 0,5, R1,5,
-  lista `STICKERS`. Napis „SeqGen16” 5,5 mm na środku, obrócony o 90° (czytany od dołu, `LABEL_ROT`), bez napisu „USB”, „PROTO” pod wgłębieniem J6, szczeliny
-  wentylacyjne skrócone do Y 1…9. Układ: X = x płytki, Y = 80 − y płytki.
+  śruby M3×12 od spodu. Na prośbę użytkownika
+  zaokrąglenie R1,5 górnej krawędzi pokrywy i dolnej krawędzi podstawy (`R_EDGE`; krawędzie na styku części ostre,
+  narożniki pionowe R3). **Wierzch pokrywy bez napisów (2026-12-21, po pierwszym wydruku: grawer był nieczytelny)** –
+  usunięte grawery, linia CH0–CH15, wgłębienia przy złączach oraz wkładki (napis i logo, część `inlays`); zamiast nich jedno
+  płaskie pole na naklejkę 68 × 58 mm (`STICKER`, X 11…79, Y 11…69) w rowku 0,8 × 0,4 mm. Użytkownik wybrał płaskie
+  pole z ramką zamiast wgłębienia (most ~60 mm przy druku wierzchem do stołu). Szczeliny wentylacyjne Y 1…9.
+  Naklejka (2026-12-21): `enclosure/make_sticker.py` → SVG, PDF 1:1 i arkusz A4 (6 szt.), 67,5 × 57,5 mm, opisy po angielsku;
+  **pozycje pinów/LED wpisane ręcznie z `.kicad_pcb`** – przy zmianie płytki poprawić też tu. Górny rząd pinów = pady nieparzyste
+  (sprawdzone na modelu 3D). `msedge.exe --headless` wraca przed zapisaniem pliku – skrypt czeka na `%%EOF`.
+  Układ: X = x płytki, Y = 80 − y płytki.
   **Pozycje złączy/otworów/LED przepisane ręcznie z `.kicad_pcb`** – przy zmianie rozmieszczenia poprawić skrypt.
   Kontrola kolizji: `kicad-cli pcb export step --subst-models -f -o enclosure\pcb.step ...` (w `.gitignore`), skrypt
   wypisuje objętość części wspólnej (ma być 0). Model STEP z kicad-cli: płytka na stronie (108,5; 65,0)…(188,5; 145,0),
@@ -183,18 +186,13 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   `pcb/seqgen16/seqgen16.3dshapes/TI_RDS0009A_QFN-FCMOD-9_3x3mm.wrl` (+ `.step` dla eksportu STEP, z FreeCAD),
   wpisany też w footprint biblioteki projektu. FreeCAD zapisuje `*.FCBak` (w `.gitignore`).
   Podgląd: FCStd zapisany z `freecadcmd` nie ma danych GUI – do zrzutów ekranu wczytywać STEP-y w `freecad.exe`
-  (skrypt z `QTimer`, `ActiveView.saveImage`). Nie wydrukowano / nie przymierzono.
+  (skrypt z `QTimer`, `ActiveView.saveImage`). Podstawa i pokrywa wydrukowane przez użytkownika 2026-12-21.
   **Światłowody LED (2026-12-11):** osobna część `lightpipes` (pręty Ø2,2 z końcówką Ø1,9 w otworze Ø2 pokrywy, dół
   0,3 mm nad LED 0603) + w pokrywie osłony Ø3,4 / otwór Ø2,4 do 0,4 mm nad diodą (TX/RX wspólny blok, ścianka 0,5 mm).
   LED1/LED2 (D22 (7,1; 52,6), D23 (7,1; 57,1) – D23 przesunięta przez użytkownika 2026-12-11, wcześniej 1,9 mm od
-  D22 i płaskie światłowody): takie same okrągłe pręty w `LED_HOLES`, osobne osłony, opisy LED1/LED2.
+  D22 i płaskie światłowody): takie same okrągłe pręty w `LED_HOLES`, osobne osłony.
   Pliki `seqgen16_case_lightpipes.step/.stl`; kolizje z modelem płytki: 0.
-  **Wkładki (2026-12-11):** napis „SeqGen16” (7,5 mm, środek X 33 / Y 35,5) i logo IXCOM (linie z footprintu LOGO1
-  przepisane do `LOGO_LINES/ARCS/CIRCLES`, ×2,8, min. linia 1 mm, X 47,5) – kieszenie 1 mm w pokrywie, część `inlays`
-  mniejsza o `INLAY_CLEAR` 0,1 mm/stronę. Technika: kontury liter jako łamane (`poly=True`, offset 2D stabilny),
-  kreski logo budowane od razu jako bryły i łączone w 3D, wszystkie kieszenie jednym `cut` (inaczej FreeCAD liczył
-  > 10 min / wysypywał się na `makeOffset2D`). Generowanie ~1,5 min.
-  **STL = pozycja do druku** (2026-12-21, `print_pose`): Z = 0, lid i inlays obrócone wierzchem do stołu; STEP/FCStd w pozycji
+  **STL = pozycja do druku** (2026-12-21, `print_pose`): Z = 0, lid obrócony wierzchem do stołu; STEP/FCStd w pozycji
   montażowej. Wcześniej STL pokrywy był w pozycji montażowej i Orca zgłaszała „floating regions” (osłony LED, tulejka RESET).
   Podstawa miała to samo ostrzeżenie: słupek Ø7 wokół pogłębienia Ø6,5 = ścianka 0,25 mm (niedrukowalna) → stopa
   `FOOT_D` 9,6 / `FOOT_H` 4,4. Ścianki < 0,4 mm Orca pomija – unikać. Sprawdzenie z CLI: `orca-slicer --slice 0 --debug 3
@@ -269,11 +267,8 @@ Potem dodała (commity `dc77b60`, `a6060b3`, `765d623`):
   taktowania 3:2); `onchip_ram.hex` przebudowany, obraz FPGA zaktualizowany `fw/build.ps1 -UpdateSof` (lokalnie).
 - **Obudowa – światłowody LED** TX/RX/PWR (część `lightpipes`, osłony w pokrywie) – szczegóły w sekcji obudowy wyżej
   i w `enclosure/README.md`.
-- **Obudowa – wkładki w drugim kolorze:** napis „SeqGen16” (7,5 mm, wcześniej grawer 5,5 mm) i logo IXCOM (z LOGO1,
-  ×2,8) jako kieszenie 1 mm + część `inlays` z luzem 0,1 mm/stronę. Podglądy w `enclosure/` odświeżone.
-  Przy zmianach skryptu: kieszenie wycinać jednym `cut`, nie używać `makeOffset2D` na krzywych liter ani na
-  pojedynczych odcinkach (wysypuje się / liczy > 10 min).
-- Nic z tego nie wydrukowane ani nie sprawdzone na sprzęcie; we flash płytki ewaluacyjnej nadal stary `.pof`.
+- **Obudowa – wkładki w drugim kolorze** (napis, logo) – usunięte 2026-12-21, patrz sekcja obudowy.
+- Nic z tego nie sprawdzone na sprzęcie (obudowa wydrukowana 2026-12-21); we flash płytki ewaluacyjnej nadal stary `.pof`.
 
 Uwagi do pracy równoległej:
 - **U10 (TPS22917DBV), pin QOD:** biblioteki KiCad na obu komputerach się różnią (QOD w y = 0 albo −2,54) –
@@ -282,7 +277,7 @@ Uwagi do pracy równoległej:
 - `kicad-cli` i KiCad zmieniają `seqgen16.kicad_pro` – cofaj, jeśli to jedyna zmiana (ustawienia reguł użytkownika
   w `.kicad_pro` zostawić).
 - Pliki obudowy (STEP/STL/FCStd) są wyjściem skryptu – po zmianie `make_enclosure.py` wygenerować je ponownie
-  (`freecadcmd enclosure\make_enclosure.py`, ~1,5 min, z `enclosure/pcb.step` sprawdza kolizje) i commitować razem.
+  (`freecadcmd enclosure\make_enclosure.py`, ~35 s, z `enclosure/pcb.step` sprawdza kolizje) i commitować razem.
 - Autor commitów: na drugim komputerze `git config user.email` jest inny niż na tym – jeśli to niezamierzone,
   ustawić ten sam adres.
 
@@ -319,7 +314,7 @@ SCL, UART 3 Mbd / 115200, HOLD, PVCC) TEST PASSED, czysty klon z GitHuba buduje 
 Tester protokołów: etap 1 (master) gotowy, niesprawdzony na sprzęcie; etapy 2 (slave) i 3 (podsłuch) do zrobienia.
 
 **Obudowa (2026-12-10, commity 7d65189 … a75d3ae):** projekt w `enclosure/` (opis w sekcji Środowisko i `enclosure/README.md`),
-sprawdzony z modelem 3D płytki (0 kolizji), niewydrukowany.
+sprawdzony z modelem 3D płytki (0 kolizji); podstawa i pokrywa wydrukowane 2026-12-21, potem pokrywa zmieniona (pole na naklejkę).
 
 **Otwarte / do zrobienia:**
 0. **2026-11-22: do flash płytki ewaluacyjnej wgrany `.pof` z pinoutem WŁASNEJ płytki** (commit 20b6f6f) –
