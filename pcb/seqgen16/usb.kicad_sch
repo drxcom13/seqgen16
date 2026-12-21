@@ -4748,6 +4748,17 @@
 				)
 			)
 		)
+		(property "Alternative" "FT232RL-REEL (pin-compatible; LCSC C8690)"
+			(at 142.24 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d72cb72c-7460-4046-9468-686154768523")
 		)

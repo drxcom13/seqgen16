@@ -156,6 +156,7 @@ i bez niepołączonych sieci. Płytka nie była jeszcze produkowana ani uruchami
 - **Górna krawędź:** J6 – tester protokołów SPI / I2C / UART, JP3 – pull-upy I2C.
 - **U1:** 10M08SAE144C8G; zamiennik bez zmian płytki: 10M16SAE144C8G (inny obraz FPGA, patrz Budowanie) –
   w BOM w kolumnie „Alternative” (pole `Alternative` symbolu U1).
+- **U2:** FT232RNL; zamiennik bez zmian płytki: FT232RL (LCSC C8690), też w kolumnie „Alternative”.
 - **Dolna część:** zasilanie (TPSM828302 3,3 V, LDO poziomów wyjść), JTAG J2, oscylator 50 MHz.
 - Montaż w JLCPCB: pliki z `pcb/seqgen16/out.kicad_jobset` (Gerber, BOM z numerami LCSC, CPL przez
   `pcb/tools/jlc_cpl.py`), fiduciale na obu stronach. Obudowa do druku 3D: [`enclosure/`](enclosure/README.md).
