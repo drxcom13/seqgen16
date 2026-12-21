@@ -15,7 +15,8 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
   (`base`) kończy się na poziomie górnej strony PCB, pokrywa (`lid`) ma w ściankach wycięcia otwarte
   od dołu – nasuwa się na wystające piny.
 - **Base:** dno 2 mm, 4 słupki Ø7 pod otworami M3 (PCB 5 mm nad dnem – miejsce na końcówki pinów THT
-  ~3 mm i elementy testera na spodzie), pogłębienia pod łby śrub od spodu, szczeliny wentylacyjne pod
+  ~3 mm i elementy testera na spodzie), pogłębienia pod łby śrub od spodu
+  (stopa słupka Ø9,6 do wysokości 4,4 mm, żeby ścianka wokół pogłębienia miała 1,55 mm), szczeliny wentylacyjne pod
   LDO (U11–U13).
 - **Lid:** 11 mm nad PCB (zworki z nasadkami ~9 mm), słupki Ø8 dociskające PCB z otworami Ø4,0 × 8 mm
   na wtopki M3, wycięcia w ściankach: USB-C 13 × 7 mm (miejsce na wtyk z obudową), J3, J4+J5, J6
@@ -57,7 +58,9 @@ i dolna krawędź podstawy zaokrąglone R1,5 (`R_EDGE`).
 (otwór Ø4,0, głębokość 8 mm) i 4 × śruba **M3 × 12** (DIN 912 / ISO 7380) od spodu: pogłębienie w dnie,
 słupek, PCB, wtopka (~6,6 mm gwintu w wtopce). Średnicę otworu pod konkretne wtopki ustawia `INSERT_D`.
 
-Druk: base dnem do stołu, lid górą do stołu (bez podpór). PETG/ASA przy dłuższej pracy LDO przy 5 V.
+Druk: pliki **STL są już w pozycji do druku** (Z = 0; base dnem, lid i wkładki wierzchem do stołu, światłowody
+pionowo) – nie odwracać w slicerze, bez podpór. STEP i FCStd są w pozycji montażowej: pokrywa wczytana z nich
+wierzchem do góry daje w slicerze „floating regions” (osłony LED i tulejka RESET zaczynają się w powietrzu). PETG/ASA przy dłuższej pracy LDO przy 5 V.
 
 ## Pliki
 
@@ -67,8 +70,8 @@ Druk: base dnem do stołu, lid górą do stołu (bez podpór). PETG/ASA przy dł
 | `make_previews.py` | Podglądy `preview_*.png` z plików STEP (`freecad.exe enclosure\make_previews.py`, wymaga GUI, zamyka FreeCAD) |
 | `seqgen16_case.FCStd` | Model FreeCAD: Base, Lid, LightPipes, Inlays (+ PCB, jeśli był `pcb.step`) |
 | `seqgen16_case_base.step/.stl`, `seqgen16_case_lid.step/.stl` | Wyjścia do CAD / slicera |
-| `seqgen16_case_lightpipes.step/.stl` | 5 światłowodów LED: TX, RX, PWR, LED1, LED2 (w pozycji montażowej) |
-| `seqgen16_case_inlays.step/.stl` | wkładki napisu i logo (w pozycji montażowej, drugi kolor) |
+| `seqgen16_case_lightpipes.step/.stl` | 5 światłowodów LED: TX, RX, PWR, LED1, LED2 |
+| `seqgen16_case_inlays.step/.stl` | wkładki napisu i logo (drugi kolor) |
 
 Generowanie (model płytki opcjonalny – służy do sprawdzenia kolizji, nie jest w repo):
 

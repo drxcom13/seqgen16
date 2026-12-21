@@ -3,7 +3,8 @@
 # Run:  "C:\Program Files\FreeCAD 1.1\bin\freecadcmd.exe" enclosure\make_enclosure.py
 #   or: FreeCAD GUI -> Macro -> Execute macro... (this file)
 #
-# Output (next to this script): seqgen16_case.FCStd, *_base/*_lid .step and .stl.
+# Output (next to this script): seqgen16_case.FCStd, *.step (assembled position) and
+# *.stl (print position: on the bed, lid and inlays top face down).
 # Optional: put the board model exported by
 #   kicad-cli pcb export step --subst-models -f -o enclosure\pcb.step pcb\seqgen16\seqgen16.kicad_pcb
 # next to this script - it is then placed in the .FCStd and checked for collisions.
@@ -52,6 +53,8 @@ PILLAR_D = 8.0        # lid pillar diameter (wall around the insert)
 SCREW_D = 3.4         # M3 clearance
 HEAD_D = 6.5          # counterbore for M3 DIN912 / ISO7380 head
 HEAD_H = 3.2
+FOOT_D = 9.6          # wider standoff foot around the counterbore (1.55 mm wall; POST_D alone
+FOOT_H = 4.4          # would leave 0.25 mm - not printable); foot top above the case bottom
 INSERT_D = 4.0        # hole for an M3 heat-set insert (OD ~4.6-5, length <= 5.7)
 INSERT_H = 8.0
 
@@ -268,6 +271,7 @@ def make_base():
     s = s.cut(rbox(IN_LO, IN_LO, FLOOR, IN_HI, IN_HI, Z_TOP, R_IN))
     for bx, by in HOLES:
         s = s.fuse(cyl(bx, fy(by), FLOOR - 0.1, Z_PCB_BOT, POST_D))
+        s = s.fuse(cyl(bx, fy(by), FLOOR - 0.1, FOOT_H, FOOT_D))
     for bx, by in HOLES:
         x, y = bx, fy(by)
         s = s.cut(cyl(x, y, -1, Z_PCB_BOT + 1, SCREW_D))
@@ -373,6 +377,17 @@ def make_lightpipes():
     return Part.makeCompound(out)
 
 
+def print_pose(name, shape):
+    """copy of a part as it lies on the print bed (Z = 0) - used for the STL files.
+    Lid and inlays are turned top face down: with the lid the other way up the LED
+    shrouds and the reset tube would start in mid-air (slicer: "floating regions")."""
+    sh = shape.copy()
+    if name in ("lid", "inlays"):
+        sh.rotate(V(BOARD / 2, BOARD / 2, 0), V(1, 0, 0), 180)
+    sh.translate(V(0, 0, -sh.BoundBox.ZMin))
+    return sh
+
+
 def load_pcb(here):
     """board STEP from kicad-cli, moved into case coordinates"""
     path = os.path.join(here, "pcb.step")
@@ -434,7 +449,7 @@ def main():
     print("inlays / lid overlap: %.3f mm3, inlay pieces: %d" % (inlays.common(lid).Volume, len(inlays.Solids)))
     for name, sh in (("base", base), ("lid", lid), ("lightpipes", pipes), ("inlays", inlays)):
         sh.exportStep(os.path.join(here, "seqgen16_case_%s.step" % name))
-        mesh = sh.tessellate(0.02)
+        mesh = print_pose(name, sh).tessellate(0.02)
         import Mesh
         Mesh.Mesh(mesh).write(os.path.join(here, "seqgen16_case_%s.stl" % name))
         print("%s: valid=%s volume=%.1f cm3 bbox Z %.1f..%.1f"

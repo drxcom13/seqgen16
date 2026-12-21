@@ -194,6 +194,12 @@ Szczegóły techniczne użytkowe są w `README.md`, protokół w `PROTOCOL.md`.
   mniejsza o `INLAY_CLEAR` 0,1 mm/stronę. Technika: kontury liter jako łamane (`poly=True`, offset 2D stabilny),
   kreski logo budowane od razu jako bryły i łączone w 3D, wszystkie kieszenie jednym `cut` (inaczej FreeCAD liczył
   > 10 min / wysypywał się na `makeOffset2D`). Generowanie ~1,5 min.
+  **STL = pozycja do druku** (2026-12-21, `print_pose`): Z = 0, lid i inlays obrócone wierzchem do stołu; STEP/FCStd w pozycji
+  montażowej. Wcześniej STL pokrywy był w pozycji montażowej i Orca zgłaszała „floating regions” (osłony LED, tulejka RESET).
+  Podstawa miała to samo ostrzeżenie: słupek Ø7 wokół pogłębienia Ø6,5 = ścianka 0,25 mm (niedrukowalna) → stopa
+  `FOOT_D` 9,6 / `FOOT_H` 4,4. Ścianki < 0,4 mm Orca pomija – unikać. Sprawdzenie z CLI: `orca-slicer --slice 0 --debug 3
+  --datadir <tmp> --load-settings "maszyna;proces" --load-filaments ...` na kopiach profili użytkownika (dopisać `type`,
+  `version`, `from: system`, `compatible_printers`), ostrzeżenia w logu `slicing warnings`.
 - Toolchain RISC-V (RiscFree): `C:\altera_lite\25.1std\riscfree\toolchain\riscv32-unknown-elf\bin` – `fw/build.ps1` go znajduje.
 - Licencja Questa: plik `*License*.dat` w `C:\altera_lite` (`sim/run_sim.ps1` szuka go sam, sprawdza że plik
   zawiera linie INCREMENT/FEATURE). Zmienna użytkownika `SALT_LICENSE_SERVER` mogła wskazywać stary pusty plik.
